@@ -86,15 +86,6 @@ const Layout = ({ children }) => {
                         </Link>
                     </div>
 
-                    {/* Mobile Menu Toggle */}
-                    <button 
-                        className="mobile-menu-toggle d-lg-none"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        aria-label="Toggle navigation"
-                    >
-                        {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                    </button>
-
                     <nav className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
                         <ul>
                             {navLinks.map((link) => (
@@ -131,28 +122,28 @@ const Layout = ({ children }) => {
                                             )}
                                         </Link>
                                     )}
-                                    {link.dropdown && (
-                                        <div className="dropdown-menu">
-                                            {link.dropdown.map((subItem) => (
-                                                <Link 
-                                                    key={subItem.name} 
-                                                    to={subItem.path}
-                                                >
-                                                    {subItem.name}
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    )}
                                 </li>
                             ))}
                         </ul>
                     </nav>
 
-                    <div className="navbar-contact">
-                        <a href="tel:+919861370022">
-                            <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
-                            <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
-                        </a>
+                    <div className="d-flex align-items-center gap-3">
+                        <div className="navbar-contact d-none d-sm-block">
+                            <a href="tel:+919861370022">
+                                <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
+                                <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
+                            </a>
+                        </div>
+                        
+                        {/* Mobile Menu Toggle */}
+                        <button 
+                            className="mobile-menu-toggle d-lg-none"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            aria-label="Toggle navigation"
+                            style={{ background: 'transparent', border: 'none', color: '#cca450', cursor: 'pointer', padding: '0' }}
+                        >
+                            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                        </button>
                     </div>
                 </div>
             </header>
