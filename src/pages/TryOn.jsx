@@ -99,6 +99,8 @@ const TryOn = () => {
     useEffect(() => {
         if (activeCategory === 'ring') {
             setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
+        } else if (activeCategory === 'earring') {
+            setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
         } else {
             setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
         }
