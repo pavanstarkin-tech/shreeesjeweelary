@@ -819,9 +819,9 @@ const Home = () => {
             </section>
 
 
-            {/* Redesigned 4: New Arrivals (Staggered Masonry Layout) */}
+            {/* Redesigned 4: New Arrivals (5 Per Row Layout) */}
             <section id="new-arrivals-section" className="bg-cream-gradient">
-                <div className="container">
+                <div className="container-fluid" style={{ width: '90%', margin: '0 auto' }}>
                     <div className="row">
                         <div className="col-lg-12 text-center">
                             <div className="section-title-mockup">
@@ -838,10 +838,10 @@ const Home = () => {
 
                     <div className="row mt-4">
                         <div className="col-lg-12">
-                            <div className="masonry-grid-container">
+                            <div className="new-arrivals-grid">
                                 {isLoading ? (
-                                    [...Array(6)].map((_, index) => (
-                                        <div key={`skel-arr-${index}`} className="new-arrival-masonry-item">
+                                    [...Array(5)].map((_, index) => (
+                                        <div key={`skel-arr-${index}`} className="new-arrival-grid-item">
                                             <SkeletonCard />
                                         </div>
                                     ))
@@ -853,7 +853,7 @@ const Home = () => {
                                             whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true, margin: "-100px" }}
                                             transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                                            className="new-arrival-masonry-item"
+                                            className="new-arrival-grid-item"
                                         >
                                             <ProductCard product={product} category={product.category} size={product.size} />
                                         </motion.div>
