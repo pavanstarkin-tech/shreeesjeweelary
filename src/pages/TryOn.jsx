@@ -32,12 +32,12 @@ const TryOn = () => {
             
             const grouped = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
             
-            // Organize into categories
+            // Organize into categories correctly
             for (const path in rawAssets) {
                 const url = rawAssets[path].default;
-                if (path.includes('ring')) grouped.ring.push(url);
+                if (path.includes('earring')) grouped.earring.push(url);
+                else if (path.includes('ring')) grouped.ring.push(url);
                 else if (path.includes('bangle')) grouped.bangle.push(url);
-                else if (path.includes('earring')) grouped.earring.push(url);
                 else if (path.includes('neckless') || path.includes('necklace')) grouped.necklace.push(url);
                 else if (path.includes('forhead') || path.includes('forehead')) grouped.forehead.push(url);
             }
@@ -45,7 +45,7 @@ const TryOn = () => {
             const processImage = (src) => {
                 return new Promise((resolve) => {
                     const img = new Image();
-                    img.crossOrigin = "Anonymous";
+                    // Removed crossOrigin="Anonymous" as local Vite assets don't need it and it can block loading
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         canvas.width = img.width;
@@ -56,9 +56,9 @@ const TryOn = () => {
                         try {
                             const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                             const data = imageData.data;
-                            // Remove pure white backgrounds (RGB > 240)
+                            // Remove pure white backgrounds (RGB > 245 to protect bright jewelry)
                             for (let i = 0; i < data.length; i += 4) {
-                                if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
+                                if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) {
                                     data[i + 3] = 0; // Transparent
                                 }
                             }
