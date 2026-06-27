@@ -66,8 +66,7 @@ const Layout = ({ children }) => {
     const navLinks = [
         { name: 'Home', path: '/' },
         { name: 'Collection', path: '/shop' },
-        { name: 'Try-On', path: '/try-on' },
-        { name: 'Contact', path: '/#get-in-touch-section' }
+        { name: 'Try-On', path: '/try-on' }
     ];
 
     return (
