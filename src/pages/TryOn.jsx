@@ -97,7 +97,11 @@ const TryOn = () => {
 
     // Reset adjustments when category changes
     useEffect(() => {
-        setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+        if (activeCategory === 'ring') {
+            setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
+        } else {
+            setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+        }
         setActiveIndex(0);
     }, [activeCategory]);
 
