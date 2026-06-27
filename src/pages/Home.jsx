@@ -85,7 +85,7 @@ const SkeletonCard = () => {
 };
 
 // Reusable Luxury Product Card Component
-const ProductCard = ({ product, category, size = "" }) => {
+export const ProductCard = ({ product, category, size = "" }) => {
     const cardRef = useRef(null);
     const [wishlisted, setWishlisted] = useState(false);
 
