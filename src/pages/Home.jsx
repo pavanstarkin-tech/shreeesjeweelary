@@ -200,8 +200,6 @@ export const ProductCard = ({ product, category, size = "" }) => {
 };
 
 const Home = () => {
-    // Popup Banner State
-    const [showPopup, setShowPopup] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -219,13 +217,6 @@ const Home = () => {
             setIsLoading(false);
         }, 500);
     };
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setShowPopup(true);
-        }, 1500);
-        return () => clearTimeout(timer);
-    }, []);
 
     // Global Cursor coordinates
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -558,37 +549,6 @@ const Home = () => {
                 }}
             />
 
-            {/* Promotional Popup Start */}
-            <AnimatePresence>
-                {showPopup && (
-                    <motion.div 
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="promo-popup-overlay" 
-                        onClick={() => setShowPopup(false)}
-                    >
-                        <motion.div 
-                            initial={{ scale: 0.9, y: 50, opacity: 0 }}
-                            animate={{ scale: 1, y: 0, opacity: 1 }}
-                            exit={{ scale: 0.9, y: 50, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className="promo-popup-content" 
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <button className="promo-popup-close" onClick={() => setShowPopup(false)}>
-                                &times;
-                            </button>
-                            <img 
-                                src="https://i.ibb.co/5xGNVSjY/3bc82e9a-2e23-480b-b9d4-8b9a7c54f424.jpg" 
-                                alt="Special Promotion" 
-                                className="promo-popup-img" 
-                            />
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-            {/* Promotional Popup End */}
 
             {/* == Cinematic Hero Section Start == */}
             <section id="premium-hero">
