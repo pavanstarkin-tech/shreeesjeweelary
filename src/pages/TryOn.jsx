@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
-import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
+import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp, ArrowLeft, Settings, X } from 'lucide-react';
 
 const TryOn = () => {
     const videoRef = useRef(null);
@@ -367,156 +368,129 @@ const TryOn = () => {
 
 
     return (
-        <div className="tryon-page-wrapper" style={{ paddingTop: '160px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#ffffff' }}>
-            <div className="container-fluid px-5">
-                <div className="row text-center mb-4">
-                    <div className="col-12">
-                        <h2 className="text-dark" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
-                            Advanced AR Customization
-                        </h2>
-                        <p className="text-muted">Auto-rotating meshes with fine-tune manual adjustments.</p>
-                    </div>
+        <div className="snap-camera-container">
+            {/* Background Camera & Canvas */}
+            <video ref={videoRef} autoPlay playsInline className="snap-video"></video>
+            <canvas ref={canvasRef} className="snap-canvas"></canvas>
+
+            {/* Error Overlay */}
+            {errorMsg && (
+                <div className="snap-error">
+                    <AlertCircle className="me-2" /> {errorMsg}
+                </div>
+            )}
+
+            {/* Loading / Start Overlay */}
+            {!cameraActive && (
+                <div className="snap-overlay-state">
+                    {isModelLoading || !assetsReady ? (
+                        <>
+                            <RefreshCw className="text-white spin-animation mb-3" size={40} />
+                            <h4 className="text-white">Loading Engine & Assets...</h4>
+                        </>
+                    ) : (
+                        <>
+                            <Camera className="text-white mb-3" size={50} />
+                            <button className="btn btn-outline-light px-5 py-3 rounded-pill" onClick={startCamera}>
+                                Enable Camera
+                            </button>
+                        </>
+                    )}
+                </div>
+            )}
+
+            {/* Top Bar: Back & Settings */}
+            <div className="snap-top-bar">
+                <Link to="/" className="snap-icon-btn">
+                    <ArrowLeft size={24} />
+                </Link>
+                <button className="snap-icon-btn" onClick={() => setIsControlsExpanded(!isControlsExpanded)}>
+                    <Settings size={24} />
+                </button>
+            </div>
+
+            {/* Floating Adjustments Panel (Slide in from right) */}
+            <div className={`snap-adjustments-drawer ${isControlsExpanded ? 'open' : ''}`}>
+                <div className="d-flex justify-content-between align-items-center mb-4">
+                    <h5 className="text-white m-0" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune</h5>
+                    <button className="text-white bg-transparent border-0 p-0" onClick={() => setIsControlsExpanded(false)}>
+                        <X size={24} />
+                    </button>
+                </div>
+                
+                <div className="mb-4">
+                    <label className="form-label d-flex justify-content-between text-white-50 small">
+                        <span><Maximize2 size={14} className="me-1"/> Scale</span>
+                        <span>{adjustments.scale.toFixed(1)}x</span>
+                    </label>
+                    <input type="range" className="luxury-slider" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
                 </div>
 
-                {errorMsg && (
-                    <div className="alert alert-danger d-flex align-items-center justify-content-center">
-                        <AlertCircle className="me-2" /> {errorMsg}
-                    </div>
-                )}
+                <div className="mb-4">
+                    <label className="form-label d-flex justify-content-between text-white-50 small">
+                        <span><Move size={14} className="me-1"/> Offset X</span>
+                        <span>{adjustments.offsetX}px</span>
+                    </label>
+                    <input type="range" className="luxury-slider" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
+                </div>
 
-                <div className="row">
-                    {/* LEFT SIDEBAR: Categories & Collapsible Adjustments */}
-                    <div className="col-lg-3 mb-4 mb-lg-0">
-                        <div className="p-4 rounded h-100 shadow-sm" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
-                            <h4 className="text-dark mb-4" style={{ fontFamily: 'Playfair Display' }}>Categories</h4>
-                            
-                            <select 
-                                className="form-select form-select-lg mb-4" 
-                                value={activeCategory} 
-                                onChange={(e) => setActiveCategory(e.target.value)}
-                            >
-                                <option value="bangle">Bangles</option>
-                                <option value="ring">Rings</option>
-                                <option value="necklace">Necklaces</option>
-                                <option value="earring">Earrings</option>
-                                <option value="forehead">Maang Tikka</option>
-                            </select>
+                <div className="mb-4">
+                    <label className="form-label d-flex justify-content-between text-white-50 small">
+                        <span><Move size={14} className="me-1"/> Offset Y</span>
+                        <span>{adjustments.offsetY}px</span>
+                    </label>
+                    <input type="range" className="luxury-slider" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
+                </div>
 
-                            <hr/>
+                <div className="mb-4">
+                    <label className="form-label d-flex justify-content-between text-white-50 small">
+                        <span><RotateCcw size={14} className="me-1"/> Rotation</span>
+                        <span>{adjustments.rotation}°</span>
+                    </label>
+                    <input type="range" className="luxury-slider" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
+                </div>
 
-                            <div 
-                                className="d-flex justify-content-between align-items-center mt-4 mb-3"
-                                style={{ cursor: 'pointer' }}
-                                onClick={() => setIsControlsExpanded(!isControlsExpanded)}
-                            >
-                                <h5 className="text-dark m-0" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune Adjustments</h5>
-                                {isControlsExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-                            </div>
+                <button className="btn btn-luxury-reset text-white border-white w-100 mt-2 py-2" onClick={() => {
+                    if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
+                    else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
+                    else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+                }}>
+                    Reset Defaults
+                </button>
+            </div>
 
-                            <div className={`adjustments-panel ${isControlsExpanded ? 'expanded' : ''}`}>
-                                <div className="mb-4">
-                                    <label className="form-label d-flex justify-content-between text-muted small">
-                                        <span><Maximize2 size={14} className="me-1"/> Scale</span>
-                                        <span>{adjustments.scale.toFixed(1)}x</span>
-                                    </label>
-                                    <input type="range" className="luxury-slider" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
-                                </div>
+            {/* Bottom Floating UI: Categories & Lenses */}
+            <div className="snap-bottom-ui">
+                {/* Categories Pill Menu */}
+                <div className="snap-categories-scroll">
+                    {['bangle', 'ring', 'necklace', 'earring', 'forehead'].map(cat => (
+                        <button 
+                            key={cat}
+                            className={`snap-category-pill ${activeCategory === cat ? 'active' : ''}`}
+                            onClick={() => {
+                                setActiveCategory(cat);
+                                setIsControlsExpanded(false); // Close drawer on switch
+                            }}
+                        >
+                            {cat === 'bangle' ? 'Bangles' : cat === 'ring' ? 'Rings' : cat === 'necklace' ? 'Necklaces' : cat === 'earring' ? 'Earrings' : 'Maang Tikka'}
+                        </button>
+                    ))}
+                </div>
 
-                                <div className="mb-4">
-                                    <label className="form-label d-flex justify-content-between text-muted small">
-                                        <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
-                                        <span>{adjustments.offsetX}px</span>
-                                    </label>
-                                    <input type="range" className="luxury-slider" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
-                                </div>
-
-                                <div className="mb-4">
-                                    <label className="form-label d-flex justify-content-between text-muted small">
-                                        <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
-                                        <span>{adjustments.offsetY}px</span>
-                                    </label>
-                                    <input type="range" className="luxury-slider" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
-                                </div>
-
-                                <div className="mb-4">
-                                    <label className="form-label d-flex justify-content-between text-muted small">
-                                        <span><RotateCcw size={14} className="me-1"/> Rotation</span>
-                                        <span>{adjustments.rotation}°</span>
-                                    </label>
-                                    <input type="range" className="luxury-slider" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
-                                </div>
-
-                                <button className="btn btn-luxury-reset w-100 mt-2 py-2" onClick={() => {
-                                    if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
-                                    else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
-                                    else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
-                                }}>
-                                    Reset Defaults
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* MAIN CAMERA VIEW */}
-                    <div className="col-lg-7 mb-4 mb-lg-0">
-                        <div className="ar-container h-100" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', minHeight: '600px' }}>
-                            <video ref={videoRef} autoPlay playsInline style={{ display: 'none' }}></video>
-                            <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></canvas>
-
-                            {!cameraActive && (
-                                <div className="ar-overlay-state d-flex flex-column justify-content-center align-items-center" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.8)' }}>
-                                    {isModelLoading || !assetsReady ? (
-                                        <>
-                                            <RefreshCw className="text-white spin-animation mb-3" size={40} />
-                                            <h4 className="text-white">Loading Engine & Processing Assets...</h4>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Camera className="text-white mb-3" size={50} />
-                                            <button className="btn btn-outline-light px-5 py-3 rounded-pill" onClick={startCamera}>
-                                                Enable Camera
-                                            </button>
-                                        </>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* RIGHT SIDEBAR: Variations Gallery (Product Cards Style) */}
-                    <div className="col-lg-2">
-                        <div className="p-3 rounded h-100 shadow-sm d-flex flex-column" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef', maxHeight: '600px' }}>
-                            <h5 className="mb-3 text-center" style={{ fontFamily: 'Playfair Display' }}>Select Design</h5>
-                            
-                            <div className="variations-grid flex-grow-1 overflow-auto pe-2" style={{ overflowY: 'auto', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px', alignContent: 'start' }}>
-                                {processedAssets[activeCategory]?.map((canvasObj, idx) => (
-                                    <div 
-                                        key={idx}
-                                        onClick={() => setActiveIndex(idx)}
-                                        className={`variation-card ${activeIndex === idx ? 'active' : ''}`}
-                                        style={{
-                                            width: '100%',
-                                            aspectRatio: '1/1',
-                                            borderRadius: '12px',
-                                            border: activeIndex === idx ? '3px solid #D4AF37' : '1px solid #ddd',
-                                            backgroundColor: '#fff', // Pure white looks premium for cards
-                                            cursor: 'pointer',
-                                            backgroundImage: `url("${canvasObj.thumbnailUrl}")`,
-                                            backgroundSize: 'contain',
-                                            backgroundPosition: 'center',
-                                            backgroundRepeat: 'no-repeat',
-                                            boxShadow: activeIndex === idx ? '0 10px 20px rgba(212,175,55,0.2)' : '0 4px 6px rgba(0,0,0,0.05)',
-                                            transform: activeIndex === idx ? 'scale(1.02)' : 'scale(1)',
-                                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                                        }}
-                                    />
-                                ))}
-                                {processedAssets[activeCategory]?.length === 0 && (
-                                    <p className="text-muted small text-center mt-4">No designs found.</p>
-                                )}
-                            </div>
-                        </div>
-                    </div>
+                {/* Circular Lenses (Variations) */}
+                <div className="snap-lenses-scroll">
+                    {processedAssets[activeCategory]?.map((canvasObj, idx) => (
+                        <button 
+                            key={idx}
+                            onClick={() => setActiveIndex(idx)}
+                            className={`snap-lens ${activeIndex === idx ? 'active' : ''}`}
+                            style={{ backgroundImage: `url("${canvasObj.thumbnailUrl}")` }}
+                            aria-label={`Select variation ${idx + 1}`}
+                        />
+                    ))}
+                    {processedAssets[activeCategory]?.length === 0 && (
+                        <p className="text-white-50 small text-center mt-4 w-100">No designs found.</p>
+                    )}
                 </div>
             </div>
         </div>
