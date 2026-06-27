@@ -638,7 +638,7 @@ const Home = () => {
 
             {/* Redesigned 1: Our Collections Category Grid */}
             <section id="category-grid-section" className="bg-cream-gradient">
-                <div className="container-fluid" style={{ width: '80%', margin: '0 auto' }}>
+                <div className="container-fluid" style={{ width: '90%', margin: '0 auto' }}>
                     {/* Section Header */}
                     <div className="row">
                         <div className="col-lg-12 text-center">
@@ -695,8 +695,8 @@ const Home = () => {
                     <div className="row">
                         <AnimatePresence mode="popLayout">
                             {isLoading ? (
-                                [...Array(4)].map((_, index) => (
-                                    <div key={`skel-col-${index}`} className="col-lg-3 col-md-6 col-sm-6 mb-4">
+                                [...Array(5)].map((_, index) => (
+                                    <div key={`skel-col-${index}`} className="col-lg-custom-5 col-md-4 col-sm-6 col-6 mb-4">
                                         <SkeletonCard />
                                     </div>
                                 ))
@@ -709,7 +709,7 @@ const Home = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
                                         transition={{ duration: 0.6, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                                        className="col-lg-3 col-md-6 col-sm-6 mb-4"
+                                        className="col-lg-custom-5 col-md-4 col-sm-6 col-6 mb-4"
                                     >
                                         <ProductCard product={product} category={activeTab} />
                                     </motion.div>
