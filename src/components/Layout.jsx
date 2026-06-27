@@ -10,7 +10,9 @@ import {
     ShieldCheck,
     Wrench,
     ArrowUp,
-    Send
+    Send,
+    Menu,
+    X
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -20,6 +22,7 @@ const Layout = ({ children }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [newsletterEmail, setNewsletterEmail] = useState('');
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Scroll listener for shrinking header and show scroll-to-top
     useEffect(() => {
@@ -41,9 +44,10 @@ const Layout = ({ children }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Scroll to top on route change
+    // Scroll to top on route change and close mobile menu
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        setIsMobileMenuOpen(false);
     }, [currentPath]);
 
     const handleScrollToTop = (e) => {
@@ -83,7 +87,16 @@ const Layout = ({ children }) => {
                         </Link>
                     </div>
 
-                    <nav className="navbar-links">
+                    {/* Mobile Menu Toggle */}
+                    <button 
+                        className="mobile-menu-toggle d-lg-none"
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Toggle navigation"
+                    >
+                        {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                    </button>
+
+                    <nav className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
                         <ul>
                             {navLinks.map((link) => (
                                 <li key={link.name}>
@@ -91,6 +104,7 @@ const Layout = ({ children }) => {
                                         <a 
                                             href={link.path} 
                                             className={currentPath === link.path ? 'active' : ''}
+                                            onClick={() => setIsMobileMenuOpen(false)}
                                         >
                                             {link.name}
                                         </a>
@@ -98,6 +112,7 @@ const Layout = ({ children }) => {
                                         <Link 
                                             to={link.path} 
                                             className={currentPath === link.path ? 'active' : ''}
+                                            onClick={() => setIsMobileMenuOpen(false)}
                                         >
                                             {link.name}
                                             {currentPath === link.path && (
