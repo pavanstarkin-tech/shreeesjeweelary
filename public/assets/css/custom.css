@@ -2312,3 +2312,44 @@ section {
     transform: translateX(8px);
     color: var(--clr-white) !important;
 }
+
+/* ==========================================
+   HERO VIDEO BACKGROUND
+   ========================================== */
+#premium-hero {
+    position: relative;
+    overflow: hidden;
+    background: #000 !important; /* Override any static image */
+}
+
+.hero-video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-video-wrapper iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw; /* 16:9 aspect ratio */
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.hero-overlay {
+    z-index: 1 !important;
+}
+
+.hero-particles, .hero-content {
+    z-index: 2;
+    position: relative;
+}
