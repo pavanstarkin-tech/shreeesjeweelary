@@ -2392,6 +2392,13 @@ html {
     }
 
     /* Mobile Navbar */
+    .premium-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
     .mobile-menu-toggle {
         background: transparent;
         border: none;
@@ -2399,6 +2406,7 @@ html {
         cursor: pointer;
         z-index: 1000;
         display: block;
+        margin-left: auto;
     }
     
     .navbar-links {
