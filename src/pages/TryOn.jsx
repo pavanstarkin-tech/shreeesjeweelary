@@ -115,10 +115,15 @@ const TryOn = () => {
                 const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (poseResults.landmarks) {
                     for (const landmarks of poseResults.landmarks) {
-                        // Filter out Face (0-10) and Hands (17-22) to avoid overlapping with dedicated models
-                        const filteredPoseConnections = PoseLandmarker.POSE_CONNECTIONS.filter(conn => 
-                            conn.start > 10 && conn.end > 10 && conn.start < 17 && conn.end < 17
-                        );
+                        const filteredPoseConnections = PoseLandmarker.POSE_CONNECTIONS.filter(conn => {
+                            // Filter out Face and Hands
+                            if (conn.start <= 10 || conn.end <= 10 || conn.start >= 17 || conn.end >= 17) return false;
+                            // Remove Shoulder to Elbow connections
+                            const leftArm = (conn.start === 11 && conn.end === 13) || (conn.start === 13 && conn.end === 11);
+                            const rightArm = (conn.start === 12 && conn.end === 14) || (conn.start === 14 && conn.end === 12);
+                            if (leftArm || rightArm) return false;
+                            return true;
+                        });
                         const filteredPoseLandmarks = landmarks.filter((_, index) => 
                             index > 10 && index < 17
                         );
