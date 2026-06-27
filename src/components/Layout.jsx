@@ -157,7 +157,7 @@ const Layout = ({ children }) => {
             </main>
 
             {/* Luxury Footer Start */}
-            <footer className="luxury-footer">
+            <footer className="luxury-footer" id="contact">
                 <div className="container">
                     <div className="row">
                         {/* Column 1: Brand & Logo */}
@@ -193,8 +193,7 @@ const Layout = ({ children }) => {
                                 <li><Link to="/">Home</Link></li>
                                 <li><Link to="/shop">Collections</Link></li>
                                 <li><Link to="/try-on">Virtual Try-On</Link></li>
-                                <li><Link to="/about">Our Legacy</Link></li>
-                                <li><Link to="/contact">Consultation</Link></li>
+                                <li><Link to="/#contact">Consultation</Link></li>
                             </ul>
                         </div>
 
