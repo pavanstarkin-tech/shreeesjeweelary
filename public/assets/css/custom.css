@@ -2242,3 +2242,28 @@ section {
     0% { top: -20px; }
     100% { top: 60px; }
 }
+
+/* ==========================================
+   STICKY SIDEBAR FOR SHOP PAGE
+   ========================================== */
+@media (min-width: 992px) {
+    #sidebar-area-wrap {
+        position: sticky;
+        top: 140px; /* Aligns with the new top padding */
+        height: calc(100vh - 160px);
+        overflow-y: auto;
+        padding-right: 15px; /* Space for custom scrollbar */
+    }
+    
+    /* Custom Scrollbar for Sidebar */
+    #sidebar-area-wrap::-webkit-scrollbar {
+        width: 4px;
+    }
+    #sidebar-area-wrap::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    #sidebar-area-wrap::-webkit-scrollbar-thumb {
+        background: var(--clr-gold-theme);
+        border-radius: 4px;
+    }
+}
