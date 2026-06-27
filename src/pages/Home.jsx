@@ -634,45 +634,7 @@ const Home = () => {
             </section>
             {/* == Premium Hero Section End == */}
 
-            {/* Animated Statistics fold */}
-            <div className="hero-stats-row">
-                <div className="container">
-                    <div className="row justify-content-center">
-                        <div className="col-lg-3 col-md-6 col-6">
-                            <div className="stat-card">
-                                <div className="stat-number">
-                                    <StatCounter to={15} suffix="+" />
-                                </div>
-                                <div className="stat-label">Years of Legacy</div>
-                            </div>
-                        </div>
-                        <div className="col-lg-3 col-md-6 col-6">
-                            <div className="stat-card">
-                                <div className="stat-number">
-                                    <StatCounter to={5000} suffix="+" />
-                                </div>
-                                <div className="stat-label">Patrons Valued</div>
-                            </div>
-                        </div>
-                        <div className="col-lg-3 col-md-6 col-6">
-                            <div className="stat-card">
-                                <div className="stat-number">
-                                    <StatCounter to={1200} suffix="+" />
-                                </div>
-                                <div className="stat-label">Masterpiece Designs</div>
-                            </div>
-                        </div>
-                        <div className="col-lg-3 col-md-6 col-6">
-                            <div className="stat-card">
-                                <div className="stat-number">
-                                    <StatCounter to={4.9} decimals={1} suffix="★" />
-                                </div>
-                                <div className="stat-label">Trust Rating</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
 
             {/* Redesigned 1: Our Collections Category Grid */}
             <section id="category-grid-section" className="bg-cream-gradient">
