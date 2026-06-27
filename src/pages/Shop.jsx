@@ -75,7 +75,7 @@ const Shop = () => {
             <div className="ruby-container">
                 <div className="row">
                     {/*  Sidebar Area Start  */}
-                    <div className="col-lg-3 mt-5 mt-lg-0">
+                    <div className="col-lg-2 mt-5 mt-lg-0">
                         <div id="sidebar-area-wrap">
                             <div className="single-sidebar-wrap">
                                 <h2 className="sidebar-title">Shop By</h2>
@@ -109,7 +109,7 @@ const Shop = () => {
                     {/*  Sidebar Area End  */}
 
                     {/*  Shop Page Content Start  */}
-                    <div className="col-lg-9 order-first order-lg-last">
+                    <div className="col-lg-10 order-first order-lg-last">
                         <div className="shop-page-content-wrap">
                             <div className="products-settings-option d-block d-md-flex">
                                 <div className="product-cong-left d-flex align-items-center">
