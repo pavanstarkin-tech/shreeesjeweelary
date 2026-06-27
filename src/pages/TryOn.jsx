@@ -67,8 +67,8 @@ const TryOn = () => {
                             console.error("Canvas pixel manipulation failed", e);
                         }
                         
-                        // Attach thumbnail for UI rendering
-                        canvas.thumbnailUrl = src;
+                        // Attach thumbnail for UI rendering (using the transparent processed canvas!)
+                        canvas.thumbnailUrl = canvas.toDataURL();
                         resolve(canvas);
                     };
                     img.src = src;
