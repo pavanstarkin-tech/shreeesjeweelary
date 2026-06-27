@@ -701,8 +701,8 @@ const Home = () => {
                     <div className="row">
                         <AnimatePresence mode="popLayout">
                             {isLoading ? (
-                                [...Array(4)].map((_, index) => (
-                                    <div key={`skel-col-${index}`} className="col-lg-3 col-md-6 col-sm-6 mb-4">
+                                [...Array(3)].map((_, index) => (
+                                    <div key={`skel-col-${index}`} className="col-lg-4 col-md-6 col-sm-6 mb-4">
                                         <SkeletonCard />
                                     </div>
                                 ))
@@ -715,7 +715,7 @@ const Home = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
                                         transition={{ duration: 0.6, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                                        className="col-lg-3 col-md-6 col-sm-6 mb-4"
+                                        className="col-lg-4 col-md-6 col-sm-6 mb-4"
                                     >
                                         <ProductCard product={product} category={activeTab} />
                                     </motion.div>
