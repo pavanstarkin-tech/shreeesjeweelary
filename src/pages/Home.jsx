@@ -133,17 +133,13 @@ const ProductCard = ({ product, category, size = "" }) => {
                 />
                 
                 <div className="quick-actions-overlay">
-                    <button className="action-btn-circle" title="Quick View" onClick={(e) => handleActionClick(e, "Quick View")}>
-                        <Eye size={16} />
-                    </button>
-                    <button className="action-btn-circle" title="Wishlist" onClick={handleWishlistClick}>
-                        <Heart size={16} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#fff" }} />
-                    </button>
-                    <button className="action-btn-circle" title="Share" onClick={(e) => handleActionClick(e, "Share")}>
-                        <i className="fa fa-share-alt"></i>
-                    </button>
-                    <button className="action-btn-circle" title="Compare" onClick={(e) => handleActionClick(e, "Compare")}>
-                        <i className="fa fa-columns"></i>
+                    <button 
+                        className="action-btn-circle" 
+                        title="Virtual Try On" 
+                        onClick={(e) => handleActionClick(e, "Virtual Try On")}
+                        style={{ width: 'auto', padding: '0 20px', borderRadius: '20px', fontWeight: 'bold', fontSize: '12px', gap: '6px' }}
+                    >
+                        <i className="fa fa-camera"></i> Try On
                     </button>
                 </div>
                 
