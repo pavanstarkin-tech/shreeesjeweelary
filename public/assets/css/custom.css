@@ -2378,3 +2378,97 @@ section {
 html {
     scroll-behavior: smooth;
 }
+
+/* ==========================================
+   MOBILE RESPONSIVENESS (Max Width: 991px)
+   ========================================== */
+.page-padding-top {
+    padding-top: 190px;
+}
+
+@media (max-width: 991px) {
+    .page-padding-top {
+        padding-top: 120px;
+    }
+
+    /* Mobile Navbar */
+    .mobile-menu-toggle {
+        background: transparent;
+        border: none;
+        color: var(--clr-gold-theme);
+        cursor: pointer;
+        z-index: 1000;
+        display: block;
+    }
+    
+    .navbar-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(10, 15, 25, 0.98);
+        backdrop-filter: blur(10px);
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: left 0.4s ease-in-out;
+        z-index: 999;
+    }
+    
+    .navbar-links.mobile-open {
+        left: 0;
+    }
+    
+    .navbar-links ul {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+        padding: 0;
+    }
+    
+    .navbar-links ul li a {
+        font-size: 24px;
+        color: #fff;
+    }
+    
+    /* Hero Section */
+    #premium-hero .hero-logo {
+        height: 90px;
+    }
+    #premium-hero .hero-title {
+        font-size: 2.5rem;
+        white-space: normal; /* Allow wrapping on small screens */
+        text-align: center;
+    }
+    #premium-hero .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+    }
+    .hero-video-wrapper iframe {
+        transform: translate(-50%, -50%) scale(1.3); /* Ensure video fills screen on mobile */
+    }
+
+    /* Category Tabs */
+    .category-tabs-wrapper {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+    .category-tabs-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Footer Stacking */
+    .footer-col {
+        margin-bottom: 40px;
+    }
+    
+    /* Product Grid */
+    .product-card {
+        margin-bottom: 20px;
+    }
+}
