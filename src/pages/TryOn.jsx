@@ -1,6 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
 import { Camera, RefreshCw, AlertCircle } from 'lucide-react';
+
+// Import Assets
+import ringAsset from '../assets/tryon/rings (5).png';
+import bangleAsset from '../assets/tryon/bangles (5).png';
+import earringAsset from '../assets/tryon/earrings (7).png';
+import necklaceAsset from '../assets/tryon/neckless (1).png';
+import foreheadAsset from '../assets/tryon/forhead.png';
 
 const TryOn = () => {
     const videoRef = useRef(null);
@@ -8,14 +15,32 @@ const TryOn = () => {
     const [isModelLoading, setIsModelLoading] = useState(true);
     const [cameraActive, setCameraActive] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
+    const [mode, setMode] = useState('ring'); // ring, bangle, necklace, earrings, forehead
     const requestRef = useRef(null);
 
     const handLandmarkerRef = useRef(null);
     const faceLandmarkerRef = useRef(null);
     const poseLandmarkerRef = useRef(null);
 
+    // Load Images into memory for canvas rendering
+    const images = useMemo(() => {
+        const loadImg = (src) => {
+            const img = new Image();
+            img.src = src;
+            return img;
+        };
+        return {
+            ring: loadImg(ringAsset),
+            bangle: loadImg(bangleAsset),
+            earring: loadImg(earringAsset),
+            necklace: loadImg(necklaceAsset),
+            forehead: loadImg(foreheadAsset)
+        };
+    }, []);
+
     // Initialize MediaPipe Models
     useEffect(() => {
+        let isMounted = true;
         const initializeModels = async () => {
             try {
                 const vision = await FilesetResolver.forVisionTasks(
@@ -50,15 +75,18 @@ const TryOn = () => {
                     numPoses: 1
                 });
 
-                setIsModelLoading(false);
+                if (isMounted) setIsModelLoading(false);
             } catch (err) {
                 console.error("Error loading MediaPipe models:", err);
-                setErrorMsg("Failed to load AR models. Please check your internet connection.");
-                setIsModelLoading(false);
+                if (isMounted) {
+                    setErrorMsg("Failed to load AR models. Please check your internet connection.");
+                    setIsModelLoading(false);
+                }
             }
         };
 
         initializeModels();
+        return () => { isMounted = false; };
     }, []);
 
     // Start Camera
@@ -79,6 +107,12 @@ const TryOn = () => {
         }
     };
 
+    // Helper to draw an image centered at a landmark
+    const drawCenteredImage = (ctx, img, x, y, width, height) => {
+        if (!img.complete || img.naturalWidth === 0) return;
+        ctx.drawImage(img, x - width / 2, y - height / 2, width, height);
+    };
+
     // Render AR Overlays
     const renderLoop = () => {
         if (!videoRef.current || !canvasRef.current || !cameraActive) {
@@ -89,9 +123,7 @@ const TryOn = () => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
-        const drawingUtils = new DrawingUtils(ctx);
 
-        // Ensure canvas matches video size perfectly
         if (canvas.width !== video.videoWidth) {
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
@@ -104,82 +136,100 @@ const TryOn = () => {
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
         
-        // Draw the video frame to the canvas
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
         let startTimeMs = performance.now();
 
         try {
-            // 1. Pose Tracking (Shoulders, Neck, Torso, Arms)
-            if (poseLandmarkerRef.current) {
+            // ==========================================
+            // 1. BANGLES (Pose Tracking - Wrists)
+            // ==========================================
+            if (mode === 'bangle' && poseLandmarkerRef.current) {
                 const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (poseResults.landmarks) {
                     for (const landmarks of poseResults.landmarks) {
-                        const filteredPoseConnections = PoseLandmarker.POSE_CONNECTIONS.filter(conn => {
-                            // Filter out Face and Hands
-                            if (conn.start <= 10 || conn.end <= 10 || conn.start >= 17 || conn.end >= 17) return false;
-                            // Remove Shoulder to Elbow connections
-                            const leftArm = (conn.start === 11 && conn.end === 13) || (conn.start === 13 && conn.end === 11);
-                            const rightArm = (conn.start === 12 && conn.end === 14) || (conn.start === 14 && conn.end === 12);
-                            if (leftArm || rightArm) return false;
-                            return true;
-                        });
-                        const filteredPoseLandmarks = landmarks.filter((_, index) => 
-                            index > 10 && index < 17
-                        );
+                        const leftWrist = landmarks[15];
+                        const rightWrist = landmarks[16];
+                        
+                        const bangleWidth = 140;
+                        const bangleHeight = 140;
 
-                        drawingUtils.drawConnectors(landmarks, filteredPoseConnections, {
-                            color: "#00FFFF", // Cyan body connections
-                            lineWidth: 4
-                        });
-                        drawingUtils.drawLandmarks(filteredPoseLandmarks, {
-                            color: "#FFFFFF",
-                            lineWidth: 2,
-                            radius: 6
-                        });
+                        if (leftWrist && leftWrist.visibility > 0.5) {
+                            drawCenteredImage(ctx, images.bangle, leftWrist.x * canvas.width, leftWrist.y * canvas.height, bangleWidth, bangleHeight);
+                        }
+                        if (rightWrist && rightWrist.visibility > 0.5) {
+                            drawCenteredImage(ctx, images.bangle, rightWrist.x * canvas.width, rightWrist.y * canvas.height, bangleWidth, bangleHeight);
+                        }
                     }
                 }
             }
 
-            // 2. Face Tracking (Full facial mesh)
-            if (faceLandmarkerRef.current) {
+            // ==========================================
+            // 2. FACE TRACKING (Necklace, Earrings, Forehead)
+            // ==========================================
+            if ((mode === 'necklace' || mode === 'earrings' || mode === 'forehead') && faceLandmarkerRef.current) {
                 const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (faceResults.faceLandmarks) {
                     for (const landmarks of faceResults.faceLandmarks) {
-                        // Isolate specific jewelry anchor points
-                        const anchorIndices = [10, 234, 454, 152]; // Forehead, Left Ear, Right Ear, Chin
-                        const anchorLandmarks = anchorIndices.map(index => landmarks[index]).filter(Boolean);
                         
-                        // Draw distinct markers on these specific points
-                        drawingUtils.drawLandmarks(anchorLandmarks, {
-                            color: "#FF00FF", // Magenta for jewelry anchors
-                            lineWidth: 3,
-                            radius: 8
-                        });
+                        // FOREHEAD (Maang Tikka)
+                        if (mode === 'forehead') {
+                            const forehead = landmarks[10];
+                            if (forehead) {
+                                drawCenteredImage(ctx, images.forehead, forehead.x * canvas.width, (forehead.y * canvas.height) - 20, 100, 140);
+                            }
+                        }
 
-                        // Optionally outline the face oval to connect them
-                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { 
-                            color: "#E0E0E080", // Semi-transparent white
-                            lineWidth: 2
-                        });
+                        // NECKLACE
+                        if (mode === 'necklace') {
+                            const chin = landmarks[152];
+                            if (chin) {
+                                // Anchor the necklace below the chin
+                                drawCenteredImage(ctx, images.necklace, chin.x * canvas.width, (chin.y * canvas.height) + 140, 320, 320);
+                            }
+                        }
+
+                        // EARRINGS (Cropping Pair Image)
+                        if (mode === 'earrings') {
+                            const leftEar = landmarks[234];
+                            const rightEar = landmarks[454];
+                            const img = images.earring;
+
+                            if (img.complete && img.naturalWidth > 0) {
+                                const halfWidth = img.naturalWidth / 2;
+                                const eHeight = img.naturalHeight;
+                                const renderWidth = 80;
+                                const renderHeight = (eHeight / halfWidth) * renderWidth;
+
+                                if (leftEar) {
+                                    const x = leftEar.x * canvas.width;
+                                    const y = leftEar.y * canvas.height;
+                                    // Draw Right Half of image on the Left Ear (mirrored perspective)
+                                    ctx.drawImage(img, halfWidth, 0, halfWidth, eHeight, x - (renderWidth/2), y, renderWidth, renderHeight);
+                                }
+                                if (rightEar) {
+                                    const x = rightEar.x * canvas.width;
+                                    const y = rightEar.y * canvas.height;
+                                    // Draw Left Half of image on the Right Ear (mirrored perspective)
+                                    ctx.drawImage(img, 0, 0, halfWidth, eHeight, x - (renderWidth/2), y, renderWidth, renderHeight);
+                                }
+                            }
+                        }
                     }
                 }
             }
 
-            // 3. Hand Tracking (Fingers)
-            if (handLandmarkerRef.current) {
+            // ==========================================
+            // 3. RINGS (Hand Tracking)
+            // ==========================================
+            if (mode === 'ring' && handLandmarkerRef.current) {
                 const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (handResults.landmarks) {
                     for (const landmarks of handResults.landmarks) {
-                        drawingUtils.drawConnectors(landmarks, HandLandmarker.HAND_CONNECTIONS, {
-                            color: "#00FF00", // Green hand connections
-                            lineWidth: 3
-                        });
-                        drawingUtils.drawLandmarks(landmarks, {
-                            color: "#FF0000",
-                            lineWidth: 2,
-                            radius: 4
-                        });
+                        const ringFingerBase = landmarks[13];
+                        if (ringFingerBase) {
+                            drawCenteredImage(ctx, images.ring, ringFingerBase.x * canvas.width, ringFingerBase.y * canvas.height, 70, 70);
+                        }
                     }
                 }
             }
@@ -192,7 +242,6 @@ const TryOn = () => {
         requestRef.current = requestAnimationFrame(renderLoop);
     };
 
-    // Trigger Render Loop when camera is active
     useEffect(() => {
         if (cameraActive) {
             requestRef.current = requestAnimationFrame(renderLoop);
@@ -200,7 +249,7 @@ const TryOn = () => {
         return () => {
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
         };
-    }, [cameraActive]);
+    }, [cameraActive, mode]); // Rerun effect when mode changes
 
 
     return (
@@ -209,9 +258,9 @@ const TryOn = () => {
                 <div className="row text-center mb-5">
                     <div className="col-12">
                         <h2 className="text-dark" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
-                            Full-Body AI Tracking
+                            Virtual Try-On
                         </h2>
-                        <p className="text-muted">Simultaneous Pose, Face, and Hand skeletal tracking.</p>
+                        <p className="text-muted">Experience our luxury pieces instantly using AI tracking.</p>
                     </div>
                 </div>
 
@@ -222,10 +271,9 @@ const TryOn = () => {
                 )}
 
                 <div className="row justify-content-center">
-                    <div className="col-lg-10">
-                        <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.5)', backgroundColor: '#000', aspectRatio: '16/9' }}>
+                    <div className="col-lg-8">
+                        <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', aspectRatio: '16/9' }}>
                             
-                            {/* Hidden Video element for MediaPipe feed */}
                             <video 
                                 ref={videoRef} 
                                 autoPlay 
@@ -233,7 +281,6 @@ const TryOn = () => {
                                 style={{ display: 'none' }}
                             ></video>
 
-                            {/* Canvas for rendering Camera + AR Overlays */}
                             <canvas 
                                 ref={canvasRef}
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -257,11 +304,51 @@ const TryOn = () => {
                                 </div>
                             )}
                         </div>
-                        
-                        <div className="mt-4 p-4 rounded text-center" style={{ backgroundColor: 'rgba(255, 215, 0, 0.1)', border: '1px solid #FFD700' }}>
-                            <p className="text-dark mb-0">
-                                <strong>System Status:</strong> Running FaceLandmarker, HandLandmarker, and PoseLandmarker simultaneously via WebAssembly GPU delegation. Step back to view full shoulder and neck tracking.
-                            </p>
+                    </div>
+
+                    {/* Controls Sidebar */}
+                    <div className="col-lg-4 mt-4 mt-lg-0">
+                        <div className="ar-controls p-4 h-100" style={{ backgroundColor: '#f8f9fa', borderRadius: '15px', border: '1px solid #e9ecef' }}>
+                            <h4 className="text-dark mb-4" style={{ fontFamily: 'Playfair Display' }}>Select Jewelry</h4>
+                            
+                            <div className="d-grid gap-3">
+                                <button 
+                                    className={`btn ${mode === 'ring' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
+                                    onClick={() => setMode('ring')}
+                                >
+                                    Bridal Ring
+                                </button>
+                                <button 
+                                    className={`btn ${mode === 'bangle' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
+                                    onClick={() => setMode('bangle')}
+                                >
+                                    Gold Bangle
+                                </button>
+                                <button 
+                                    className={`btn ${mode === 'necklace' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
+                                    onClick={() => setMode('necklace')}
+                                >
+                                    Ruby Necklace
+                                </button>
+                                <button 
+                                    className={`btn ${mode === 'earrings' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
+                                    onClick={() => setMode('earrings')}
+                                >
+                                    Drop Earrings
+                                </button>
+                                <button 
+                                    className={`btn ${mode === 'forehead' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
+                                    onClick={() => setMode('forehead')}
+                                >
+                                    Maang Tikka
+                                </button>
+                            </div>
+
+                            <div className="mt-5 p-3 rounded" style={{ backgroundColor: 'rgba(0, 0, 0, 0.05)', borderLeft: '4px solid #000' }}>
+                                <p className="text-muted mb-0 small">
+                                    <strong>Tips:</strong> For rings and bangles, show your hands clearly. For necklaces, earrings, and headpieces, face the camera directly in a well-lit environment.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
