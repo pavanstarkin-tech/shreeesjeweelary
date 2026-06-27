@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Splash from './components/Splash';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -15,11 +15,8 @@ import Product from './pages/Product';
 import NotFound from './pages/NotFound';
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
-
   return (
     <>
-      {showSplash && <Splash onComplete={() => setShowSplash(false)} />}
       <Router>
       <Layout>
         <Routes>
