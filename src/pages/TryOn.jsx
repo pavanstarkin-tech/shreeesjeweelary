@@ -22,8 +22,9 @@ const TryOn = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [adjustments, setAdjustments] = useState({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
 
-    const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
+    const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
     const [assetsReady, setAssetsReady] = useState(false);
+    const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] }); // Keep ref for renderLoop
 
     // Dynamic Asset Loading using Vite import.meta.glob
     useEffect(() => {
@@ -35,17 +36,17 @@ const TryOn = () => {
             // Organize into categories correctly
             for (const path in rawAssets) {
                 const url = rawAssets[path].default;
-                if (path.includes('earring')) grouped.earring.push(url);
-                else if (path.includes('ring')) grouped.ring.push(url);
-                else if (path.includes('bangle')) grouped.bangle.push(url);
-                else if (path.includes('neckless') || path.includes('necklace')) grouped.necklace.push(url);
-                else if (path.includes('forhead') || path.includes('forehead')) grouped.forehead.push(url);
+                const lowerPath = path.toLowerCase();
+                if (lowerPath.includes('earring')) grouped.earring.push(url);
+                else if (lowerPath.includes('ring')) grouped.ring.push(url);
+                else if (lowerPath.includes('bangle')) grouped.bangle.push(url);
+                else if (lowerPath.includes('neck')) grouped.necklace.push(url);
+                else if (lowerPath.includes('forhead') || lowerPath.includes('forehead') || lowerPath.includes('tikka')) grouped.forehead.push(url);
             }
 
             const processImage = (src) => {
                 return new Promise((resolve) => {
                     const img = new Image();
-                    // Removed crossOrigin="Anonymous" as local Vite assets don't need it and it can block loading
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         canvas.width = img.width;
@@ -75,6 +76,7 @@ const TryOn = () => {
                 });
             };
 
+            const finalAssets = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
             // Process all grouped assets
             for (const key in grouped) {
                 const processed = [];
@@ -82,9 +84,11 @@ const TryOn = () => {
                     const canvas = await processImage(url);
                     processed.push(canvas);
                 }
-                processedAssetsRef.current[key] = processed;
+                finalAssets[key] = processed;
+                processedAssetsRef.current[key] = processed; // Update ref for AR loop
             }
 
+            setProcessedAssets(finalAssets); // Update state for UI Gallery
             setAssetsReady(true);
         };
 
