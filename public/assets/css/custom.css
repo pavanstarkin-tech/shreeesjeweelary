@@ -2344,7 +2344,7 @@ section {
     height: 56.25vw; /* 16:9 aspect ratio */
     min-height: 100vh;
     min-width: 177.77vh;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(1.15); /* Zoom in to hide edges/controls */
     pointer-events: none;
 }
 
