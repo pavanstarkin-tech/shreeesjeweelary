@@ -61,100 +61,147 @@ const allProducts = [
 const Shop = () => {
     return (
         <>
-
-{/* == Page Title Area Start == */}
-<div id="page-title-area">
-    <div className="container">
-        <div className="row">
-            <div className="col-12 text-center">
-                <div className="page-title-content">
-                    <h1>Shop</h1>
-                    <ul className="breadcrumb">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html" className="active">Shop</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{/* == Page Title Area End == */}
-
-{/* == Page Content Wrapper Start == */}
-<div id="page-content-wrapper" className="p-9">
-    <div className="ruby-container">
-        <div className="row">
-            {/*  Sidebar Area Start  */}
-            <div className="col-lg-3 mt-5 mt-lg-0">
-                <div id="sidebar-area-wrap">
-                    {/*  Single Sidebar Item Start  */}
-                    <div className="single-sidebar-wrap">
-                        <h2 className="sidebar-title">Shop By</h2>
-                        <div className="sidebar-body">
-                            <div className="shopping-option">
-                                <h3>Shopping Options</h3>
-                                <div className="shopping-option-item">
-                                    <h4>Color</h4>
-                                    <ul className="color-option-select d-flex">
-                                        <li className="color-item black">
-                                            <div className="color-hvr">
-                                                <span className="color-fill"></span>
-                                                <span className="color-name">Black</span>
-                                            </div>
-                                        </li>
-
-                                        <li className="color-item green">
-                                            <div className="color-hvr">
-                                                <span className="color-fill"></span>
-                                                <span className="color-name">green</span>
-                                            </div>
-                                        </li>
-
-                                        <li className="color-item red">
-                                            <div className="color-hvr">
-                                                <span className="color-fill"></span>
-                                                <span className="color-name">red</span>
-                                            </div>
-                                        </li>
-
-                                        <li className="color-item yellow">
-                                            <div className="color-hvr">
-                                                <span className="color-fill"></span>
-                                                <span className="color-name">yellow</span>
-                                            </div>
-                                        </li>
-
-                                        <li className="color-item orange">
-                                            <div className="color-hvr">
-                                                <span className="color-fill"></span>
-                            <ul className="pagination">
-                                <li><a href="#" aria-label="Previous">&laquo;</a></li>
-                                <li><a className="current" href="#">1</a></li>
-                                <li><a href="#">2</a></li>
-                                <li><a href="#">3</a></li>
-                                <li><a href="#" aria-label="Next">&raquo;</a></li>
+        {/* == Page Title Area Start == */}
+        <div id="page-title-area">
+            <div className="container">
+                <div className="row">
+                    <div className="col-12 text-center">
+                        <div className="page-title-content">
+                            <h1>Shop</h1>
+                            <ul className="breadcrumb">
+                                <li><Link to="/">Home</Link></li>
+                                <li><Link to="/shop" className="active">Shop</Link></li>
                             </ul>
-                        </nav>
-
-                        <div className="product-per-page d-flex align-items-center mt-3 mt-md-0">
-                            <label htmlFor="show-per-page">Show Per Page</label>
-                            <select name="sort" id="show-per-page">
-                                <option value="9">9</option>
-                                <option value="15">15</option>
-                                <option value="21">21</option>
-                                <option value="6">27</option>
-                            </select>
                         </div>
                     </div>
                 </div>
             </div>
-            {/*  Shop Page Content End  */}
         </div>
-    </div>
-</div>
-{/* == Page Content Wrapper End == */}
+        {/* == Page Title Area End == */}
 
+        {/* == Page Content Wrapper Start == */}
+        <div id="page-content-wrapper" className="p-9">
+            <div className="ruby-container">
+                <div className="row">
+                    {/*  Sidebar Area Start  */}
+                    <div className="col-lg-3 mt-5 mt-lg-0">
+                        <div id="sidebar-area-wrap">
+                            <div className="single-sidebar-wrap">
+                                <h2 className="sidebar-title">Shop By</h2>
+                                <div className="sidebar-body">
+                                    <div className="shopping-option">
+                                        <h3>Shopping Options</h3>
+                                        <div className="shopping-option-item">
+                                            <h4>CATEGORIES</h4>
+                                            <ul className="sidebar-list">
+                                                <li><a href="#">Necklaces & Haraalu</a></li>
+                                                <li><a href="#">Gold Bangles</a></li>
+                                                <li><a href="#">Earrings</a></li>
+                                                <li><a href="#">Rings</a></li>
+                                                <li><a href="#">Navarathnas</a></li>
+                                                <li><a href="#">Modal Jewelry</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
+                            <div className="single-sidebar-wrap">
+                                <h2 className="sidebar-title">My Wish List</h2>
+                                <div className="sidebar-body">
+                                    <div className="small-product-list">
+                                        <div className="single-product-item">
+                                            <figure className="product-thumb">
+                                                <a href="#"><img className="mr-2 img-fluid" src={model4}
+                                                                alt="Products" style={{width: '60px', borderRadius: '10px'}}/></a>
+                                            </figure>
+                                            <div className="product-details">
+                                                <h2><a href="#">Fusion Kundan Set</a></h2>
+                                                <span className="price">₹2,45,000</span>
+                                                <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
+                                            </div>
+                                        </div>
+                                        <div className="single-product-item">
+                                            <figure className="product-thumb">
+                                                <a href="#"><img className="mr-2 img-fluid" src={navaratnas3}
+                                                                alt="Products" style={{width: '60px', borderRadius: '10px'}}/></a>
+                                            </figure>
+                                            <div className="product-details">
+                                                <h2 style={{ fontSize: '13px' }}><a href="#">Royal Navarathna Pendant</a></h2>
+                                                <span className="price">₹1,25,000</span>
+                                                <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {/*  Sidebar Area End  */}
+
+                    {/*  Shop Page Content Start  */}
+                    <div className="col-lg-9 order-first order-lg-last">
+                        <div className="shop-page-content-wrap">
+                            <div className="products-settings-option d-block d-md-flex">
+                                <div className="product-cong-left d-flex align-items-center">
+                                    <ul className="product-view d-flex align-items-center">
+                                        <li className="current column-gird"><i className="fa fa-bars fa-rotate-90"></i></li>
+                                        <li className="box-gird"><i className="fa fa-th"></i></li>
+                                        <li className="list"><i className="fa fa-list-ul"></i></li>
+                                    </ul>
+                                    <span className="show-items">Items 1 - {allProducts.length} of {allProducts.length}</span>
+                                </div>
+                                <div className="product-sort_by d-flex align-items-center mt-3 mt-md-0">
+                                    <label htmlFor="sort">Sort By:</label>
+                                    <select name="sort" id="sort">
+                                        <option value="Position">Relevance</option>
+                                        <option value="Name Ascen">Name, A to Z</option>
+                                        <option value="Name Decen">Name, Z to A</option>
+                                        <option value="Price Ascen">Price low to heigh</option>
+                                        <option value="Price Decen">Price heigh to low</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="shop-page-products-wrap">
+                                <div className="products-wrapper">
+                                    <div className="row">
+                                        {allProducts.map((product) => (
+                                            <div key={product.id} className="col-lg-4 col-sm-6 mb-4">
+                                                <ProductCard product={product} category={product.category} />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="products-settings-option d-block d-md-flex">
+                                <nav className="page-pagination">
+                                    <ul className="pagination">
+                                        <li><a href="#" aria-label="Previous">&laquo;</a></li>
+                                        <li><a className="current" href="#">1</a></li>
+                                        <li><a href="#">2</a></li>
+                                        <li><a href="#">3</a></li>
+                                        <li><a href="#" aria-label="Next">&raquo;</a></li>
+                                    </ul>
+                                </nav>
+                                <div className="product-per-page d-flex align-items-center mt-3 mt-md-0">
+                                    <label htmlFor="show-per-page">Show Per Page</label>
+                                    <select name="sort" id="show-per-page">
+                                        <option value="9">9</option>
+                                        <option value="15">15</option>
+                                        <option value="21">21</option>
+                                        <option value="27">27</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {/*  Shop Page Content End  */}
+                </div>
+            </div>
+        </div>
+        {/* == Page Content Wrapper End == */}
         </>
     );
 };
