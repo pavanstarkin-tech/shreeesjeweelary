@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
-import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw } from 'lucide-react';
+import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 
 const TryOn = () => {
     const videoRef = useRef(null);
@@ -24,6 +24,7 @@ const TryOn = () => {
 
     const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
     const [assetsReady, setAssetsReady] = useState(false);
+    const [isControlsExpanded, setIsControlsExpanded] = useState(true);
     const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] }); // Keep ref for renderLoop
 
     // Dynamic Asset Loading using Vite import.meta.glob
@@ -384,13 +385,13 @@ const TryOn = () => {
                 )}
 
                 <div className="row">
-                    {/* LEFT SIDEBAR: Adjustments & Categories */}
-                    <div className="col-lg-3">
-                        <div className="p-4 rounded h-100" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
+                    {/* LEFT SIDEBAR: Categories & Collapsible Adjustments */}
+                    <div className="col-lg-3 mb-4 mb-lg-0">
+                        <div className="p-4 rounded h-100 shadow-sm" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
                             <h4 className="text-dark mb-4" style={{ fontFamily: 'Playfair Display' }}>Categories</h4>
                             
                             <select 
-                                className="form-select form-select-lg mb-5" 
+                                className="form-select form-select-lg mb-4" 
                                 value={activeCategory} 
                                 onChange={(e) => setActiveCategory(e.target.value)}
                             >
@@ -403,50 +404,64 @@ const TryOn = () => {
 
                             <hr/>
 
-                            <h4 className="text-dark mb-4 mt-4" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune Adjustments</h4>
-                            
-                            <div className="mb-4">
-                                <label className="form-label d-flex justify-content-between text-muted small">
-                                    <span><Maximize2 size={14} className="me-1"/> Scale</span>
-                                    <span>{adjustments.scale.toFixed(1)}x</span>
-                                </label>
-                                <input type="range" className="form-range" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
+                            <div 
+                                className="d-flex justify-content-between align-items-center mt-4 mb-3"
+                                style={{ cursor: 'pointer' }}
+                                onClick={() => setIsControlsExpanded(!isControlsExpanded)}
+                            >
+                                <h5 className="text-dark m-0" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune Adjustments</h5>
+                                {isControlsExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                             </div>
 
-                            <div className="mb-4">
-                                <label className="form-label d-flex justify-content-between text-muted small">
-                                    <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
-                                    <span>{adjustments.offsetX}px</span>
-                                </label>
-                                <input type="range" className="form-range" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
-                            </div>
+                            {isControlsExpanded && (
+                                <div className="adjustments-panel fade-in">
+                                    <div className="mb-4">
+                                        <label className="form-label d-flex justify-content-between text-muted small">
+                                            <span><Maximize2 size={14} className="me-1"/> Scale</span>
+                                            <span>{adjustments.scale.toFixed(1)}x</span>
+                                        </label>
+                                        <input type="range" className="form-range" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
+                                    </div>
 
-                            <div className="mb-4">
-                                <label className="form-label d-flex justify-content-between text-muted small">
-                                    <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
-                                    <span>{adjustments.offsetY}px</span>
-                                </label>
-                                <input type="range" className="form-range" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
-                            </div>
+                                    <div className="mb-4">
+                                        <label className="form-label d-flex justify-content-between text-muted small">
+                                            <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
+                                            <span>{adjustments.offsetX}px</span>
+                                        </label>
+                                        <input type="range" className="form-range" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
+                                    </div>
 
-                            <div className="mb-4">
-                                <label className="form-label d-flex justify-content-between text-muted small">
-                                    <span><RotateCcw size={14} className="me-1"/> Rotation</span>
-                                    <span>{adjustments.rotation}°</span>
-                                </label>
-                                <input type="range" className="form-range" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
-                            </div>
+                                    <div className="mb-4">
+                                        <label className="form-label d-flex justify-content-between text-muted small">
+                                            <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
+                                            <span>{adjustments.offsetY}px</span>
+                                        </label>
+                                        <input type="range" className="form-range" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
+                                    </div>
 
-                            <button className="btn btn-outline-secondary w-100 mt-2" onClick={() => setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 })}>
-                                Reset Defaults
-                            </button>
+                                    <div className="mb-4">
+                                        <label className="form-label d-flex justify-content-between text-muted small">
+                                            <span><RotateCcw size={14} className="me-1"/> Rotation</span>
+                                            <span>{adjustments.rotation}°</span>
+                                        </label>
+                                        <input type="range" className="form-range" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
+                                    </div>
+
+                                    <button className="btn btn-outline-secondary w-100 mt-2" onClick={() => {
+                                        if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
+                                        else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
+                                        else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+                                    }}>
+                                        Reset Defaults
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     </div>
 
                     {/* MAIN CAMERA VIEW */}
-                    <div className="col-lg-9">
-                        <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', height: '600px' }}>
-                            
+                    <div className="col-lg-7 mb-4 mb-lg-0">
+                        <div className="ar-container h-100" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', minHeight: '600px' }}>
                             <video ref={videoRef} autoPlay playsInline style={{ display: 'none' }}></video>
                             <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></canvas>
 
@@ -468,39 +483,41 @@ const TryOn = () => {
                                 </div>
                             )}
                         </div>
+                    </div>
 
-                        {/* BOTTOM GALLERY VIEW */}
-                        <div className="mt-4 p-3 rounded" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
-                            <h5 className="mb-3" style={{ fontFamily: 'Playfair Display' }}>Available Variations:</h5>
-                            <div className="d-flex overflow-auto gap-3 pb-2" style={{ whiteSpace: 'nowrap' }}>
+                    {/* RIGHT SIDEBAR: Variations Gallery (Product Cards Style) */}
+                    <div className="col-lg-2">
+                        <div className="p-3 rounded h-100 shadow-sm d-flex flex-column" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef', maxHeight: '600px' }}>
+                            <h5 className="mb-3 text-center" style={{ fontFamily: 'Playfair Display' }}>Select Design</h5>
+                            
+                            <div className="variations-grid flex-grow-1 overflow-auto pe-2" style={{ overflowY: 'auto', display: 'grid', gridTemplateColumns: '1fr', gap: '15px' }}>
                                 {processedAssets[activeCategory]?.map((canvasObj, idx) => (
                                     <div 
                                         key={idx}
                                         onClick={() => setActiveIndex(idx)}
+                                        className={`variation-card ${activeIndex === idx ? 'active' : ''}`}
                                         style={{
-                                            width: '80px',
-                                            height: '80px',
-                                            flexShrink: 0,
-                                            borderRadius: '8px',
+                                            width: '100%',
+                                            aspectRatio: '1/1',
+                                            borderRadius: '12px',
                                             border: activeIndex === idx ? '3px solid #D4AF37' : '1px solid #ddd',
-                                            backgroundColor: '#e9ecef', // Light grey so gold pops
+                                            backgroundColor: '#fff', // Pure white looks premium for cards
                                             cursor: 'pointer',
                                             backgroundImage: `url("${canvasObj.thumbnailUrl}")`,
                                             backgroundSize: 'contain',
                                             backgroundPosition: 'center',
                                             backgroundRepeat: 'no-repeat',
-                                            opacity: activeIndex === idx ? 1 : 0.6,
-                                            transition: '0.2s all'
+                                            boxShadow: activeIndex === idx ? '0 10px 20px rgba(212,175,55,0.2)' : '0 4px 6px rgba(0,0,0,0.05)',
+                                            transform: activeIndex === idx ? 'scale(1.02)' : 'scale(1)',
+                                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
                                         }}
-                                        className="variation-thumbnail shadow-sm"
                                     />
                                 ))}
                                 {processedAssets[activeCategory]?.length === 0 && (
-                                    <p className="text-muted small mb-0">No image variations found for this category.</p>
+                                    <p className="text-muted small text-center mt-4">No designs found.</p>
                                 )}
                             </div>
                         </div>
-                        
                     </div>
                 </div>
             </div>
