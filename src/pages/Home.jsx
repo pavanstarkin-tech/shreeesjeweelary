@@ -156,9 +156,8 @@ const ProductCard = ({ product, category, size = "" }) => {
             </div>
             
             <div className="mockup-card-info" style={{ height: '25%', padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#fff' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <h3 className="mockup-card-name" style={{ margin: 0, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '60%', textAlign: 'left' }}>{product.name}</h3>
-                    <div className="card-info-category" style={{ margin: 0, fontSize: '11px', textAlign: 'right', whiteSpace: 'nowrap', color: '#a98031' }}>{product.category || category}</div>
+                <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', marginBottom: '8px' }}>
+                    <h3 className="mockup-card-name" style={{ margin: 0, fontSize: '12px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%', textAlign: 'left' }}>{product.name}</h3>
                 </div>
                 
                 <div className="mockup-card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
