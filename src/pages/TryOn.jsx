@@ -490,7 +490,7 @@ const TryOn = () => {
                         <div className="p-3 rounded h-100 shadow-sm d-flex flex-column" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef', maxHeight: '600px' }}>
                             <h5 className="mb-3 text-center" style={{ fontFamily: 'Playfair Display' }}>Select Design</h5>
                             
-                            <div className="variations-grid flex-grow-1 overflow-auto pe-2" style={{ overflowY: 'auto', display: 'grid', gridTemplateColumns: '1fr', gap: '15px' }}>
+                            <div className="variations-grid flex-grow-1 overflow-auto pe-2" style={{ overflowY: 'auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                                 {processedAssets[activeCategory]?.map((canvasObj, idx) => (
                                     <div 
                                         key={idx}
