@@ -1,75 +1,106 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
-import { Camera, RefreshCw, AlertCircle } from 'lucide-react';
-
-// Import Assets
-import ringAsset from '../assets/tryon/rings (5).png';
-import bangleAsset from '../assets/tryon/bangles (5).png';
-import earringAsset from '../assets/tryon/earrings (7).png';
-import necklaceAsset from '../assets/tryon/neckless (1).png';
-import foreheadAsset from '../assets/tryon/forhead.png';
+import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
+import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw } from 'lucide-react';
 
 const TryOn = () => {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
+    const requestRef = useRef(null);
+
     const [isModelLoading, setIsModelLoading] = useState(true);
     const [cameraActive, setCameraActive] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
-    const [mode, setMode] = useState('ring'); // ring, bangle, necklace, earrings, forehead
-    const requestRef = useRef(null);
 
     const handLandmarkerRef = useRef(null);
     const faceLandmarkerRef = useRef(null);
     const poseLandmarkerRef = useRef(null);
 
-    const processedImagesRef = useRef(null);
-    const [imagesReady, setImagesReady] = useState(false);
+    // ==========================================
+    // UI State & Assets
+    // ==========================================
+    const [activeCategory, setActiveCategory] = useState('bangle');
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [adjustments, setAdjustments] = useState({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
 
-    // Process Images to remove white background using Canvas Pixel Manipulation
+    const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
+    const [assetsReady, setAssetsReady] = useState(false);
+
+    // Dynamic Asset Loading using Vite import.meta.glob
     useEffect(() => {
-        const processImage = (src) => {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = "Anonymous";
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                    ctx.drawImage(img, 0, 0);
-                    
-                    try {
-                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                        const data = imageData.data;
-                        // White removal threshold
-                        for (let i = 0; i < data.length; i += 4) {
-                            if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
-                                data[i + 3] = 0; // Make pixel completely transparent
+        const loadAssets = async () => {
+            const rawAssets = import.meta.glob('../assets/tryon/*.png', { eager: true });
+            
+            const grouped = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
+            
+            // Organize into categories
+            for (const path in rawAssets) {
+                const url = rawAssets[path].default;
+                if (path.includes('ring')) grouped.ring.push(url);
+                else if (path.includes('bangle')) grouped.bangle.push(url);
+                else if (path.includes('earring')) grouped.earring.push(url);
+                else if (path.includes('neckless') || path.includes('necklace')) grouped.necklace.push(url);
+                else if (path.includes('forhead') || path.includes('forehead')) grouped.forehead.push(url);
+            }
+
+            const processImage = (src) => {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.crossOrigin = "Anonymous";
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                        ctx.drawImage(img, 0, 0);
+                        
+                        try {
+                            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                            const data = imageData.data;
+                            // Remove pure white backgrounds (RGB > 240)
+                            for (let i = 0; i < data.length; i += 4) {
+                                if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
+                                    data[i + 3] = 0; // Transparent
+                                }
                             }
+                            ctx.putImageData(imageData, 0, 0);
+                        } catch (e) {
+                            console.error("Canvas pixel manipulation failed", e);
                         }
-                        ctx.putImageData(imageData, 0, 0);
-                    } catch (e) {
-                        console.error("Canvas pixel manipulation failed", e);
-                    }
-                    resolve(canvas); // Resolve with the processed transparent canvas!
-                };
-                img.src = src;
-            });
+                        
+                        // Attach thumbnail for UI rendering
+                        canvas.thumbnailUrl = src;
+                        resolve(canvas);
+                    };
+                    img.src = src;
+                });
+            };
+
+            // Process all grouped assets
+            for (const key in grouped) {
+                const processed = [];
+                for (const url of grouped[key]) {
+                    const canvas = await processImage(url);
+                    processed.push(canvas);
+                }
+                processedAssetsRef.current[key] = processed;
+            }
+
+            setAssetsReady(true);
         };
 
-        const loadAll = async () => {
-            const ring = await processImage(ringAsset);
-            const bangle = await processImage(bangleAsset);
-            const earring = await processImage(earringAsset);
-            const necklace = await processImage(necklaceAsset);
-            const forehead = await processImage(foreheadAsset);
-            processedImagesRef.current = { ring, bangle, earring, necklace, forehead };
-            setImagesReady(true);
-        };
-        loadAll();
+        loadAssets();
     }, []);
 
-    // Initialize MediaPipe Models
+    // Reset adjustments when category changes
+    useEffect(() => {
+        setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+        setActiveIndex(0);
+    }, [activeCategory]);
+
+
+    // ==========================================
+    // MediaPipe Initialization
+    // ==========================================
     useEffect(() => {
         let isMounted = true;
         const initializeModels = async () => {
@@ -110,7 +141,7 @@ const TryOn = () => {
             } catch (err) {
                 console.error("Error loading MediaPipe models:", err);
                 if (isMounted) {
-                    setErrorMsg("Failed to load AR models. Please check your internet connection.");
+                    setErrorMsg("Failed to load AR models. Check connection.");
                     setIsModelLoading(false);
                 }
             }
@@ -120,7 +151,6 @@ const TryOn = () => {
         return () => { isMounted = false; };
     }, []);
 
-    // Start Camera
     const startCamera = async () => {
         try {
             const stream = await navigator.mediaDevices.getUserMedia({
@@ -134,19 +164,16 @@ const TryOn = () => {
             }
         } catch (err) {
             console.error("Error accessing camera:", err);
-            setErrorMsg("Camera access denied or not available. Please grant permissions.");
+            setErrorMsg("Camera access denied.");
         }
     };
 
-    // Helper to draw a processed canvas image centered at a landmark
-    const drawCenteredImage = (ctx, img, x, y, width, height) => {
-        if (!img || img.width === 0) return; // Images are now processed Canvas elements
-        ctx.drawImage(img, x - width / 2, y - height / 2, width, height);
-    };
 
-    // Render AR Overlays
+    // ==========================================
+    // Render Loop & Trigonometry
+    // ==========================================
     const renderLoop = () => {
-        if (!videoRef.current || !canvasRef.current || !cameraActive || !processedImagesRef.current) {
+        if (!videoRef.current || !canvasRef.current || !cameraActive || !assetsReady) {
             requestRef.current = requestAnimationFrame(renderLoop);
             return;
         }
@@ -154,7 +181,6 @@ const TryOn = () => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
-        const images = processedImagesRef.current;
 
         if (canvas.width !== video.videoWidth) {
             canvas.width = video.videoWidth;
@@ -164,110 +190,149 @@ const TryOn = () => {
         ctx.save();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        // Flip canvas horizontally to mirror the camera
+        // Mirror Camera
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
-        
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        let startTimeMs = performance.now();
+        const currentAssetArray = processedAssetsRef.current[activeCategory];
+        const activeImage = currentAssetArray && currentAssetArray[activeIndex] ? currentAssetArray[activeIndex] : null;
 
-        try {
-            // ==========================================
-            // 1. BANGLES (Pose Tracking - Wrists)
-            // ==========================================
-            if (mode === 'bangle' && poseLandmarkerRef.current) {
-                const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                if (poseResults.landmarks) {
-                    for (const landmarks of poseResults.landmarks) {
-                        const leftWrist = landmarks[15];
-                        const rightWrist = landmarks[16];
-                        
-                        const bangleWidth = 140;
-                        const bangleHeight = 140;
+        if (activeImage) {
+            let startTimeMs = performance.now();
 
-                        if (leftWrist && leftWrist.visibility > 0.5) {
-                            drawCenteredImage(ctx, images.bangle, leftWrist.x * canvas.width, leftWrist.y * canvas.height, bangleWidth, bangleHeight);
-                        }
-                        if (rightWrist && rightWrist.visibility > 0.5) {
-                            drawCenteredImage(ctx, images.bangle, rightWrist.x * canvas.width, rightWrist.y * canvas.height, bangleWidth, bangleHeight);
+            // Helper to draw auto-rotated image with manual adjustments applied
+            const drawAdjusted = (img, x, y, baseWidth, baseHeight, baseAngleRadians) => {
+                const w = baseWidth * adjustments.scale;
+                const h = baseHeight * adjustments.scale;
+                // Because canvas is mirrored (scaled -1, 1), we flip the X offset so sliders feel intuitive to the user
+                const finalX = x - parseInt(adjustments.offsetX); 
+                const finalY = y + parseInt(adjustments.offsetY);
+                // Convert slider degrees to radians and add to auto-calculated angle
+                const finalAngle = baseAngleRadians + (adjustments.rotation * Math.PI / 180);
+
+                ctx.save();
+                ctx.translate(finalX, finalY);
+                ctx.rotate(finalAngle);
+                ctx.drawImage(img, -w / 2, -h / 2, w, h);
+                ctx.restore();
+            };
+
+            // Calculate Head Tilt Horizon (Angle between eyes)
+            const getHeadTilt = (landmarks) => {
+                const leftEye = landmarks[33]; // Outer left eye
+                const rightEye = landmarks[263]; // Outer right eye
+                if (!leftEye || !rightEye) return 0;
+                return Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
+            };
+
+            try {
+                // BANGLES (Pose)
+                if (activeCategory === 'bangle' && poseLandmarkerRef.current) {
+                    const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
+                    if (poseResults.landmarks) {
+                        for (const landmarks of poseResults.landmarks) {
+                            // Left Arm (Landmarks 13 = Elbow, 15 = Wrist)
+                            if (landmarks[13] && landmarks[15] && landmarks[15].visibility > 0.5) {
+                                const dx = landmarks[15].x - landmarks[13].x;
+                                const dy = landmarks[15].y - landmarks[13].y;
+                                // Subtract PI/2 to align the image perpendicular to the arm bone
+                                const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                                drawAdjusted(activeImage, landmarks[15].x * canvas.width, landmarks[15].y * canvas.height, 140, 140, armAngle);
+                            }
+                            // Right Arm (Landmarks 14 = Elbow, 16 = Wrist)
+                            if (landmarks[14] && landmarks[16] && landmarks[16].visibility > 0.5) {
+                                const dx = landmarks[16].x - landmarks[14].x;
+                                const dy = landmarks[16].y - landmarks[14].y;
+                                const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                                drawAdjusted(activeImage, landmarks[16].x * canvas.width, landmarks[16].y * canvas.height, 140, 140, armAngle);
+                            }
                         }
                     }
                 }
-            }
 
-            // ==========================================
-            // 2. FACE TRACKING (Necklace, Earrings, Forehead)
-            // ==========================================
-            if ((mode === 'necklace' || mode === 'earrings' || mode === 'forehead') && faceLandmarkerRef.current) {
-                const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                if (faceResults.faceLandmarks) {
-                    for (const landmarks of faceResults.faceLandmarks) {
-                        
-                        // FOREHEAD (Maang Tikka)
-                        if (mode === 'forehead') {
-                            const forehead = landmarks[10];
-                            if (forehead) {
-                                drawCenteredImage(ctx, images.forehead, forehead.x * canvas.width, (forehead.y * canvas.height) - 20, 100, 140);
+                // FACE (Necklace, Forehead, Earrings)
+                if (['necklace', 'earring', 'forehead'].includes(activeCategory) && faceLandmarkerRef.current) {
+                    const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
+                    if (faceResults.faceLandmarks) {
+                        for (const landmarks of faceResults.faceLandmarks) {
+                            const headTilt = getHeadTilt(landmarks);
+
+                            if (activeCategory === 'forehead') {
+                                const forehead = landmarks[10];
+                                if (forehead) drawAdjusted(activeImage, forehead.x * canvas.width, (forehead.y * canvas.height) - 20, 100, 140, headTilt);
                             }
-                        }
-
-                        // NECKLACE
-                        if (mode === 'necklace') {
-                            const chin = landmarks[152];
-                            if (chin) {
-                                // Anchor the necklace below the chin
-                                drawCenteredImage(ctx, images.necklace, chin.x * canvas.width, (chin.y * canvas.height) + 140, 320, 320);
+                            
+                            if (activeCategory === 'necklace') {
+                                const chin = landmarks[152];
+                                if (chin) drawAdjusted(activeImage, chin.x * canvas.width, (chin.y * canvas.height) + 140, 320, 320, headTilt);
                             }
-                        }
 
-                        // EARRINGS (Cropping Pair Image)
-                        if (mode === 'earrings') {
-                            const leftEar = landmarks[234];
-                            const rightEar = landmarks[454];
-                            const img = images.earring;
+                            if (activeCategory === 'earring') {
+                                const leftEar = landmarks[234];
+                                const rightEar = landmarks[454];
+                                const img = activeImage;
 
-                            if (img && img.width > 0) {
-                                const halfWidth = img.width / 2;
-                                const eHeight = img.height;
-                                const renderWidth = 80;
-                                const renderHeight = (eHeight / halfWidth) * renderWidth;
+                                if (img && img.width > 0) {
+                                    const halfWidth = img.width / 2;
+                                    const eHeight = img.height;
+                                    const renderWidth = 80;
+                                    const renderHeight = (eHeight / halfWidth) * renderWidth;
 
-                                if (leftEar) {
-                                    const x = leftEar.x * canvas.width;
-                                    const y = leftEar.y * canvas.height;
-                                    // Draw Right Half of image on the Left Ear (mirrored perspective)
-                                    ctx.drawImage(img, halfWidth, 0, halfWidth, eHeight, x - (renderWidth/2), y, renderWidth, renderHeight);
+                                    // Base dimensions scaled
+                                    const w = renderWidth * adjustments.scale;
+                                    const h = renderHeight * adjustments.scale;
+                                    const finalAngle = headTilt + (adjustments.rotation * Math.PI / 180);
+
+                                    if (leftEar) {
+                                        const finalX = (leftEar.x * canvas.width) - parseInt(adjustments.offsetX);
+                                        const finalY = (leftEar.y * canvas.height) + parseInt(adjustments.offsetY);
+                                        ctx.save();
+                                        ctx.translate(finalX, finalY);
+                                        ctx.rotate(finalAngle);
+                                        ctx.drawImage(img, halfWidth, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
+                                        ctx.restore();
+                                    }
+                                    if (rightEar) {
+                                        const finalX = (rightEar.x * canvas.width) - parseInt(adjustments.offsetX);
+                                        const finalY = (rightEar.y * canvas.height) + parseInt(adjustments.offsetY);
+                                        ctx.save();
+                                        ctx.translate(finalX, finalY);
+                                        ctx.rotate(finalAngle);
+                                        ctx.drawImage(img, 0, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
+                                        ctx.restore();
+                                    }
                                 }
-                                if (rightEar) {
-                                    const x = rightEar.x * canvas.width;
-                                    const y = rightEar.y * canvas.height;
-                                    // Draw Left Half of image on the Right Ear (mirrored perspective)
-                                    ctx.drawImage(img, 0, 0, halfWidth, eHeight, x - (renderWidth/2), y, renderWidth, renderHeight);
-                                }
                             }
                         }
                     }
                 }
-            }
 
-            // ==========================================
-            // 3. RINGS (Hand Tracking)
-            // ==========================================
-            if (mode === 'ring' && handLandmarkerRef.current) {
-                const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                if (handResults.landmarks) {
-                    for (const landmarks of handResults.landmarks) {
-                        const ringFingerBase = landmarks[13];
-                        if (ringFingerBase) {
-                            drawCenteredImage(ctx, images.ring, ringFingerBase.x * canvas.width, ringFingerBase.y * canvas.height, 70, 70);
+                // RINGS (Hand)
+                if (activeCategory === 'ring' && handLandmarkerRef.current) {
+                    const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
+                    if (handResults.landmarks) {
+                        for (const landmarks of handResults.landmarks) {
+                            const ringBase = landmarks[13];
+                            const ringMiddle = landmarks[14];
+                            
+                            let fingerAngle = 0;
+                            if (ringBase && ringMiddle) {
+                                const dx = ringMiddle.x - ringBase.x;
+                                const dy = ringMiddle.y - ringBase.y;
+                                fingerAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                            }
+
+                            if (ringBase) {
+                                drawAdjusted(activeImage, ringBase.x * canvas.width, ringBase.y * canvas.height, 70, 70, fingerAngle);
+                            }
                         }
                     }
                 }
-            }
 
-        } catch (e) {
-            console.error("Error during rendering:", e);
+            } catch (e) {
+                console.error("Error during rendering:", e);
+            }
         }
 
         ctx.restore();
@@ -281,18 +346,24 @@ const TryOn = () => {
         return () => {
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
         };
-    }, [cameraActive, mode]); // Rerun effect when mode changes
+    }, [cameraActive, activeCategory, activeIndex, adjustments, assetsReady]);
+
+    // Handle Slider Changes
+    const handleAdjustment = (e) => {
+        const { name, value } = e.target;
+        setAdjustments(prev => ({ ...prev, [name]: parseFloat(value) }));
+    };
 
 
     return (
-        <div className="tryon-page-wrapper" style={{ paddingTop: '190px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#ffffff' }}>
-            <div className="container">
-                <div className="row text-center mb-5">
+        <div className="tryon-page-wrapper" style={{ paddingTop: '160px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#ffffff' }}>
+            <div className="container-fluid px-5">
+                <div className="row text-center mb-4">
                     <div className="col-12">
                         <h2 className="text-dark" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
-                            Virtual Try-On
+                            Advanced AR Customization
                         </h2>
-                        <p className="text-muted">Experience our luxury pieces instantly using AI tracking.</p>
+                        <p className="text-muted">Auto-rotating meshes with fine-tune manual adjustments.</p>
                     </div>
                 </div>
 
@@ -302,28 +373,79 @@ const TryOn = () => {
                     </div>
                 )}
 
-                <div className="row justify-content-center">
-                    <div className="col-lg-8">
-                        <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', aspectRatio: '16/9' }}>
+                <div className="row">
+                    {/* LEFT SIDEBAR: Adjustments & Categories */}
+                    <div className="col-lg-3">
+                        <div className="p-4 rounded h-100" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
+                            <h4 className="text-dark mb-4" style={{ fontFamily: 'Playfair Display' }}>Categories</h4>
                             
-                            <video 
-                                ref={videoRef} 
-                                autoPlay 
-                                playsInline 
-                                style={{ display: 'none' }}
-                            ></video>
+                            <select 
+                                className="form-select form-select-lg mb-5" 
+                                value={activeCategory} 
+                                onChange={(e) => setActiveCategory(e.target.value)}
+                            >
+                                <option value="bangle">Bangles</option>
+                                <option value="ring">Rings</option>
+                                <option value="necklace">Necklaces</option>
+                                <option value="earring">Earrings</option>
+                                <option value="forehead">Maang Tikka</option>
+                            </select>
 
-                            <canvas 
-                                ref={canvasRef}
-                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            ></canvas>
+                            <hr/>
+
+                            <h4 className="text-dark mb-4 mt-4" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune Adjustments</h4>
+                            
+                            <div className="mb-4">
+                                <label className="form-label d-flex justify-content-between text-muted small">
+                                    <span><Maximize2 size={14} className="me-1"/> Scale</span>
+                                    <span>{adjustments.scale.toFixed(1)}x</span>
+                                </label>
+                                <input type="range" className="form-range" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="form-label d-flex justify-content-between text-muted small">
+                                    <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
+                                    <span>{adjustments.offsetX}px</span>
+                                </label>
+                                <input type="range" className="form-range" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="form-label d-flex justify-content-between text-muted small">
+                                    <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
+                                    <span>{adjustments.offsetY}px</span>
+                                </label>
+                                <input type="range" className="form-range" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="form-label d-flex justify-content-between text-muted small">
+                                    <span><RotateCcw size={14} className="me-1"/> Rotation</span>
+                                    <span>{adjustments.rotation}°</span>
+                                </label>
+                                <input type="range" className="form-range" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
+                            </div>
+
+                            <button className="btn btn-outline-secondary w-100 mt-2" onClick={() => setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 })}>
+                                Reset Defaults
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* MAIN CAMERA VIEW */}
+                    <div className="col-lg-9">
+                        <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', backgroundColor: '#000', height: '600px' }}>
+                            
+                            <video ref={videoRef} autoPlay playsInline style={{ display: 'none' }}></video>
+                            <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></canvas>
 
                             {!cameraActive && (
                                 <div className="ar-overlay-state d-flex flex-column justify-content-center align-items-center" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.8)' }}>
-                                    {isModelLoading ? (
+                                    {isModelLoading || !assetsReady ? (
                                         <>
                                             <RefreshCw className="text-white spin-animation mb-3" size={40} />
-                                            <h4 className="text-white">Loading Vision ML Models...</h4>
+                                            <h4 className="text-white">Loading Engine & Processing Assets...</h4>
                                         </>
                                     ) : (
                                         <>
@@ -336,52 +458,39 @@ const TryOn = () => {
                                 </div>
                             )}
                         </div>
-                    </div>
 
-                    {/* Controls Sidebar */}
-                    <div className="col-lg-4 mt-4 mt-lg-0">
-                        <div className="ar-controls p-4 h-100" style={{ backgroundColor: '#f8f9fa', borderRadius: '15px', border: '1px solid #e9ecef' }}>
-                            <h4 className="text-dark mb-4" style={{ fontFamily: 'Playfair Display' }}>Select Jewelry</h4>
-                            
-                            <div className="d-grid gap-3">
-                                <button 
-                                    className={`btn ${mode === 'ring' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
-                                    onClick={() => setMode('ring')}
-                                >
-                                    Bridal Ring
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'bangle' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
-                                    onClick={() => setMode('bangle')}
-                                >
-                                    Gold Bangle
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'necklace' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
-                                    onClick={() => setMode('necklace')}
-                                >
-                                    Ruby Necklace
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'earrings' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
-                                    onClick={() => setMode('earrings')}
-                                >
-                                    Drop Earrings
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'forehead' ? 'btn-dark' : 'btn-outline-dark'} py-3`}
-                                    onClick={() => setMode('forehead')}
-                                >
-                                    Maang Tikka
-                                </button>
-                            </div>
-
-                            <div className="mt-5 p-3 rounded" style={{ backgroundColor: 'rgba(0, 0, 0, 0.05)', borderLeft: '4px solid #000' }}>
-                                <p className="text-muted mb-0 small">
-                                    <strong>Tips:</strong> For rings and bangles, show your hands clearly. For necklaces, earrings, and headpieces, face the camera directly in a well-lit environment.
-                                </p>
+                        {/* BOTTOM GALLERY VIEW */}
+                        <div className="mt-4 p-3 rounded" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
+                            <h5 className="mb-3" style={{ fontFamily: 'Playfair Display' }}>Available Variations:</h5>
+                            <div className="d-flex overflow-auto gap-3 pb-2" style={{ whiteSpace: 'nowrap' }}>
+                                {processedAssetsRef.current[activeCategory]?.map((canvasObj, idx) => (
+                                    <div 
+                                        key={idx}
+                                        onClick={() => setActiveIndex(idx)}
+                                        style={{
+                                            width: '80px',
+                                            height: '80px',
+                                            flexShrink: 0,
+                                            borderRadius: '8px',
+                                            border: activeIndex === idx ? '3px solid #D4AF37' : '1px solid #ddd',
+                                            backgroundColor: '#fff',
+                                            cursor: 'pointer',
+                                            backgroundImage: `url(${canvasObj.thumbnailUrl})`,
+                                            backgroundSize: 'contain',
+                                            backgroundPosition: 'center',
+                                            backgroundRepeat: 'no-repeat',
+                                            opacity: activeIndex === idx ? 1 : 0.6,
+                                            transition: '0.2s all'
+                                        }}
+                                        className="variation-thumbnail shadow-sm"
+                                    />
+                                ))}
+                                {processedAssetsRef.current[activeCategory]?.length === 0 && (
+                                    <p className="text-muted small mb-0">No image variations found for this category.</p>
+                                )}
                             </div>
                         </div>
+                        
                     </div>
                 </div>
             </div>
