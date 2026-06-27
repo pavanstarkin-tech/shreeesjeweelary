@@ -115,7 +115,10 @@ const TryOn = () => {
                 const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (poseResults.landmarks) {
                     for (const landmarks of poseResults.landmarks) {
-                        // Only draw the tracking dots for pose, removing the blue connecting lines
+                        drawingUtils.drawConnectors(landmarks, PoseLandmarker.POSE_CONNECTIONS, {
+                            color: "#00FFFF", // Cyan body connections
+                            lineWidth: 4
+                        });
                         drawingUtils.drawLandmarks(landmarks, {
                             color: "#FFFFFF",
                             lineWidth: 2,
