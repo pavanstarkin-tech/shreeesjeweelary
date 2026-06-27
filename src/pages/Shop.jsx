@@ -111,26 +111,7 @@ const Shop = () => {
                     {/*  Shop Page Content Start  */}
                     <div className="col-lg-10 order-first order-lg-last">
                         <div className="shop-page-content-wrap">
-                            <div className="products-settings-option d-block d-md-flex">
-                                <div className="product-cong-left d-flex align-items-center">
-                                    <ul className="product-view d-flex align-items-center">
-                                        <li className="current column-gird"><i className="fa fa-bars fa-rotate-90"></i></li>
-                                        <li className="box-gird"><i className="fa fa-th"></i></li>
-                                        <li className="list"><i className="fa fa-list-ul"></i></li>
-                                    </ul>
-                                    <span className="show-items">Items 1 - {filteredProducts.length} of {filteredProducts.length}</span>
-                                </div>
-                                <div className="product-sort_by d-flex align-items-center mt-3 mt-md-0">
-                                    <label htmlFor="sort">Sort By:</label>
-                                    <select name="sort" id="sort">
-                                        <option value="Position">Relevance</option>
-                                        <option value="Name Ascen">Name, A to Z</option>
-                                        <option value="Name Decen">Name, Z to A</option>
-                                        <option value="Price Ascen">Price low to heigh</option>
-                                        <option value="Price Decen">Price heigh to low</option>
-                                    </select>
-                                </div>
-                            </div>
+
 
                             <div className="shop-page-products-wrap">
                                 <div className="products-wrapper">
