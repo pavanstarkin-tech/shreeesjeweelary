@@ -71,72 +71,70 @@ const Layout = ({ children }) => {
     return (
         <>
             {/* Header Area Start */}
-            {currentPath !== '/shop' && (
-                <header 
-                    className={`premium-navbar-wrapper ${isScrolled ? 'scrolled' : ''}`}
-                >
-                    <div className="premium-navbar">
-                        <div className="navbar-logo">
-                            <Link to="/">
-                                <img 
-                                    src="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png" 
-                                    alt="Shree Satyanarayan Logo" 
-                                    className="img-fluid" 
-                                />
-                            </Link>
-                        </div>
-
-                        <nav className="navbar-links">
-                            <ul>
-                                {navLinks.map((link) => (
-                                    <li key={link.name}>
-                                        <Link 
-                                            to={link.path} 
-                                            className={currentPath === link.path ? 'active' : ''}
-                                        >
-                                            {link.name}
-                                            {currentPath === link.path && (
-                                                <motion.span 
-                                                    layoutId="activeNavIndicator"
-                                                    style={{
-                                                        position: 'absolute',
-                                                        bottom: 0,
-                                                        left: '20%',
-                                                        right: '20%',
-                                                        height: '2px',
-                                                        backgroundColor: '#dfaa43',
-                                                        borderRadius: '2px'
-                                                    }}
-                                                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                                                />
-                                            )}
-                                        </Link>
-                                        {link.dropdown && (
-                                            <div className="dropdown-menu">
-                                                {link.dropdown.map((subItem) => (
-                                                    <Link 
-                                                        key={subItem.name} 
-                                                        to={subItem.path}
-                                                    >
-                                                        {subItem.name}
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-
-                        <div className="navbar-contact">
-                            <a href="tel:+919861370022">
-                                <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
-                                <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
-                            </a>
-                        </div>
+            <header 
+                className={`premium-navbar-wrapper ${isScrolled ? 'scrolled' : ''}`}
+            >
+                <div className="premium-navbar">
+                    <div className="navbar-logo">
+                        <Link to="/">
+                            <img 
+                                src="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png" 
+                                alt="Shree Satyanarayan Logo" 
+                                className="img-fluid" 
+                            />
+                        </Link>
                     </div>
-                </header>
-            )}
+
+                    <nav className="navbar-links">
+                        <ul>
+                            {navLinks.map((link) => (
+                                <li key={link.name}>
+                                    <Link 
+                                        to={link.path} 
+                                        className={currentPath === link.path ? 'active' : ''}
+                                    >
+                                        {link.name}
+                                        {currentPath === link.path && (
+                                            <motion.span 
+                                                layoutId="activeNavIndicator"
+                                                style={{
+                                                    position: 'absolute',
+                                                    bottom: 0,
+                                                    left: '20%',
+                                                    right: '20%',
+                                                    height: '2px',
+                                                    backgroundColor: '#dfaa43',
+                                                    borderRadius: '2px'
+                                                }}
+                                                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                            />
+                                        )}
+                                    </Link>
+                                    {link.dropdown && (
+                                        <div className="dropdown-menu">
+                                            {link.dropdown.map((subItem) => (
+                                                <Link 
+                                                    key={subItem.name} 
+                                                    to={subItem.path}
+                                                >
+                                                    {subItem.name}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    <div className="navbar-contact">
+                        <a href="tel:+919861370022">
+                            <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
+                            <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
             {/* Header Area End */}
 
             {/* Search Box Area Start */}
