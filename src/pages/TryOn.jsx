@@ -467,7 +467,7 @@ const TryOn = () => {
                         <div className="mt-4 p-3 rounded" style={{ backgroundColor: '#f8f9fa', border: '1px solid #e9ecef' }}>
                             <h5 className="mb-3" style={{ fontFamily: 'Playfair Display' }}>Available Variations:</h5>
                             <div className="d-flex overflow-auto gap-3 pb-2" style={{ whiteSpace: 'nowrap' }}>
-                                {processedAssetsRef.current[activeCategory]?.map((canvasObj, idx) => (
+                                {processedAssets[activeCategory]?.map((canvasObj, idx) => (
                                     <div 
                                         key={idx}
                                         onClick={() => setActiveIndex(idx)}
@@ -489,7 +489,7 @@ const TryOn = () => {
                                         className="variation-thumbnail shadow-sm"
                                     />
                                 ))}
-                                {processedAssetsRef.current[activeCategory]?.length === 0 && (
+                                {processedAssets[activeCategory]?.length === 0 && (
                                     <p className="text-muted small mb-0">No image variations found for this category.</p>
                                 )}
                             </div>
