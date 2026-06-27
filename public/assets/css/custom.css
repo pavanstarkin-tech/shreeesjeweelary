@@ -2374,3 +2374,7 @@ section {
     border-top-left-radius: 35px !important;
     border-top-right-radius: 35px !important;
 }
+
+html {
+    scroll-behavior: smooth;
+}
