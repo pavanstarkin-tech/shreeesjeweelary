@@ -58,7 +58,15 @@ const allProducts = [
     { id: 604, name: "Fusion Kundan Set", rating: "4.9", price: "₹2,45,000", image: model4, category: "Modal Jewelry" }
 ];
 
+const categories = ["All", "Necklaces", "Bangles", "Earrings", "Rings", "Navarathnas", "Modal Jewelry"];
+
 const Shop = () => {
+    const [activeCategory, setActiveCategory] = useState("All");
+
+    const filteredProducts = activeCategory === "All" 
+        ? allProducts 
+        : allProducts.filter(product => product.category === activeCategory);
+
     return (
         <>
 
@@ -77,12 +85,20 @@ const Shop = () => {
                                         <div className="shopping-option-item">
                                             <h4>CATEGORIES</h4>
                                             <ul className="sidebar-list">
-                                                <li><a href="#">Necklaces & Haraalu</a></li>
-                                                <li><a href="#">Gold Bangles</a></li>
-                                                <li><a href="#">Earrings</a></li>
-                                                <li><a href="#">Rings</a></li>
-                                                <li><a href="#">Navarathnas</a></li>
-                                                <li><a href="#">Modal Jewelry</a></li>
+                                                {categories.map(cat => (
+                                                    <li key={cat}>
+                                                        <a 
+                                                            href="#" 
+                                                            onClick={(e) => { e.preventDefault(); setActiveCategory(cat); }}
+                                                            style={{ 
+                                                                color: activeCategory === cat ? 'var(--clr-gold-theme)' : 'inherit',
+                                                                fontWeight: activeCategory === cat ? '700' : '400'
+                                                            }}
+                                                        >
+                                                            {cat === 'Necklaces' ? 'Necklaces & Haraalu' : cat === 'Bangles' ? 'Gold Bangles' : cat}
+                                                        </a>
+                                                    </li>
+                                                ))}
                                             </ul>
                                         </div>
                                     </div>
@@ -132,7 +148,7 @@ const Shop = () => {
                                         <li className="box-gird"><i className="fa fa-th"></i></li>
                                         <li className="list"><i className="fa fa-list-ul"></i></li>
                                     </ul>
-                                    <span className="show-items">Items 1 - {allProducts.length} of {allProducts.length}</span>
+                                    <span className="show-items">Items 1 - {filteredProducts.length} of {filteredProducts.length}</span>
                                 </div>
                                 <div className="product-sort_by d-flex align-items-center mt-3 mt-md-0">
                                     <label htmlFor="sort">Sort By:</label>
@@ -149,7 +165,7 @@ const Shop = () => {
                             <div className="shop-page-products-wrap">
                                 <div className="products-wrapper">
                                     <div className="row">
-                                        {allProducts.map((product) => (
+                                        {filteredProducts.map((product) => (
                                             <div key={product.id} className="col-lg-3 col-md-4 col-sm-6 mb-4">
                                                 <ProductCard product={product} category={product.category} />
                                             </div>
