@@ -195,11 +195,11 @@ const TryOn = () => {
 
 
     return (
-        <div className="tryon-page-wrapper" style={{ paddingTop: '190px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#0a0f19' }}>
+        <div className="tryon-page-wrapper" style={{ paddingTop: '190px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#ffffff' }}>
             <div className="container">
                 <div className="row text-center mb-5">
                     <div className="col-12">
-                        <h2 className="text-white" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
+                        <h2 className="text-dark" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
                             Full-Body AI Tracking
                         </h2>
                         <p className="text-muted">Simultaneous Pose, Face, and Hand skeletal tracking.</p>
@@ -250,7 +250,7 @@ const TryOn = () => {
                         </div>
                         
                         <div className="mt-4 p-4 rounded text-center" style={{ backgroundColor: 'rgba(255, 215, 0, 0.1)', border: '1px solid #FFD700' }}>
-                            <p className="text-white-50 mb-0">
+                            <p className="text-dark mb-0">
                                 <strong>System Status:</strong> Running FaceLandmarker, HandLandmarker, and PoseLandmarker simultaneously via WebAssembly GPU delegation. Step back to view full shoulder and neck tracking.
                             </p>
                         </div>
