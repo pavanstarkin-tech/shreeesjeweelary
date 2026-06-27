@@ -62,16 +62,7 @@ const Layout = ({ children }) => {
     // Navigation links data
     const navLinks = [
         { name: 'Home', path: '/' },
-        { 
-            name: 'Collection', 
-            path: '/shop',
-            dropdown: [
-                { name: 'Necklaces & Haraalu', path: '/shop?category=Necklaces' },
-                { name: 'Gold Bangles', path: '/shop?category=Bangles' },
-                { name: 'Earrings', path: '/shop?category=Earrings' },
-                { name: 'Rings', path: '/shop?category=Rings' }
-            ]
-        },
+        { name: 'Collection', path: '/shop' },
         { name: 'Try-On', path: '/try-on' },
         { name: 'About', path: '/about' },
         { name: 'Contact', path: '/contact' }
