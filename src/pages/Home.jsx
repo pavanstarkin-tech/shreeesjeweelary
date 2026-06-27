@@ -428,6 +428,42 @@ const Home = () => {
             image: bangles1,
             date: "June 15, 2026",
             size: "medium"
+        },
+        {
+            id: 807,
+            name: "Laxmi Motif Gold Ring",
+            category: "RINGS",
+            price: "₹45,000",
+            image: rings2,
+            date: "June 12, 2026",
+            size: "medium"
+        },
+        {
+            id: 808,
+            name: "Antique Temple Necklace",
+            category: "NECKLACES & HARAALU",
+            price: "₹2,10,000",
+            image: haralu2,
+            date: "June 10, 2026",
+            size: "tall"
+        },
+        {
+            id: 809,
+            name: "Floral Stud Earrings",
+            category: "EARRINGS",
+            price: "₹38,000",
+            image: earrings2,
+            date: "June 08, 2026",
+            size: "medium"
+        },
+        {
+            id: 810,
+            name: "Classic Bridal Kadas",
+            category: "GOLD BANGLES",
+            price: "₹1,45,000",
+            image: bangles4,
+            date: "June 05, 2026",
+            size: "medium"
         }
     ];
 
@@ -840,7 +876,7 @@ const Home = () => {
                         <div className="col-lg-12">
                             <div className="new-arrivals-grid">
                                 {isLoading ? (
-                                    [...Array(5)].map((_, index) => (
+                                    [...Array(10)].map((_, index) => (
                                         <div key={`skel-arr-${index}`} className="new-arrival-grid-item">
                                             <SkeletonCard />
                                         </div>
