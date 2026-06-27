@@ -61,23 +61,6 @@ const allProducts = [
 const Shop = () => {
     return (
         <>
-        {/* == Page Title Area Start == */}
-        <div id="page-title-area">
-            <div className="container">
-                <div className="row">
-                    <div className="col-12 text-center">
-                        <div className="page-title-content">
-                            <h1>Shop</h1>
-                            <ul className="breadcrumb">
-                                <li><Link to="/">Home</Link></li>
-                                <li><Link to="/shop" className="active">Shop</Link></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {/* == Page Title Area End == */}
 
         {/* == Page Content Wrapper Start == */}
         <div id="page-content-wrapper" className="p-9">
