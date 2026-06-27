@@ -2267,3 +2267,48 @@ section {
         border-radius: 4px;
     }
 }
+
+/* ==========================================
+   LUXURY CATEGORY SIDEBAR LINKS
+   ========================================== */
+.sidebar-list li {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 6px !important;
+}
+
+.luxury-category-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px !important;
+    color: var(--clr-text-main) !important;
+    background-color: transparent;
+    border-radius: var(--radius-sm);
+    text-decoration: none !important;
+    font-size: 15px !important;
+    font-family: var(--font-body);
+    font-weight: 500 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.luxury-category-link:hover {
+    color: var(--clr-gold-theme) !important;
+    background-color: var(--clr-gray-light);
+    transform: translateX(5px);
+    border-color: var(--clr-gray-border);
+}
+
+.luxury-category-link.active {
+    background: var(--grad-gold);
+    color: var(--clr-white) !important;
+    box-shadow: 0 4px 12px rgba(198, 168, 124, 0.35);
+    border-color: transparent;
+    transform: translateX(8px);
+}
+
+.luxury-category-link.active:hover {
+    transform: translateX(8px);
+    color: var(--clr-white) !important;
+}
