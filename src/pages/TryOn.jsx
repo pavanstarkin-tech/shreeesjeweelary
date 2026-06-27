@@ -141,24 +141,20 @@ const TryOn = () => {
                 const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (faceResults.faceLandmarks) {
                     for (const landmarks of faceResults.faceLandmarks) {
-                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { 
-                            color: "#C0C0C070", 
-                            lineWidth: 1 
+                        // Isolate specific jewelry anchor points
+                        const anchorIndices = [10, 234, 454, 152]; // Forehead, Left Ear, Right Ear, Chin
+                        const anchorLandmarks = anchorIndices.map(index => landmarks[index]).filter(Boolean);
+                        
+                        // Draw distinct markers on these specific points
+                        drawingUtils.drawLandmarks(anchorLandmarks, {
+                            color: "#FF00FF", // Magenta for jewelry anchors
+                            lineWidth: 3,
+                            radius: 8
                         });
-                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE, { 
-                            color: "#FF3030",
-                            lineWidth: 2
-                        });
-                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_LEFT_EYE, { 
-                            color: "#30FF30",
-                            lineWidth: 2
-                        });
+
+                        // Optionally outline the face oval to connect them
                         drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { 
-                            color: "#E0E0E0",
-                            lineWidth: 2
-                        });
-                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_LIPS, { 
-                            color: "#E0E0E0",
+                            color: "#E0E0E080", // Semi-transparent white
                             lineWidth: 2
                         });
                     }
