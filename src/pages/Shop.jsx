@@ -105,35 +105,7 @@ const Shop = () => {
                                 </div>
                             </div>
 
-                            <div className="single-sidebar-wrap">
-                                <h2 className="sidebar-title">My Wish List</h2>
-                                <div className="sidebar-body">
-                                    <div className="small-product-list">
-                                        <div className="single-product-item">
-                                            <figure className="product-thumb">
-                                                <a href="#"><img className="mr-2 img-fluid" src={model4}
-                                                                alt="Products" style={{width: '60px', borderRadius: '10px'}}/></a>
-                                            </figure>
-                                            <div className="product-details">
-                                                <h2><a href="#">Fusion Kundan Set</a></h2>
-                                                <span className="price">₹2,45,000</span>
-                                                <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
-                                            </div>
-                                        </div>
-                                        <div className="single-product-item">
-                                            <figure className="product-thumb">
-                                                <a href="#"><img className="mr-2 img-fluid" src={navaratnas3}
-                                                                alt="Products" style={{width: '60px', borderRadius: '10px'}}/></a>
-                                            </figure>
-                                            <div className="product-details">
-                                                <h2 style={{ fontSize: '13px' }}><a href="#">Royal Navarathna Pendant</a></h2>
-                                                <span className="price">₹1,25,000</span>
-                                                <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                     {/*  Sidebar Area End  */}
@@ -174,26 +146,7 @@ const Shop = () => {
                                 </div>
                             </div>
 
-                            <div className="products-settings-option d-block d-md-flex">
-                                <nav className="page-pagination">
-                                    <ul className="pagination">
-                                        <li><a href="#" aria-label="Previous">&laquo;</a></li>
-                                        <li><a className="current" href="#">1</a></li>
-                                        <li><a href="#">2</a></li>
-                                        <li><a href="#">3</a></li>
-                                        <li><a href="#" aria-label="Next">&raquo;</a></li>
-                                    </ul>
-                                </nav>
-                                <div className="product-per-page d-flex align-items-center mt-3 mt-md-0">
-                                    <label htmlFor="show-per-page">Show Per Page</label>
-                                    <select name="sort" id="show-per-page">
-                                        <option value="9">9</option>
-                                        <option value="15">15</option>
-                                        <option value="21">21</option>
-                                        <option value="27">27</option>
-                                    </select>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                     {/*  Shop Page Content End  */}
