@@ -146,34 +146,30 @@ const ProductCard = ({ product, category, size = "" }) => {
                         <i className="fa fa-columns"></i>
                     </button>
                 </div>
+                
+                <div className="mockup-card-rating-overlay" style={{ position: 'absolute', bottom: '10px', right: '15px', zIndex: 10, display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.6)', padding: '4px 8px', borderRadius: '12px' }}>
+                    <span className="rating-stars" style={{ color: '#dfaa43', fontSize: '12px', display: 'flex', alignItems: 'center' }}>
+                        <i className="fa fa-star" />
+                    </span>
+                    <span className="rating-val" style={{ color: '#fff', fontSize: '11px', fontWeight: 'bold' }}>{product.rating || "4.9"}</span>
+                </div>
             </div>
             
-            <div className="mockup-card-info">
-                <div className="mockup-card-rating">
-                    <span className="rating-stars">
-                        {[...Array(5)].map((_, i) => (
-                            <i key={i} className="fa fa-star" />
-                        ))}
-                    </span>
-                    <span className="rating-val">({product.rating || "4.9"})</span>
+            <div className="mockup-card-info" style={{ height: '25%', padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#fff' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <h3 className="mockup-card-name" style={{ margin: 0, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '60%', textAlign: 'left' }}>{product.name}</h3>
+                    <div className="card-info-category" style={{ margin: 0, fontSize: '11px', textAlign: 'right', whiteSpace: 'nowrap', color: '#a98031' }}>{product.category || category}</div>
                 </div>
                 
-                <div className="card-info-category">{product.category || category}</div>
-                
-                <h3 className="mockup-card-name">{product.name}</h3>
-                
-                <hr className="card-gold-separator" />
-                
-                <div className="mockup-card-price-row">
-                    <div className="price-details-box">
-                        <span className="price-label">Starting From</span>
-                        <div className="price-amount-row">
-                            <span className="price-amount-gold">{product.price}</span>
-                            <span className="price-original-strike">{getOriginalPrice(product.price)}</span>
+                <div className="mockup-card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                    <div className="price-details-box" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                        <div className="price-amount-row" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                            <span className="price-amount-gold" style={{ fontSize: '18px', fontWeight: 'bold', color: '#1c1a17' }}>{product.price}</span>
+                            <span className="price-original-strike" style={{ fontSize: '12px', color: '#a0aec0', textDecoration: 'line-through' }}>{getOriginalPrice(product.price)}</span>
                         </div>
                     </div>
-                    <Link to="/shop" className="card-cta-btn-circle">
-                        <i className="fa fa-arrow-right"></i>
+                    <Link to="/shop" className="card-cta-btn-circle" style={{ width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#cca450', borderRadius: '50%', color: '#0d0d0d' }}>
+                        <i className="fa fa-shopping-bag"></i>
                     </Link>
                 </div>
             </div>
