@@ -90,12 +90,10 @@ const Shop = () => {
                                                         <a 
                                                             href="#" 
                                                             onClick={(e) => { e.preventDefault(); setActiveCategory(cat); }}
-                                                            style={{ 
-                                                                color: activeCategory === cat ? 'var(--clr-gold-theme)' : 'inherit',
-                                                                fontWeight: activeCategory === cat ? '700' : '400'
-                                                            }}
+                                                            className={`luxury-category-link ${activeCategory === cat ? 'active' : ''}`}
                                                         >
                                                             {cat === 'Necklaces' ? 'Necklaces & Haraalu' : cat === 'Bangles' ? 'Gold Bangles' : cat}
+                                                            {activeCategory === cat && <i className="fa fa-angle-right"></i>}
                                                         </a>
                                                     </li>
                                                 ))}
