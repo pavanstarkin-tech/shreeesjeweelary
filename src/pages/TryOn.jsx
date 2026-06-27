@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FilesetResolver, HandLandmarker, FaceLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
+import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
 import { Camera, RefreshCw, AlertCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const TryOn = () => {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
-    const [mode, setMode] = useState('ring'); // 'ring', 'earrings', 'necklace'
     const [isModelLoading, setIsModelLoading] = useState(true);
     const [cameraActive, setCameraActive] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
@@ -14,6 +12,7 @@ const TryOn = () => {
 
     const handLandmarkerRef = useRef(null);
     const faceLandmarkerRef = useRef(null);
+    const poseLandmarkerRef = useRef(null);
 
     // Initialize MediaPipe Models
     useEffect(() => {
@@ -29,7 +28,7 @@ const TryOn = () => {
                         delegate: "GPU"
                     },
                     runningMode: "VIDEO",
-                    numHands: 1
+                    numHands: 2
                 });
 
                 faceLandmarkerRef.current = await FaceLandmarker.createFromOptions(vision, {
@@ -40,6 +39,15 @@ const TryOn = () => {
                     outputFaceBlendshapes: false,
                     runningMode: "VIDEO",
                     numFaces: 1
+                });
+
+                poseLandmarkerRef.current = await PoseLandmarker.createFromOptions(vision, {
+                    baseOptions: {
+                        modelAssetPath: `https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task`,
+                        delegate: "GPU"
+                    },
+                    runningMode: "VIDEO",
+                    numPoses: 1
                 });
 
                 setIsModelLoading(false);
@@ -102,28 +110,29 @@ const TryOn = () => {
         let startTimeMs = performance.now();
 
         try {
-            if (mode === 'ring' && handLandmarkerRef.current) {
-                const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                if (handResults.landmarks) {
-                    for (const landmarks of handResults.landmarks) {
-                        // Draw Hand Skeleton
-                        drawingUtils.drawConnectors(landmarks, HandLandmarker.HAND_CONNECTIONS, {
-                            color: "#00FF00",
-                            lineWidth: 3
+            // 1. Pose Tracking (Shoulders, Neck, Torso, Arms)
+            if (poseLandmarkerRef.current) {
+                const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
+                if (poseResults.landmarks) {
+                    for (const landmarks of poseResults.landmarks) {
+                        drawingUtils.drawConnectors(landmarks, PoseLandmarker.POSE_CONNECTIONS, {
+                            color: "#00FFFF", // Cyan body connections
+                            lineWidth: 4
                         });
                         drawingUtils.drawLandmarks(landmarks, {
-                            color: "#FF0000",
+                            color: "#FFFFFF",
                             lineWidth: 2,
-                            radius: 4
+                            radius: 6
                         });
                     }
                 }
-            } else if ((mode === 'earrings' || mode === 'necklace') && faceLandmarkerRef.current) {
+            }
+
+            // 2. Face Tracking (Full facial mesh)
+            if (faceLandmarkerRef.current) {
                 const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (faceResults.faceLandmarks) {
                     for (const landmarks of faceResults.faceLandmarks) {
-                        
-                        // Draw Face Skeleton Mesh
                         drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { 
                             color: "#C0C0C070", 
                             lineWidth: 1 
@@ -147,8 +156,27 @@ const TryOn = () => {
                     }
                 }
             }
+
+            // 3. Hand Tracking (Fingers)
+            if (handLandmarkerRef.current) {
+                const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
+                if (handResults.landmarks) {
+                    for (const landmarks of handResults.landmarks) {
+                        drawingUtils.drawConnectors(landmarks, HandLandmarker.HAND_CONNECTIONS, {
+                            color: "#00FF00", // Green hand connections
+                            lineWidth: 3
+                        });
+                        drawingUtils.drawLandmarks(landmarks, {
+                            color: "#FF0000",
+                            lineWidth: 2,
+                            radius: 4
+                        });
+                    }
+                }
+            }
+
         } catch (e) {
-            console.error(e);
+            console.error("Error during rendering:", e);
         }
 
         ctx.restore();
@@ -163,7 +191,7 @@ const TryOn = () => {
         return () => {
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
         };
-    }, [cameraActive, mode]);
+    }, [cameraActive]);
 
 
     return (
@@ -172,9 +200,9 @@ const TryOn = () => {
                 <div className="row text-center mb-5">
                     <div className="col-12">
                         <h2 className="text-white" style={{ fontFamily: 'Playfair Display', letterSpacing: '2px' }}>
-                            Virtual Try-On
+                            Full-Body AI Tracking
                         </h2>
-                        <p className="text-muted">Experience our luxury pieces instantly using AI tracking.</p>
+                        <p className="text-muted">Simultaneous Pose, Face, and Hand skeletal tracking.</p>
                     </div>
                 </div>
 
@@ -185,7 +213,7 @@ const TryOn = () => {
                 )}
 
                 <div className="row justify-content-center">
-                    <div className="col-lg-8">
+                    <div className="col-lg-10">
                         <div className="ar-container" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.5)', backgroundColor: '#000', aspectRatio: '16/9' }}>
                             
                             {/* Hidden Video element for MediaPipe feed */}
@@ -207,7 +235,7 @@ const TryOn = () => {
                                     {isModelLoading ? (
                                         <>
                                             <RefreshCw className="text-white spin-animation mb-3" size={40} />
-                                            <h4 className="text-white">Loading AI Models...</h4>
+                                            <h4 className="text-white">Loading Vision ML Models...</h4>
                                         </>
                                     ) : (
                                         <>
@@ -220,39 +248,11 @@ const TryOn = () => {
                                 </div>
                             )}
                         </div>
-                    </div>
-
-                    {/* Controls Sidebar */}
-                    <div className="col-lg-4 mt-4 mt-lg-0">
-                        <div className="ar-controls p-4 h-100" style={{ backgroundColor: '#111827', borderRadius: '15px', border: '1px solid #1f2937' }}>
-                            <h4 className="text-white mb-4" style={{ fontFamily: 'Playfair Display' }}>Select Jewelry</h4>
-                            
-                            <div className="d-grid gap-3">
-                                <button 
-                                    className={`btn ${mode === 'ring' ? 'btn-warning' : 'btn-outline-light'} py-3`}
-                                    onClick={() => setMode('ring')}
-                                >
-                                    Royal Bridal Ring
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'necklace' ? 'btn-warning' : 'btn-outline-light'} py-3`}
-                                    onClick={() => setMode('necklace')}
-                                >
-                                    Heritage Ruby Necklace
-                                </button>
-                                <button 
-                                    className={`btn ${mode === 'earrings' ? 'btn-warning' : 'btn-outline-light'} py-3`}
-                                    onClick={() => setMode('earrings')}
-                                >
-                                    Emerald Drop Earrings
-                                </button>
-                            </div>
-
-                            <div className="mt-5 p-3 rounded" style={{ backgroundColor: 'rgba(255, 215, 0, 0.1)', borderLeft: '4px solid #FFD700' }}>
-                                <p className="text-white-50 mb-0 small">
-                                    <strong>Tips:</strong> For rings, show your hand clearly to the camera with fingers spread. For necklaces and earrings, face the camera directly in a well-lit environment.
-                                </p>
-                            </div>
+                        
+                        <div className="mt-4 p-4 rounded text-center" style={{ backgroundColor: 'rgba(255, 215, 0, 0.1)', border: '1px solid #FFD700' }}>
+                            <p className="text-white-50 mb-0">
+                                <strong>System Status:</strong> Running FaceLandmarker, HandLandmarker, and PoseLandmarker simultaneously via WebAssembly GPU delegation. Step back to view full shoulder and neck tracking.
+                            </p>
                         </div>
                     </div>
                 </div>
