@@ -2491,6 +2491,11 @@ html {
         display: none;
     }
 
+    /* Footer Stacking */
+    .footer-col {
+        margin-bottom: 40px;
+    }
+
     /* Product Grid */
     .product-card {
         margin-bottom: 20px;
