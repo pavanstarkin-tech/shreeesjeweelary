@@ -63,7 +63,7 @@ const Layout = ({ children }) => {
         { name: 'Home', path: '/' },
         { name: 'Collection', path: '/shop' },
         { name: 'Try-On', path: '/try-on' },
-        { name: 'Contact', path: '/#contact' }
+        { name: 'Contact', path: '/#get-in-touch-section' }
     ];
 
     return (
@@ -166,7 +166,7 @@ const Layout = ({ children }) => {
             </main>
 
             {/* Luxury Footer Start */}
-            <footer className="luxury-footer" id="contact">
+            <footer className="luxury-footer">
                 <div className="container">
                     <div className="row">
                         {/* Column 1: Brand & Logo */}
@@ -202,7 +202,7 @@ const Layout = ({ children }) => {
                                 <li><Link to="/">Home</Link></li>
                                 <li><Link to="/shop">Collections</Link></li>
                                 <li><Link to="/try-on">Virtual Try-On</Link></li>
-                                <li><a href="/#contact">Consultation</a></li>
+                                <li><a href="/#get-in-touch-section">Consultation</a></li>
                             </ul>
                         </div>
 
