@@ -2491,13 +2491,72 @@ html {
         display: none;
     }
 
-    /* Footer Stacking */
-    .footer-col {
-        margin-bottom: 40px;
-    }
-    
     /* Product Grid */
     .product-card {
         margin-bottom: 20px;
     }
+}
+
+/* ==========================================
+   AR TRY-ON INTERACTIVE CONTROLS
+   ========================================== */
+
+/* Smooth Accordion Panel */
+.adjustments-panel {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+}
+.adjustments-panel.expanded {
+    max-height: 500px; /* Large enough to fit content */
+    opacity: 1;
+    margin-top: 1rem;
+}
+
+/* Luxury Range Sliders */
+.luxury-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.luxury-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--clr-gold-theme);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.luxury-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: var(--clr-gold-dark);
+}
+
+/* Luxury Reset Button */
+.btn-luxury-reset {
+    background: transparent;
+    border: 1px solid var(--clr-gold-theme);
+    color: var(--clr-gold-dark);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury-reset:hover {
+    background: var(--clr-gold-theme);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(204, 164, 80, 0.3);
 }
