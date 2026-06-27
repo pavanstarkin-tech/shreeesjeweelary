@@ -1,0 +1,309 @@
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+    Phone, 
+    MapPin, 
+    Mail, 
+    CheckCircle, 
+    Award, 
+    ShieldCheck,
+    Wrench,
+    ArrowUp,
+    Send
+} from 'lucide-react';
+
+const Layout = ({ children }) => {
+    const location = useLocation();
+    const currentPath = location.pathname;
+
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [showScrollTop, setShowScrollTop] = useState(false);
+    const [newsletterEmail, setNewsletterEmail] = useState('');
+
+    // Scroll listener for shrinking header and show scroll-to-top
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 50) {
+                setIsScrolled(true);
+            } else {
+                setIsScrolled(false);
+            }
+
+            if (window.scrollY > 300) {
+                setShowScrollTop(true);
+            } else {
+                setShowScrollTop(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    // Scroll to top on route change
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [currentPath]);
+
+    const handleScrollToTop = (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const handleNewsletterSubmit = (e) => {
+        e.preventDefault();
+        if (newsletterEmail) {
+            alert(`Thank you! ${newsletterEmail} has been subscribed to our exclusive luxury catalog updates.`);
+            setNewsletterEmail('');
+        }
+    };
+
+    // Navigation links data
+    const navLinks = [
+        { name: 'Home', path: '/' },
+        { 
+            name: 'Collection', 
+            path: '/shop',
+            dropdown: [
+                { name: 'Necklaces & Haraalu', path: '/shop?category=Necklaces' },
+                { name: 'Gold Bangles', path: '/shop?category=Bangles' },
+                { name: 'Earrings', path: '/shop?category=Earrings' },
+                { name: 'Rings', path: '/shop?category=Rings' }
+            ]
+        },
+        { name: 'Try-On', path: '/try-on' },
+        { name: 'About', path: '/about' },
+        { name: 'Contact', path: '/contact' }
+    ];
+
+    return (
+        <>
+            {/* Header Area Start */}
+            <header 
+                className={`premium-navbar-wrapper ${isScrolled ? 'scrolled' : ''}`}
+            >
+                <div className="premium-navbar">
+                    <div className="navbar-logo">
+                        <Link to="/">
+                            <img 
+                                src="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png" 
+                                alt="Shree Satyanarayan Logo" 
+                                className="img-fluid" 
+                            />
+                        </Link>
+                    </div>
+
+                    <nav className="navbar-links">
+                        <ul>
+                            {navLinks.map((link) => (
+                                <li key={link.name}>
+                                    <Link 
+                                        to={link.path} 
+                                        className={currentPath === link.path ? 'active' : ''}
+                                    >
+                                        {link.name}
+                                        {currentPath === link.path && (
+                                            <motion.span 
+                                                layoutId="activeNavIndicator"
+                                                style={{
+                                                    position: 'absolute',
+                                                    bottom: 0,
+                                                    left: '20%',
+                                                    right: '20%',
+                                                    height: '2px',
+                                                    backgroundColor: '#dfaa43',
+                                                    borderRadius: '2px'
+                                                }}
+                                                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                            />
+                                        )}
+                                    </Link>
+                                    {link.dropdown && (
+                                        <div className="dropdown-menu">
+                                            {link.dropdown.map((subItem) => (
+                                                <Link 
+                                                    key={subItem.name} 
+                                                    to={subItem.path}
+                                                >
+                                                    {subItem.name}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    <div className="navbar-contact">
+                        <a href="tel:+919861370022">
+                            <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
+                            <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            {/* Header Area End */}
+
+            {/* Search Box Area Start */}
+            <div className="body-popup-modal-area">
+                <span className="modal-close"><img src="/assets/img/cancel.png" alt="Close" className="img-fluid" /></span>
+                <div className="modal-container d-flex">
+                    <div className="search-box-area">
+                        <div className="search-box-form">
+                            <form action="#" method="post">
+                                <input type="search" placeholder="type keyword and hit enter" />
+                                <button className="btn" type="button"><i className="fa fa-search"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {/* Search Box Area End */}
+
+            {/* Children Elements */}
+            <main style={{ minHeight: '80vh' }}>
+                {children}
+            </main>
+
+            {/* Luxury Footer Start */}
+            <footer className="luxury-footer">
+                <div className="container">
+                    <div className="row">
+                        {/* Column 1: Brand & Logo */}
+                        <div className="col-lg-4 col-md-6 footer-col">
+                            <div className="footer-logo">
+                                <Link to="/">
+                                    <img 
+                                        src="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png" 
+                                        alt="Shree Satyanarayan Logo" 
+                                    />
+                                </Link>
+                            </div>
+                            <p className="footer-desc">
+                                Replicating the grandeur of heritage craftsmanship since generations. Shree Satyanarayan Jewellers crafts custom masterpieces in purity, elegance, and timeless beauty.
+                            </p>
+                            <div className="footer-social-links">
+                                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-icon-btn">
+                                    <i className="fa fa-facebook"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="social-icon-btn">
+                                    <i className="fa fa-instagram"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" rel="noreferrer" className="social-icon-btn">
+                                    <i className="fa fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Column 2: Quick Links */}
+                        <div className="col-lg-2 col-md-6 col-6 footer-col">
+                            <h3 className="footer-col-title">Exquisite Links</h3>
+                            <ul className="footer-links-list">
+                                <li><Link to="/">Home</Link></li>
+                                <li><Link to="/shop">Collections</Link></li>
+                                <li><Link to="/try-on">Virtual Try-On</Link></li>
+                                <li><Link to="/about">Our Legacy</Link></li>
+                                <li><Link to="/contact">Consultation</Link></li>
+                            </ul>
+                        </div>
+
+                        {/* Column 3: Contact details */}
+                        <div className="col-lg-3 col-md-6 col-6 footer-col">
+                            <h3 className="footer-col-title">Showroom Location</h3>
+                            <ul className="footer-links-list">
+                                <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
+                                    <MapPin size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <span>Main Market, Sector 1, City Center, 560001</span>
+                                </li>
+                                <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
+                                    <Phone size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <span>+91 98613 70022</span>
+                                </li>
+                                <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px' }}>
+                                    <Mail size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <span>info@shreesatyanarayan.com</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        {/* Column 4: Newsletter */}
+                        <div className="col-lg-3 col-md-6 footer-col">
+                            <h3 className="footer-col-title">Luxury Dispatch</h3>
+                            <p className="footer-desc" style={{ marginBottom: '15px' }}>
+                                Subscribe to receive early invitations to new collection launches and design guides.
+                            </p>
+                            <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+                                <input 
+                                    type="email" 
+                                    placeholder="Enter your email address" 
+                                    className="newsletter-input"
+                                    value={newsletterEmail}
+                                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                                    required
+                                />
+                                <button type="submit" className="newsletter-btn">
+                                    <Send size={14} />
+                                </button>
+                            </form>
+                            <div className="trust-badges-row">
+                                <div className="trust-badge-item">
+                                    <Award size={12} />
+                                    <span>BIS 916 HALLMARKED</span>
+                                </div>
+                                <div className="trust-badge-item">
+                                    <ShieldCheck size={12} />
+                                    <span>100% CERTIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="footer-divider-container">
+                        <div className="footer-divider" />
+                    </div>
+
+                    {/* Bottom Row */}
+                    <div className="footer-bottom-row">
+                        <p className="copyright-text">
+                            &copy; {new Date().getFullYear()} Shree Satyanarayan Jewellers. All rights reserved.
+                        </p>
+                        <div className="footer-secondary-links">
+                            <a href="#privacy">Privacy Policy</a>
+                            <a href="#terms">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            {/* Luxury Footer End */}
+
+            {/* Floating Action Buttons */}
+            <a 
+                href="https://wa.me/919861370022" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="fab-whatsapp"
+            >
+                <i className="fa fa-whatsapp"></i>
+            </a>
+            
+            <Link to="/try-on" className="fab-tryon">
+                TRY-ON Virtual Studio
+            </Link>
+    
+            {/* Scroll to Top Start */}
+            <a 
+                href="#" 
+                onClick={handleScrollToTop}
+                className={`scrolltotop ${showScrollTop ? 'show' : ''}`}
+            >
+                <ArrowUp size={20} />
+            </a>
+            {/* Scroll to Top End */}
+        </>
+    );
+};
+
+export default Layout;
