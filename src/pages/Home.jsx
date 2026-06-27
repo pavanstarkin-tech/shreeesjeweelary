@@ -431,39 +431,39 @@ const Home = () => {
         },
         {
             id: 807,
-            name: "Laxmi Motif Gold Ring",
-            category: "RINGS",
-            price: "₹45,000",
-            image: rings2,
-            date: "June 12, 2026",
-            size: "medium"
-        },
-        {
-            id: 808,
-            name: "Antique Temple Necklace",
+            name: "Navaratna Choker Set",
             category: "NECKLACES & HARAALU",
-            price: "₹2,10,000",
-            image: haralu2,
-            date: "June 10, 2026",
+            price: "₹1,85,000",
+            image: navaratnas1,
+            date: "June 12, 2026",
             size: "tall"
         },
         {
+            id: 808,
+            name: "Kundan Meenakari Ring",
+            category: "RINGS",
+            price: "₹65,000",
+            image: rings3,
+            date: "June 10, 2026",
+            size: "medium"
+        },
+        {
             id: 809,
-            name: "Floral Stud Earrings",
+            name: "Emerald Drop Earrings",
             category: "EARRINGS",
-            price: "₹38,000",
-            image: earrings2,
+            price: "₹52,000",
+            image: earrings5,
             date: "June 08, 2026",
             size: "medium"
         },
         {
             id: 810,
-            name: "Classic Bridal Kadas",
-            category: "GOLD BANGLES",
-            price: "₹1,45,000",
-            image: bangles4,
+            name: "Heritage Ruby Necklace",
+            category: "NECKLACES & HARAALU",
+            price: "₹2,45,000",
+            image: haralu4,
             date: "June 05, 2026",
-            size: "medium"
+            size: "tall"
         }
     ];
 
