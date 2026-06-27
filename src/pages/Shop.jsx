@@ -81,7 +81,7 @@ const Shop = () => {
                                 <h2 className="sidebar-title">Shop By</h2>
                                 <div className="sidebar-body">
                                     <div className="shopping-option">
-                                        <h3>Shopping Options</h3>
+
                                         <div className="shopping-option-item">
                                             <h4>CATEGORIES</h4>
                                             <ul className="sidebar-list">
