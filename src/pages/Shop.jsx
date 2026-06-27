@@ -1,5 +1,62 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ProductCard } from './Home';
+
+import haralu1 from '../assets/jeweelary-defults/haralu (1).png';
+import haralu2 from '../assets/jeweelary-defults/haralu (2).png';
+import haralu3 from '../assets/jeweelary-defults/haralu (3).png';
+import haralu4 from '../assets/jeweelary-defults/haralu (4).png';
+import bangles1 from '../assets/jeweelary-defults/bangles (1).png';
+import bangles2 from '../assets/jeweelary-defults/bangles (2).png';
+import bangles3 from '../assets/jeweelary-defults/bangles (3).png';
+import bangles4 from '../assets/jeweelary-defults/bangles (4).png';
+import earrings1 from '../assets/jeweelary-defults/earrings (1).png';
+import earrings2 from '../assets/jeweelary-defults/earrings (2).png';
+import earrings3 from '../assets/jeweelary-defults/earrings (3).png';
+import earrings4 from '../assets/jeweelary-defults/earrings (4).png';
+import earrings5 from '../assets/jeweelary-defults/earrings (5).png';
+import earrings6 from '../assets/jeweelary-defults/earrings (6).png';
+import rings1 from '../assets/jeweelary-defults/rings (1).png';
+import rings2 from '../assets/jeweelary-defults/rings (2).png';
+import rings3 from '../assets/jeweelary-defults/rings (3).png';
+import rings4 from '../assets/jeweelary-defults/rings (4).png';
+import navaratnas1 from '../assets/jeweelary-defults/navaratnas (1).png';
+import navaratnas2 from '../assets/jeweelary-defults/navaratnas (2).png';
+import navaratnas3 from '../assets/jeweelary-defults/navaratnas (3).png';
+import navaratnas4 from '../assets/jeweelary-defults/navaratnas (4).png';
+import model1 from '../assets/jeweelary-defults/model (1).png';
+import model2 from '../assets/jeweelary-defults/model (2).png';
+import model3 from '../assets/jeweelary-defults/model (3).png';
+import model4 from '../assets/jeweelary-defults/model (4).png';
+
+const allProducts = [
+    { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1, category: "Necklaces" },
+    { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2, category: "Necklaces" },
+    { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3, category: "Necklaces" },
+    { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4, category: "Necklaces" },
+    { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1, category: "Bangles" },
+    { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: bangles2, category: "Bangles" },
+    { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: bangles3, category: "Bangles" },
+    { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: bangles4, category: "Bangles" },
+    { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: earrings1, category: "Earrings" },
+    { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: earrings2, category: "Earrings" },
+    { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: earrings3, category: "Earrings" },
+    { id: 304, name: "Elegant Dangler Earrings", rating: "4.7", price: "₹52,000", image: earrings4, category: "Earrings" },
+    { id: 305, name: "Antique Emerald Jhumkas", rating: "4.9", price: "₹85,000", image: earrings5, category: "Earrings" },
+    { id: 306, name: "Classic Pearl Studs", rating: "4.8", price: "₹48,000", image: earrings6, category: "Earrings" },
+    { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: rings1, category: "Rings" },
+    { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: rings2, category: "Rings" },
+    { id: 403, name: "Solitaire Gold Ring", rating: "4.8", price: "₹85,000", image: rings3, category: "Rings" },
+    { id: 404, name: "Vintage Band Ring", rating: "4.7", price: "₹45,000", image: rings4, category: "Rings" },
+    { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: navaratnas1, category: "Navarathnas" },
+    { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: navaratnas2, category: "Navarathnas" },
+    { id: 503, name: "Royal Navarathna Pendant", rating: "4.9", price: "₹1,25,000", image: navaratnas3, category: "Navarathnas" },
+    { id: 504, name: "Classic Nine-Gem Chain", rating: "4.8", price: "₹1,65,000", image: navaratnas4, category: "Navarathnas" },
+    { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: model1, category: "Modal Jewelry" },
+    { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: model2, category: "Modal Jewelry" },
+    { id: 603, name: "Contemporary Gold Mesh", rating: "4.8", price: "₹1,85,000", image: model3, category: "Modal Jewelry" },
+    { id: 604, name: "Fusion Kundan Set", rating: "4.9", price: "₹2,45,000", image: model4, category: "Modal Jewelry" }
+];
 
 const Shop = () => {
     return (
@@ -70,559 +127,6 @@ const Shop = () => {
                                         <li className="color-item orange">
                                             <div className="color-hvr">
                                                 <span className="color-fill"></span>
-                                                <span className="color-name">Orange</span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                                <div className="shopping-option-item">
-                                    <h4>MANUFACTURER</h4>
-                                    <ul className="sidebar-list">
-                                        <li><a href="#">Dolce (19)</a></li>
-                                        <li><a href="#">Gabbana (4)</a></li>
-                                        <li><a href="#">Nike (3)</a></li>
-                                        <li><a href="#">Nokia (5)</a></li>
-                                        <li><a href="#">Xiaomi (7)</a></li>
-                                        <li><a href="#">Other (33)</a></li>
-                                    </ul>
-                                </div>
-
-                                <div className="shopping-option-item">
-                                    <h4>Price</h4>
-                                    <ul className="sidebar-list">
-                                        <li><a href="#">$0.00 - $9.99 (2)</a></li>
-                                        <li><a href="#">$10.00 - $19.99 (3)</a></li>
-                                        <li><a href="#">$20.00 - $29.99 (5)</a></li>
-                                        <li><a href="#">$30.00 - $39.99 (2)</a></li>
-                                        <li><a href="#">$40.00 - $49.99 (10)</a></li>
-                                        <li><a href="#">$50.00 - $59.99 (12)</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {/*  Single Sidebar Item End  */}
-
-                    {/*  Single Sidebar Item Start  */}
-                    <div className="single-sidebar-wrap">
-                        <h2 className="sidebar-title">My Wish List</h2>
-                        <div className="sidebar-body">
-                            <div className="small-product-list">
-                                <div className="single-product-item">
-                                    <figure className="product-thumb">
-                                        <a href="#"><img className="mr-2 img-fluid" src="assets/img/product-2.jpg"
-                                                         alt="Products"/></a>
-                                    </figure>
-                                    <div className="product-details">
-                                        <h2><a href="#">Sprite Yoga Companion Kit</a></h2>
-                                        <span className="price">$6.00</span>
-                                        <a href="#" className="btn-add-to-cart">+ Add to Cart</a>
-                                    </div>
-                                </div>
-
-                                <div className="single-product-item">
-                                    <figure className="product-thumb">
-                                        <a href="#"><img className="mr-2 img-fluid" src="assets/img/product-3.jpg"
-                                                         alt="Products"/></a>
-                                    </figure>
-                                    <div className="product-details">
-                                        <h2><a href="#">Set of Sprite Yoga Straps</a></h2>
-                                        <span className="price">$88.00</span>
-                                        <a href="#" className="btn-add-to-cart">+ Add to Cart</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {/*  Single Sidebar Item End  */}
-
-                    {/*  Single Sidebar Item Start  */}
-                    <div className="single-sidebar-wrap">
-                        <h2 className="sidebar-title">MOSTVIEWED PRODUCTS</h2>
-                        <div className="sidebar-body">
-                            <div className="small-product-list">
-                                <div className="single-product-item">
-                                    <figure className="product-thumb">
-                                        <a href="#"><img className="mr-2 img-fluid" src="assets/img/product-1.jpg"
-                                                         alt="Products"/></a>
-                                    </figure>
-                                    <div className="product-details">
-                                        <h2><a href="#">Beginner's Yoga</a></h2>
-                                        <span className="price">$50.00</span>
-                                        <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
-                                    </div>
-                                </div>
-
-                                <div className="single-product-item">
-                                    <figure className="product-thumb">
-                                        <a href="#"><img className="mr-2 img-fluid" src="assets/img/product-2.jpg"
-                                                         alt="Products"/></a>
-                                    </figure>
-                                    <div className="product-details">
-                                        <h2><a href="#">Sprite Yoga Companion Kit</a></h2>
-                                        <span className="price">$6.00</span>
-                                        <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
-                                    </div>
-                                </div>
-
-                                <div className="single-product-item">
-                                    <figure className="product-thumb">
-                                        <a href="#"><img className="mr-2 img-fluid" src="assets/img/product-3.jpg"
-                                                         alt="Products"/></a>
-                                    </figure>
-                                    <div className="product-details">
-                                        <h2><a href="#">Set of Sprite Yoga Straps</a></h2>
-                                        <span className="price">$88.00</span>
-                                        <a href="#" className="btn-add-to-cart">Add to Wishlist</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {/*  Single Sidebar Item End  */}
-                </div>
-            </div>
-            {/*  Sidebar Area End  */}
-
-            {/*  Shop Page Content Start  */}
-            <div className="col-lg-9 order-first order-lg-last">
-                <div className="shop-page-content-wrap">
-                    <div className="products-settings-option d-block d-md-flex">
-                        <div className="product-cong-left d-flex align-items-center">
-                            <ul className="product-view d-flex align-items-center">
-                                <li className="current column-gird"><i className="fa fa-bars fa-rotate-90"></i></li>
-                                <li className="box-gird"><i className="fa fa-th"></i></li>
-                                <li className="list"><i className="fa fa-list-ul"></i></li>
-                            </ul>
-                            <span className="show-items">Items 1 - 9 of 17</span>
-                        </div>
-
-                        <div className="product-sort_by d-flex align-items-center mt-3 mt-md-0">
-                            <label htmlFor="sort">Sort By:</label>
-                            <select name="sort" id="sort">
-                                <option value="Position">Relevance</option>
-                                <option value="Name Ascen">Name, A to Z</option>
-                                <option value="Name Decen">Name, Z to A</option>
-                                <option value="Price Ascen">Price low to heigh</option>
-                                <option value="Price Decen">Price heigh to low</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div className="shop-page-products-wrap">
-                        <div className="products-wrapper">
-                            <div className="row">
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-1.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge">New</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-2.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge sale">Sale</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-3.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge">New</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-4.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge">New</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/product-4.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge sale">Sale</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/product-3.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge sale">Sale</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-1.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge">New</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-2.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge sale">Sale</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-
-                                <div className="col-lg-4 col-sm-6">
-                                    {/*  Single Product Item  */}
-                                    <div className="single-product-item text-center">
-                                        <figure className="product-thumb">
-                                            <a href="single-product.html"><img src="assets/img/new-product-3.jpg"
-                                                                               alt="Products" className="img-fluid" /></a>
-                                        </figure>
-
-                                        <div className="product-details">
-                                            <h2><a href="single-product.html">Crown Summit Backpack</a></h2>
-                                            <div className="rating">
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star"></i>
-                                                <i className="fa fa-star-half"></i>
-                                                <i className="fa fa-star-o"></i>
-                                            </div>
-                                            <span className="price">$52.00</span>
-                                            <p className="products-desc">Ideal for cold-weathered training worked lorem
-                                                outdoors, the Chaz Hoodie promises superior warmth with every wear.
-                                                Thick material blocks out the wind as ribbed cuffs and bottom band seal
-                                                in body heat.</p>
-                                            <a href="single-product.html" className="btn btn-add-to-cart">+ Add to Cart</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-whislist">+
-                                                Wishlist</a>
-                                            <a href="single-product.html" className="btn btn-add-to-cart btn-compare">+
-                                                Compare</a>
-                                        </div>
-
-                                        <div className="product-meta">
-                                            <button type="button" data-toggle="modal" data-target="#quickView">
-                                    <span data-toggle="tooltip" data-placement="left" title="Quick View"><i
-                                            className="fa fa-compress"></i></span>
-                                            </button>
-                                            <a href="#" data-toggle="tooltip" data-placement="left"
-                                               title="Add to Wishlist"><i
-                                                    className="fa fa-heart-o"></i></a>
-                                            <a href="#" data-toggle="tooltip" data-placement="left" title="Compare"><i
-                                                    className="fa fa-tags"></i></a>
-                                        </div>
-                                        <span className="product-bedge">New</span>
-                                    </div>
-                                    {/*  Single Product Item  */}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="products-settings-option d-block d-md-flex">
-                        <nav className="page-pagination">
                             <ul className="pagination">
                                 <li><a href="#" aria-label="Previous">&laquo;</a></li>
                                 <li><a className="current" href="#">1</a></li>
