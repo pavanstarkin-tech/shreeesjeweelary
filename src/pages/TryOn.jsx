@@ -22,20 +22,51 @@ const TryOn = () => {
     const faceLandmarkerRef = useRef(null);
     const poseLandmarkerRef = useRef(null);
 
-    // Load Images into memory for canvas rendering
-    const images = useMemo(() => {
-        const loadImg = (src) => {
-            const img = new Image();
-            img.src = src;
-            return img;
+    const processedImagesRef = useRef(null);
+    const [imagesReady, setImagesReady] = useState(false);
+
+    // Process Images to remove white background using Canvas Pixel Manipulation
+    useEffect(() => {
+        const processImage = (src) => {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "Anonymous";
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0);
+                    
+                    try {
+                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const data = imageData.data;
+                        // White removal threshold
+                        for (let i = 0; i < data.length; i += 4) {
+                            if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
+                                data[i + 3] = 0; // Make pixel completely transparent
+                            }
+                        }
+                        ctx.putImageData(imageData, 0, 0);
+                    } catch (e) {
+                        console.error("Canvas pixel manipulation failed", e);
+                    }
+                    resolve(canvas); // Resolve with the processed transparent canvas!
+                };
+                img.src = src;
+            });
         };
-        return {
-            ring: loadImg(ringAsset),
-            bangle: loadImg(bangleAsset),
-            earring: loadImg(earringAsset),
-            necklace: loadImg(necklaceAsset),
-            forehead: loadImg(foreheadAsset)
+
+        const loadAll = async () => {
+            const ring = await processImage(ringAsset);
+            const bangle = await processImage(bangleAsset);
+            const earring = await processImage(earringAsset);
+            const necklace = await processImage(necklaceAsset);
+            const forehead = await processImage(foreheadAsset);
+            processedImagesRef.current = { ring, bangle, earring, necklace, forehead };
+            setImagesReady(true);
         };
+        loadAll();
     }, []);
 
     // Initialize MediaPipe Models
@@ -107,15 +138,15 @@ const TryOn = () => {
         }
     };
 
-    // Helper to draw an image centered at a landmark
+    // Helper to draw a processed canvas image centered at a landmark
     const drawCenteredImage = (ctx, img, x, y, width, height) => {
-        if (!img.complete || img.naturalWidth === 0) return;
+        if (!img || img.width === 0) return; // Images are now processed Canvas elements
         ctx.drawImage(img, x - width / 2, y - height / 2, width, height);
     };
 
     // Render AR Overlays
     const renderLoop = () => {
-        if (!videoRef.current || !canvasRef.current || !cameraActive) {
+        if (!videoRef.current || !canvasRef.current || !cameraActive || !processedImagesRef.current) {
             requestRef.current = requestAnimationFrame(renderLoop);
             return;
         }
@@ -123,6 +154,7 @@ const TryOn = () => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
+        const images = processedImagesRef.current;
 
         if (canvas.width !== video.videoWidth) {
             canvas.width = video.videoWidth;
@@ -195,9 +227,9 @@ const TryOn = () => {
                             const rightEar = landmarks[454];
                             const img = images.earring;
 
-                            if (img.complete && img.naturalWidth > 0) {
-                                const halfWidth = img.naturalWidth / 2;
-                                const eHeight = img.naturalHeight;
+                            if (img && img.width > 0) {
+                                const halfWidth = img.width / 2;
+                                const eHeight = img.height;
                                 const renderWidth = 80;
                                 const renderHeight = (eHeight / halfWidth) * renderWidth;
 
