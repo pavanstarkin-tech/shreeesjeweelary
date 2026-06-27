@@ -63,7 +63,7 @@ const Shop = () => {
         <>
 
         {/* == Page Content Wrapper Start == */}
-        <div id="page-content-wrapper" className="p-9" style={{ paddingTop: '140px' }}>
+        <div id="page-content-wrapper" className="p-9" style={{ paddingTop: '190px' }}>
             <div className="ruby-container">
                 <div className="row">
                     {/*  Sidebar Area Start  */}
