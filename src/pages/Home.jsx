@@ -25,6 +25,33 @@ import necklessImg from '../assets/chetogerys/neckless.png';
 import earringsImg from '../assets/chetogerys/earrings.png';
 import banglesImg from '../assets/chetogerys/bangles.png';
 
+import haralu1 from '../assets/jeweelary-defults/haralu (1).png';
+import haralu2 from '../assets/jeweelary-defults/haralu (2).png';
+import haralu3 from '../assets/jeweelary-defults/haralu (3).png';
+import haralu4 from '../assets/jeweelary-defults/haralu (4).png';
+import bangles1 from '../assets/jeweelary-defults/bangles (1).png';
+import bangles2 from '../assets/jeweelary-defults/bangles (2).png';
+import bangles3 from '../assets/jeweelary-defults/bangles (3).png';
+import bangles4 from '../assets/jeweelary-defults/bangles (4).png';
+import earrings1 from '../assets/jeweelary-defults/earrings (1).png';
+import earrings2 from '../assets/jeweelary-defults/earrings (2).png';
+import earrings3 from '../assets/jeweelary-defults/earrings (3).png';
+import earrings4 from '../assets/jeweelary-defults/earrings (4).png';
+import earrings5 from '../assets/jeweelary-defults/earrings (5).png';
+import earrings6 from '../assets/jeweelary-defults/earrings (6).png';
+import rings1 from '../assets/jeweelary-defults/rings (1).png';
+import rings2 from '../assets/jeweelary-defults/rings (2).png';
+import rings3 from '../assets/jeweelary-defults/rings (3).png';
+import rings4 from '../assets/jeweelary-defults/rings (4).png';
+import navaratnas1 from '../assets/jeweelary-defults/navaratnas (1).png';
+import navaratnas2 from '../assets/jeweelary-defults/navaratnas (2).png';
+import navaratnas3 from '../assets/jeweelary-defults/navaratnas (3).png';
+import navaratnas4 from '../assets/jeweelary-defults/navaratnas (4).png';
+import model1 from '../assets/jeweelary-defults/model (1).png';
+import model2 from '../assets/jeweelary-defults/model (2).png';
+import model3 from '../assets/jeweelary-defults/model (3).png';
+import model4 from '../assets/jeweelary-defults/model (4).png';
+
 // Count-up Statistics Subcomponent
 const StatCounter = ({ from = 0, to, suffix = "", decimals = 0 }) => {
     const ref = useRef(null);
@@ -213,37 +240,37 @@ const Home = () => {
     // Collections Categories Data
     const categoryProducts = {
         "Necklaces & Haraalu": [
-            { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: "https://i.ibb.co/ksTGDHKh/inperson-jevelary-1.jpg" },
-            { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: "https://i.ibb.co/ymg7djZW/inperson-jevelary-2.jpg" },
-            { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: "https://i.ibb.co/7d9tjq69/inperson-jevelary-3.jpg" },
-            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: "https://i.ibb.co/5W2JqC3x/inperson-jevelary-4.jpg" },
-            { id: 105, name: "Modern Elegance", rating: "4.9", price: "₹1,45,000", image: "https://i.ibb.co/Y7SLt08s/inperson-jevelary-5.jpg" },
-            { id: 106, name: "Designer Special", rating: "4.9", price: "₹1,85,000", image: "https://i.ibb.co/JFdd4755/inperson-jevelary-2.png" },
-            { id: 107, name: "Premium Gold", rating: "4.9", price: "₹1,68,000", image: "https://i.ibb.co/YFv9TWT5/inperson-jevelary-3.png" },
-            { id: 108, name: "Exclusive Range", rating: "4.9", price: "₹2,45,000", image: "https://i.ibb.co/VYPSczvX/inperson-jevelary-4.png" }
+            { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1 },
+            { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2 },
+            { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3 },
+            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4 },
+            { id: 105, name: "Modern Elegance", rating: "4.9", price: "₹1,45,000", image: haralu1 },
+            { id: 106, name: "Designer Special", rating: "4.9", price: "₹1,85,000", image: haralu2 },
+            { id: 107, name: "Premium Gold", rating: "4.9", price: "₹1,68,000", image: haralu3 },
+            { id: 108, name: "Exclusive Range", rating: "4.9", price: "₹2,45,000", image: haralu4 }
         ],
         "Gold Bangles": [
-            { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: "https://i.ibb.co/QFynJ745/bangiles-1.jpg" },
-            { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: "https://i.ibb.co/Z6Dh1bfQ/bangiles-1.png" },
-            { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: "https://i.ibb.co/sJWwXZL6/bangiles-2.jpg" },
-            { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: "https://i.ibb.co/QF451Vpg/inperson-jevelary-6.png" }
+            { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1 },
+            { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: bangles2 },
+            { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: bangles3 },
+            { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: bangles4 }
         ],
         "Earrings": [
-            { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: "https://i.ibb.co/8LRhN92J/inperson-jevelary-1.png" },
-            { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: "https://i.ibb.co/v6QyPyN3/necklaces-6.jpg" },
-            { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: "https://i.ibb.co/bMdPMptP/necklaces-7.jpg" }
+            { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: earrings1 },
+            { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: earrings2 },
+            { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: earrings3 }
         ],
         "Rings": [
-            { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: "https://i.ibb.co/dwzcngkH/necklaces-8.jpg" },
-            { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: "https://i.ibb.co/6cdGPmWV/inperson-jevelary-1.webp" }
+            { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: rings1 },
+            { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: rings2 }
         ],
         "Navarathnas": [
-            { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: "https://i.ibb.co/xtgmGtYt/inperson-jevelary-5.png" },
-            { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: "https://i.ibb.co/ksTGDHKh/inperson-jevelary-1.jpg" }
+            { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: navaratnas1 },
+            { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: navaratnas2 }
         ],
         "Modal Jewelry": [
-            { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: "https://i.ibb.co/5WN3PRdP/necklaces-1.jpg" },
-            { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: "https://i.ibb.co/93b2JbRB/necklaces-1.png" }
+            { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: model1 },
+            { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: model2 }
         ]
     };
 
