@@ -473,9 +473,9 @@ const TryOn = () => {
                                             flexShrink: 0,
                                             borderRadius: '8px',
                                             border: activeIndex === idx ? '3px solid #D4AF37' : '1px solid #ddd',
-                                            backgroundColor: '#fff',
+                                            backgroundColor: '#e9ecef', // Light grey so gold pops
                                             cursor: 'pointer',
-                                            backgroundImage: `url(${canvasObj.thumbnailUrl})`,
+                                            backgroundImage: `url("${canvasObj.thumbnailUrl}")`,
                                             backgroundSize: 'contain',
                                             backgroundPosition: 'center',
                                             backgroundRepeat: 'no-repeat',
