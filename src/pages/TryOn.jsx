@@ -115,11 +115,19 @@ const TryOn = () => {
                 const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (poseResults.landmarks) {
                     for (const landmarks of poseResults.landmarks) {
-                        drawingUtils.drawConnectors(landmarks, PoseLandmarker.POSE_CONNECTIONS, {
+                        // Filter out Face (0-10) and Hands (17-22) to avoid overlapping with dedicated models
+                        const filteredPoseConnections = PoseLandmarker.POSE_CONNECTIONS.filter(conn => 
+                            conn.start > 10 && conn.end > 10 && conn.start < 17 && conn.end < 17
+                        );
+                        const filteredPoseLandmarks = landmarks.filter((_, index) => 
+                            index > 10 && index < 17
+                        );
+
+                        drawingUtils.drawConnectors(landmarks, filteredPoseConnections, {
                             color: "#00FFFF", // Cyan body connections
                             lineWidth: 4
                         });
-                        drawingUtils.drawLandmarks(landmarks, {
+                        drawingUtils.drawLandmarks(filteredPoseLandmarks, {
                             color: "#FFFFFF",
                             lineWidth: 2,
                             radius: 6
