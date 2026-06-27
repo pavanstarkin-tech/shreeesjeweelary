@@ -413,49 +413,47 @@ const TryOn = () => {
                                 {isControlsExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                             </div>
 
-                            {isControlsExpanded && (
-                                <div className="adjustments-panel fade-in">
-                                    <div className="mb-4">
-                                        <label className="form-label d-flex justify-content-between text-muted small">
-                                            <span><Maximize2 size={14} className="me-1"/> Scale</span>
-                                            <span>{adjustments.scale.toFixed(1)}x</span>
-                                        </label>
-                                        <input type="range" className="form-range" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
-                                    </div>
-
-                                    <div className="mb-4">
-                                        <label className="form-label d-flex justify-content-between text-muted small">
-                                            <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
-                                            <span>{adjustments.offsetX}px</span>
-                                        </label>
-                                        <input type="range" className="form-range" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
-                                    </div>
-
-                                    <div className="mb-4">
-                                        <label className="form-label d-flex justify-content-between text-muted small">
-                                            <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
-                                            <span>{adjustments.offsetY}px</span>
-                                        </label>
-                                        <input type="range" className="form-range" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
-                                    </div>
-
-                                    <div className="mb-4">
-                                        <label className="form-label d-flex justify-content-between text-muted small">
-                                            <span><RotateCcw size={14} className="me-1"/> Rotation</span>
-                                            <span>{adjustments.rotation}°</span>
-                                        </label>
-                                        <input type="range" className="form-range" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
-                                    </div>
-
-                                    <button className="btn btn-outline-secondary w-100 mt-2" onClick={() => {
-                                        if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
-                                        else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
-                                        else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
-                                    }}>
-                                        Reset Defaults
-                                    </button>
+                            <div className={`adjustments-panel ${isControlsExpanded ? 'expanded' : ''}`}>
+                                <div className="mb-4">
+                                    <label className="form-label d-flex justify-content-between text-muted small">
+                                        <span><Maximize2 size={14} className="me-1"/> Scale</span>
+                                        <span>{adjustments.scale.toFixed(1)}x</span>
+                                    </label>
+                                    <input type="range" className="luxury-slider" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
                                 </div>
-                            )}
+
+                                <div className="mb-4">
+                                    <label className="form-label d-flex justify-content-between text-muted small">
+                                        <span><Move size={14} className="me-1"/> Offset X (Left/Right)</span>
+                                        <span>{adjustments.offsetX}px</span>
+                                    </label>
+                                    <input type="range" className="luxury-slider" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
+                                </div>
+
+                                <div className="mb-4">
+                                    <label className="form-label d-flex justify-content-between text-muted small">
+                                        <span><Move size={14} className="me-1"/> Offset Y (Up/Down)</span>
+                                        <span>{adjustments.offsetY}px</span>
+                                    </label>
+                                    <input type="range" className="luxury-slider" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
+                                </div>
+
+                                <div className="mb-4">
+                                    <label className="form-label d-flex justify-content-between text-muted small">
+                                        <span><RotateCcw size={14} className="me-1"/> Rotation</span>
+                                        <span>{adjustments.rotation}°</span>
+                                    </label>
+                                    <input type="range" className="luxury-slider" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
+                                </div>
+
+                                <button className="btn btn-luxury-reset w-100 mt-2 py-2" onClick={() => {
+                                    if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
+                                    else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
+                                    else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+                                }}>
+                                    Reset Defaults
+                                </button>
+                            </div>
                         </div>
                     </div>
 
