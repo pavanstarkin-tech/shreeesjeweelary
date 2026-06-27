@@ -69,6 +69,14 @@ const Layout = ({ children }) => {
         { name: 'Try-On', path: '/try-on' }
     ];
 
+    if (currentPath === '/try-on') {
+        return (
+            <main className="snap-fullscreen-app">
+                {children}
+            </main>
+        );
+    }
+
     return (
         <>
             {/* Header Area Start */}
