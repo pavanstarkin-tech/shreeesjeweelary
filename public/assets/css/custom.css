@@ -2236,3 +2236,11 @@ section {
     0% { top: -20px; }
     100% { top: 60px; }
 }
+
+/* Custom 5-column grid (20%) */
+@media (min-width: 992px) {
+    .col-lg-20 {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+}
