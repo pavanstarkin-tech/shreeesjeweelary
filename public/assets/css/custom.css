@@ -2356,3 +2356,21 @@ section {
     z-index: 2;
     position: relative;
 }
+
+/* ==========================================
+   ROUNDED EDGES TWEAKS
+   ========================================== */
+.premium-navbar-wrapper {
+    border-bottom-left-radius: 35px !important;
+    border-bottom-right-radius: 35px !important;
+}
+
+#premium-hero {
+    border-bottom-left-radius: 35px !important;
+    border-bottom-right-radius: 35px !important;
+}
+
+.luxury-footer {
+    border-top-left-radius: 35px !important;
+    border-top-right-radius: 35px !important;
+}
