@@ -243,11 +243,7 @@ const Home = () => {
             { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1 },
             { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2 },
             { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3 },
-            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4 },
-            { id: 105, name: "Modern Elegance", rating: "4.9", price: "₹1,45,000", image: haralu1 },
-            { id: 106, name: "Designer Special", rating: "4.9", price: "₹1,85,000", image: haralu2 },
-            { id: 107, name: "Premium Gold", rating: "4.9", price: "₹1,68,000", image: haralu3 },
-            { id: 108, name: "Exclusive Range", rating: "4.9", price: "₹2,45,000", image: haralu4 }
+            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4 }
         ],
         "Gold Bangles": [
             { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1 },
