@@ -282,35 +282,35 @@ const Home = () => {
             id: 1,
             title: "Bridal Sets Necklaces",
             subtitle: "Bridal",
-            image: "https://i.ibb.co/6cdGPmWV/inperson-jevelary-1.webp",
+            image: model1,
             color: "#0f0c08" // Dark bronze
         },
         {
             id: 2,
             title: "Gold Chains & Chokers",
             subtitle: "Chains",
-            image: "https://i.ibb.co/ksTGDHKh/inperson-jevelary-1.jpg",
+            image: model2,
             color: "#080b0f" // Dark blue-grey
         },
         {
             id: 3,
             title: "Heritage Necklaces",
             subtitle: "Heritage",
-            image: "https://i.ibb.co/7d9tjq69/inperson-jevelary-3.jpg",
+            image: model3,
             color: "#0a0a0a" // Charcoal black
         },
         {
             id: 4,
             title: "Traditional Gold Bangles",
             subtitle: "Bangles",
-            image: "https://i.ibb.co/Z6Dh1bfQ/bangiles-1.png",
+            image: bangles3,
             color: "#120f0c" // Warm brown
         },
         {
             id: 5,
             title: "Royal Emerald Sets",
             subtitle: "Royal",
-            image: "https://i.ibb.co/YFv9TWT5/inperson-jevelary-3.png",
+            image: navaratnas3,
             color: "#070c08" // Deep forest green
         }
     ];
@@ -342,7 +342,7 @@ const Home = () => {
             name: "Royal Heritage Choker",
             category: "NECKLACES & HARAALU",
             price: "₹1,85,000",
-            image: "https://i.ibb.co/ksTGDHKh/inperson-jevelary-1.jpg",
+            image: haralu4,
             rating: "4.9",
             soldCount: 124
         },
@@ -351,7 +351,7 @@ const Home = () => {
             name: "Sleek Filigree Kada",
             category: "GOLD BANGLES",
             price: "₹95,000",
-            image: "https://i.ibb.co/Z6Dh1bfQ/bangiles-1.png",
+            image: bangles2,
             rating: "4.8",
             soldCount: 86
         },
@@ -360,7 +360,7 @@ const Home = () => {
             name: "Diamond Floral Studs",
             category: "EARRINGS",
             price: "₹58,000",
-            image: "https://i.ibb.co/8LRhN92J/inperson-jevelary-1.png",
+            image: earrings4,
             rating: "4.9",
             soldCount: 95
         }
@@ -375,7 +375,7 @@ const Home = () => {
             name: "Royal Bridal Ring Set",
             category: "RINGS",
             price: "₹1,10,000",
-            image: "https://i.ibb.co/6cdGPmWV/inperson-jevelary-1.webp",
+            image: rings2,
             date: "June 25, 2026",
             size: "tall"
         },
@@ -384,7 +384,7 @@ const Home = () => {
             name: "Divine Temple Bangle",
             category: "GOLD BANGLES",
             price: "₹95,000",
-            image: "https://i.ibb.co/QF451Vpg/inperson-jevelary-6.png",
+            image: bangles4,
             date: "June 24, 2026",
             size: "medium"
         },
@@ -393,7 +393,7 @@ const Home = () => {
             name: "Traditional Gold Set",
             category: "NECKLACES & HARAALU",
             price: "₹98,000",
-            image: "https://i.ibb.co/ymg7djZW/inperson-jevelary-2.jpg",
+            image: haralu2,
             date: "June 22, 2026",
             size: "tall"
         },
@@ -402,7 +402,7 @@ const Home = () => {
             name: "Royal Chandbali Drops",
             category: "EARRINGS",
             price: "₹62,000",
-            image: "https://i.ibb.co/v6QyPyN3/necklaces-6.jpg",
+            image: earrings2,
             date: "June 20, 2026",
             size: "medium"
         },
@@ -411,7 +411,7 @@ const Home = () => {
             name: "Premium Gold Haram",
             category: "NECKLACES & HARAALU",
             price: "₹1,68,000",
-            image: "https://i.ibb.co/YFv9TWT5/inperson-jevelary-3.png",
+            image: haralu3,
             date: "June 18, 2026",
             size: "tall"
         },
@@ -420,7 +420,7 @@ const Home = () => {
             name: "Traditional Kada Bangle",
             category: "GOLD BANGLES",
             price: "₹82,000",
-            image: "https://i.ibb.co/QFynJ745/bangiles-1.jpg",
+            image: bangles1,
             date: "June 15, 2026",
             size: "medium"
         }
@@ -499,11 +499,11 @@ const Home = () => {
 
     // Instagram pics list
     const instagramPics = [
-        { id: 1, image: "https://i.ibb.co/6cdGPmWV/inperson-jevelary-1.webp", name: "Bridal Set", price: "₹2,15,000" },
-        { id: 2, image: "https://i.ibb.co/ksTGDHKh/inperson-jevelary-1.jpg", name: "Heritage Choker", price: "₹1,85,000" },
-        { id: 3, image: "https://i.ibb.co/7d9tjq69/inperson-jevelary-3.jpg", name: "Emerald Haram", price: "₹2,45,000" },
-        { id: 4, image: "https://i.ibb.co/Z6Dh1bfQ/bangiles-1.png", name: "Kada Bangles", price: "₹95,000" },
-        { id: 5, image: "https://i.ibb.co/YFv9TWT5/inperson-jevelary-3.png", name: "Chandbali Drops", price: "₹1,68,000" }
+        { id: 1, image: rings2, name: "Bridal Set", price: "₹2,15,000" },
+        { id: 2, image: haralu4, name: "Heritage Choker", price: "₹1,85,000" },
+        { id: 3, image: navaratnas1, name: "Emerald Haram", price: "₹2,45,000" },
+        { id: 4, image: bangles2, name: "Kada Bangles", price: "₹95,000" },
+        { id: 5, image: earrings2, name: "Chandbali Drops", price: "₹1,68,000" }
     ];
 
     return (
