@@ -87,15 +87,23 @@ const Layout = ({ children }) => {
                         <ul>
                             {navLinks.map((link) => (
                                 <li key={link.name}>
-                                    <Link 
-                                        to={link.path} 
-                                        className={currentPath === link.path ? 'active' : ''}
-                                    >
-                                        {link.name}
-                                        {currentPath === link.path && (
-                                            <motion.span 
-                                                layoutId="activeNavIndicator"
-                                                style={{
+                                    {link.path.includes('#') ? (
+                                        <a 
+                                            href={link.path} 
+                                            className={currentPath === link.path ? 'active' : ''}
+                                        >
+                                            {link.name}
+                                        </a>
+                                    ) : (
+                                        <Link 
+                                            to={link.path} 
+                                            className={currentPath === link.path ? 'active' : ''}
+                                        >
+                                            {link.name}
+                                            {currentPath === link.path && (
+                                                <motion.span 
+                                                    layoutId="activeNavIndicator"
+                                                    style={{
                                                     position: 'absolute',
                                                     bottom: 0,
                                                     left: '20%',
@@ -193,7 +201,7 @@ const Layout = ({ children }) => {
                                 <li><Link to="/">Home</Link></li>
                                 <li><Link to="/shop">Collections</Link></li>
                                 <li><Link to="/try-on">Virtual Try-On</Link></li>
-                                <li><Link to="/#contact">Consultation</Link></li>
+                                <li><a href="/#contact">Consultation</a></li>
                             </ul>
                         </div>
 
