@@ -106,27 +106,16 @@ const TryOn = () => {
                 const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (handResults.landmarks) {
                     for (const landmarks of handResults.landmarks) {
-                        // Ring finger is index 13 (base) and 14 (middle joint)
-                        // We will place the ring on landmark 13
-                        const ringFingerBase = landmarks[13];
-                        const x = ringFingerBase.x * canvas.width;
-                        const y = ringFingerBase.y * canvas.height;
-
-                        // Draw Gold Ring Placeholder
-                        ctx.beginPath();
-                        ctx.ellipse(x, y, 20, 10, 0, 0, 2 * Math.PI);
-                        ctx.lineWidth = 8;
-                        ctx.strokeStyle = "#D4AF37"; // Gold color
-                        ctx.stroke();
-                        
-                        // Jewel
-                        ctx.beginPath();
-                        ctx.arc(x, y - 5, 6, 0, 2 * Math.PI);
-                        ctx.fillStyle = "#E0115F"; // Ruby red
-                        ctx.fill();
-                        ctx.strokeStyle = "#FFD700";
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
+                        // Draw Hand Skeleton
+                        drawingUtils.drawConnectors(landmarks, HandLandmarker.HAND_CONNECTIONS, {
+                            color: "#00FF00",
+                            lineWidth: 3
+                        });
+                        drawingUtils.drawLandmarks(landmarks, {
+                            color: "#FF0000",
+                            lineWidth: 2,
+                            radius: 4
+                        });
                     }
                 }
             } else if ((mode === 'earrings' || mode === 'necklace') && faceLandmarkerRef.current) {
@@ -134,62 +123,27 @@ const TryOn = () => {
                 if (faceResults.faceLandmarks) {
                     for (const landmarks of faceResults.faceLandmarks) {
                         
-                        if (mode === 'earrings') {
-                            // Left earlobe approx landmark 234/93, Right earlobe approx 454/323
-                            const leftEar = landmarks[234];
-                            const rightEar = landmarks[454];
-
-                            const drawEarring = (ear) => {
-                                if(!ear) return;
-                                const x = ear.x * canvas.width;
-                                const y = ear.y * canvas.height;
-                                
-                                // Drop Earring
-                                ctx.beginPath();
-                                ctx.moveTo(x, y);
-                                ctx.lineTo(x, y + 30);
-                                ctx.strokeStyle = "#D4AF37";
-                                ctx.lineWidth = 3;
-                                ctx.stroke();
-                                
-                                // Jewel Drop
-                                ctx.beginPath();
-                                ctx.arc(x, y + 35, 8, 0, 2 * Math.PI);
-                                ctx.fillStyle = "#00FA9A"; // Emerald green
-                                ctx.fill();
-                                ctx.strokeStyle = "#D4AF37";
-                                ctx.lineWidth = 2;
-                                ctx.stroke();
-                            };
-
-                            drawEarring(leftEar);
-                            drawEarring(rightEar);
-                        }
-
-                        if (mode === 'necklace') {
-                            // Neck / Chin line approx landmarks 152 (bottom chin), 148, 377
-                            const chin = landmarks[152];
-                            if (chin) {
-                                const x = chin.x * canvas.width;
-                                const y = chin.y * canvas.height + 40; // drop down to neck
-
-                                // Necklace Chain
-                                ctx.beginPath();
-                                ctx.arc(x, y - 20, 80, 0, Math.PI, false); // semi circle
-                                ctx.strokeStyle = "#D4AF37";
-                                ctx.lineWidth = 4;
-                                ctx.stroke();
-
-                                // Pendant
-                                ctx.beginPath();
-                                ctx.arc(x, y + 60, 15, 0, 2 * Math.PI);
-                                ctx.fillStyle = "#E0115F";
-                                ctx.fill();
-                                ctx.strokeStyle = "#FFD700";
-                                ctx.lineWidth = 3;
-                                ctx.stroke();
-                            }
-                        }
+                        // Draw Face Skeleton Mesh
+                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { 
+                            color: "#C0C0C070", 
+                            lineWidth: 1 
+                        });
+                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE, { 
+                            color: "#FF3030",
+                            lineWidth: 2
+                        });
+                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_LEFT_EYE, { 
+                            color: "#30FF30",
+                            lineWidth: 2
+                        });
+                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { 
+                            color: "#E0E0E0",
+                            lineWidth: 2
+                        });
+                        drawingUtils.drawConnectors(landmarks, FaceLandmarker.FACE_LANDMARKS_LIPS, { 
+                            color: "#E0E0E0",
+                            lineWidth: 2
+                        });
                     }
                 }
             }
