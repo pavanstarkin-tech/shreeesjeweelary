@@ -1,5 +1,7 @@
 # DNX-Jewelry-Store-eCommerce 💍🛍️
 
+**Implemented by Pavankumarswamy**
+
 ## Welcome to DNX Jewelry Store eCommerce!
 
 This project is an online platform for purchasing exquisite jewelry items. The application is designed to provide a seamless shopping experience for users interested in high-quality jewelry.
@@ -42,7 +44,7 @@ This project is an online platform for purchasing exquisite jewelry items. The a
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/DNXEMPIRE-1/jewelry-store-ecommerce.git
+   git clone https://github.com/Pavankumarswamy/jewelry-store-ecommerce.git
    cd jewelry-store-ecommerce
    ```
 
