@@ -117,7 +117,7 @@ const Shop = () => {
                                 <div className="products-wrapper">
                                     <div className="row">
                                         {filteredProducts.map((product) => (
-                                            <div key={product.id} className="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                            <div key={product.id} className="col-6 col-sm-6 col-md-4 col-lg-3 mb-4">
                                                 <ProductCard product={product} category={product.category} />
                                             </div>
                                         ))}
