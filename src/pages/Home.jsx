@@ -556,6 +556,15 @@ const Home = () => {
 
             {/* == Cinematic Hero Section Start == */}
             <section id="premium-hero">
+                <div className="hero-video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/BSK1CqgJNaU?autoplay=1&mute=1&loop=1&playlist=BSK1CqgJNaU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+                        title="Hero Background Video"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    ></iframe>
+                </div>
                 <div className="hero-overlay"></div>
                 
                 {/* Floating SVG Sparkle Particles */}
