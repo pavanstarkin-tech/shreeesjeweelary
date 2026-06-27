@@ -159,10 +159,7 @@ const TryOn = () => {
                 const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
                 if (handResults.landmarks) {
                     for (const landmarks of handResults.landmarks) {
-                        drawingUtils.drawConnectors(landmarks, HandLandmarker.HAND_CONNECTIONS, {
-                            color: "#00FF00", // Green hand connections
-                            lineWidth: 3
-                        });
+                        // Only draw the tracking dots for hands, removing the connecting lines
                         drawingUtils.drawLandmarks(landmarks, {
                             color: "#FF0000",
                             lineWidth: 2,
