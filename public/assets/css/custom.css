@@ -2480,11 +2480,3 @@ html {
         margin-bottom: 20px;
     }
 }
-
-/* Custom 5-column grid for Desktop */
-@media (min-width: 992px) {
-    .col-lg-custom-5 {
-        flex: 0 0 auto;
-        width: 20%;
-    }
-}
