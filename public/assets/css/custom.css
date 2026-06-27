@@ -484,7 +484,8 @@ section {
     z-index: 4;
     color: var(--clr-white);
     padding: 0 20px;
-    max-width: 900px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 #premium-hero .hero-logo-box {
@@ -498,12 +499,13 @@ section {
 }
 
 #premium-hero .hero-title {
-    font-size: 4.8rem;
+    font-size: clamp(2rem, 5vw, 4.5rem); /* Responsive single line */
     line-height: 1.15;
     font-weight: 700;
     font-family: var(--font-heading);
     margin-bottom: var(--space-sm);
     text-transform: uppercase;
+    white-space: nowrap; /* Force single line */
     letter-spacing: 0.08em;
     background: linear-gradient(to right, #ffffff 30%, var(--clr-gold-light) 100%);
     -webkit-background-clip: text;
