@@ -114,8 +114,9 @@ const Layout = ({ children }) => {
                                                 }}
                                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                             />
-                                        )}
-                                    </Link>
+                                            )}
+                                        </Link>
+                                    )}
                                     {link.dropdown && (
                                         <div className="dropdown-menu">
                                             {link.dropdown.map((subItem) => (
