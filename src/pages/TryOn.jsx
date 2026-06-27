@@ -195,7 +195,7 @@ const TryOn = () => {
 
 
     return (
-        <div className="tryon-page-wrapper" style={{ paddingTop: '100px', minHeight: '100vh', backgroundColor: '#0a0f19' }}>
+        <div className="tryon-page-wrapper" style={{ paddingTop: '190px', paddingBottom: '90px', minHeight: '100vh', backgroundColor: '#0a0f19' }}>
             <div className="container">
                 <div className="row text-center mb-5">
                     <div className="col-12">
