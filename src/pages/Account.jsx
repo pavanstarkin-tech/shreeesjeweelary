@@ -6,6 +6,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { User, Package, MapPin, LogOut } from 'lucide-react';
 import { auth } from '../firebase';
 import { signOut } from 'firebase/auth';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Account = () => {
     const { currentUser, userRole } = useAuth();
@@ -57,7 +58,23 @@ const Account = () => {
     if (!currentUser) return null;
 
     return (
-        <div className="py-5 bg-light min-vh-100">
+        <motion.div 
+            className="py-5 bg-light min-vh-100"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+        >
+            <style>{`
+                .account-sidebar-btn { transition: all 0.2s ease; }
+                .account-sidebar-btn:hover:not(.active) { background-color: #f8f9fa; transform: translateX(5px); }
+                .account-card-hover { transition: all 0.3s ease; }
+                .account-card-hover:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.05) !important; }
+                .table-row-hover { transition: all 0.2s ease; }
+                .table-row-hover:hover { background-color: #fdfbf7 !important; transform: scale(1.01); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+                .badge-admin-hover { transition: all 0.2s ease; }
+                .badge-admin-hover:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(220,53,69,0.3); }
+            `}</style>
             <div className="container">
                 <div className="row g-4">
                     {/* Sidebar */}
@@ -69,42 +86,60 @@ const Account = () => {
                             <h5 className="fw-bold mb-1">{currentUser.displayName || 'Customer'}</h5>
                             <p className="text-muted small mb-3">{currentUser.email}</p>
                             {userRole === 'admin' && (
-                                <Link to="/admin" className="badge bg-danger text-decoration-none mb-3 d-inline-block px-3 py-2">
+                                <Link to="/admin" className="badge bg-danger text-decoration-none mb-3 d-inline-block px-3 py-2 badge-admin-hover">
                                     Admin Panel Access
                                 </Link>
                             )}
-                        </div>
+                        </motion.div>
 
-                        <div className="bg-white rounded-4 shadow-sm overflow-hidden">
+                        <motion.div 
+                            className="bg-white rounded-4 shadow-sm overflow-hidden account-card-hover"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.1, duration: 0.4 }}
+                        >
                             <div className="list-group list-group-flush border-0">
                                 <button 
-                                    className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'orders' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                                    className={`list-group-item list-group-item-action p-4 border-0 account-sidebar-btn d-flex align-items-center gap-3 ${activeTab === 'orders' ? 'fw-bold active' : 'text-muted'}`}
+                                    style={{ backgroundColor: activeTab === 'orders' ? '#fdfbf7' : 'transparent', color: activeTab === 'orders' ? '#000' : '' }}
                                     onClick={() => setActiveTab('orders')}
                                 >
-                                    <Package className="me-3" size={20} /> My Orders
+                                    <Package size={20} /> My Orders
                                 </button>
                                 <button 
-                                    className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'profile' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                                    className={`list-group-item list-group-item-action p-4 border-0 account-sidebar-btn d-flex align-items-center gap-3 ${activeTab === 'profile' ? 'fw-bold active' : 'text-muted'}`}
+                                    style={{ backgroundColor: activeTab === 'profile' ? '#fdfbf7' : 'transparent', color: activeTab === 'profile' ? '#000' : '' }}
                                     onClick={() => setActiveTab('profile')}
                                 >
-                                    <User className="me-3" size={20} /> Account Details
+                                    <User size={20} /> Account Details
                                 </button>
                                 <button 
-                                    className="list-group-item list-group-item-action p-4 border-0 text-danger"
+                                    className="list-group-item list-group-item-action p-4 border-0 text-danger account-sidebar-btn d-flex align-items-center gap-3"
                                     onClick={handleLogout}
                                 >
-                                    <LogOut className="me-3" size={20} /> Logout
+                                    <LogOut size={20} /> Logout
                                 </button>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
 
                     {/* Main Content */}
-                    <div className="col-lg-9">
-                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 min-vh-50">
-                            
+                    <motion.div 
+                        className="col-lg-9"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2, duration: 0.4 }}
+                    >
+                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 min-vh-50 account-card-hover">
+                            <AnimatePresence mode="wait">
                             {activeTab === 'orders' && (
-                                <>
+                                <motion.div
+                                    key="orders"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.3 }}
+                                >
                                     <h4 className="fw-bold mb-4">Order History</h4>
                                     {loading ? (
                                         <p>Loading orders...</p>
@@ -127,8 +162,14 @@ const Account = () => {
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    {orders.map(order => (
-                                                        <tr key={order.id}>
+                                                    {orders.map((order, index) => (
+                                                        <motion.tr 
+                                                            key={order.id}
+                                                            className="table-row-hover"
+                                                            initial={{ opacity: 0, x: -10 }}
+                                                            animate={{ opacity: 1, x: 0 }}
+                                                            transition={{ delay: index * 0.05 }}
+                                                        >
                                                             <td>#{order.id.slice(-6)}</td>
                                                             <td>{new Date(order.createdAt).toLocaleDateString()}</td>
                                                             <td>
@@ -137,17 +178,23 @@ const Account = () => {
                                                                 </span>
                                                             </td>
                                                             <td className="fw-bold">₹{order.total.toFixed(2)}</td>
-                                                        </tr>
+                                                        </motion.tr>
                                                     ))}
                                                 </tbody>
                                             </table>
                                         </div>
                                     )}
-                                </>
+                                </motion.div>
                             )}
 
                             {activeTab === 'profile' && (
-                                <>
+                                <motion.div
+                                    key="profile"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.3 }}
+                                >
                                     <h4 className="fw-bold mb-4">Account Details</h4>
                                     <div className="row g-4">
                                         <div className="col-md-6">
@@ -165,14 +212,14 @@ const Account = () => {
                                             </div>
                                         </div>
                                     </div>
-                                </>
+                                </motion.div>
                             )}
-
+                            </AnimatePresence>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 };
 
