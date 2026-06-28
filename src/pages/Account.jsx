@@ -90,7 +90,7 @@ const Account = () => {
                                     Admin Panel Access
                                 </Link>
                             )}
-                        </motion.div>
+                        </div>
 
                         <motion.div 
                             className="bg-white rounded-4 shadow-sm overflow-hidden account-card-hover"

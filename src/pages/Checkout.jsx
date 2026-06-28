@@ -236,7 +236,7 @@ const Checkout = () => {
                                 {loading ? <><Loader2 size={18} className="spin" /> Processing Order...</> : 'Place Order Securely'}
                             </button>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </motion.div>
