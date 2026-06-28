@@ -21,6 +21,7 @@ import {
     Heart,
     Eye
 } from 'lucide-react';
+import { useCart } from '../contexts/CartContext';
 
 import ringsImg from '../assets/chetogerys/rings.png';
 import necklessImg from '../assets/chetogerys/neckless.png';
@@ -90,6 +91,7 @@ const SkeletonCard = () => {
 export const ProductCard = ({ product, category, size = "" }) => {
     const cardRef = useRef(null);
     const [wishlisted, setWishlisted] = useState(false);
+    const { addToCart } = useCart();
 
     const handleMouseMove = (e) => {
         const card = cardRef.current;
@@ -133,6 +135,13 @@ export const ProductCard = ({ product, category, size = "" }) => {
         e.preventDefault();
         e.stopPropagation();
         alert(`${action} triggered for: ${product.name}`);
+    };
+
+    const handleAddToCart = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addToCart(product, 1);
+        alert(`Added ${product.name} to cart!`);
     };
 
     const badgeText = product.id % 3 === 0 ? "NEW" : (product.id % 3 === 1 ? "BESTSELLER" : "LIMITED");
@@ -192,9 +201,13 @@ export const ProductCard = ({ product, category, size = "" }) => {
                             <span className="price-original-strike" style={{ fontSize: '12px', color: '#a0aec0', textDecoration: 'line-through' }}>{getOriginalPrice(product.price)}</span>
                         </div>
                     </div>
-                    <Link to="/shop" className="card-cta-btn-circle" style={{ width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#cca450', borderRadius: '50%', color: '#0d0d0d' }}>
+                    <button 
+                        onClick={handleAddToCart}
+                        className="card-cta-btn-circle" 
+                        style={{ width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#cca450', borderRadius: '50%', color: '#0d0d0d', border: 'none', cursor: 'pointer' }}
+                    >
                         <i className="fa fa-shopping-bag"></i>
-                    </Link>
+                    </button>
                 </div>
             </div>
         </div>
