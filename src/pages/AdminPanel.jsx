@@ -2,33 +2,30 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { ref, get, set } from 'firebase/database';
 import { useAuth } from '../contexts/AuthContext';
+import { Plus, X, Image as ImageIcon } from 'lucide-react';
 
 export default function AdminPanel() {
   const { currentUser } = useAuth();
   
-  // State for tabs
   const [activeTab, setActiveTab] = useState('products');
-
-  // Categories state
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
-
-  // Products state (parsed array)
   const [products, setProducts] = useState([]);
   
-  // New Product Form State
+  // Floating Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [productForm, setProductForm] = useState({
     name: '',
     category: '',
     price: '',
-    description: ''
+    description: '',
+    tryOnType: '' // New Field for Virtual Try-On Mapping
   });
   const [showcaseImage, setShowcaseImage] = useState(null);
   const [tryonImage, setTryonImage] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
   const [message, setMessage] = useState('');
 
-  // Load Data
   useEffect(() => {
     fetchCategories();
     fetchProducts();
@@ -60,7 +57,6 @@ export default function AdminPanel() {
     }
   };
 
-  // Category Actions
   const handleAddCategory = async (e) => {
     e.preventDefault();
     if (!newCategory) return;
@@ -80,7 +76,6 @@ export default function AdminPanel() {
     setTimeout(() => setMessage(''), 3000);
   };
 
-  // Cloudinary Upload helper
   const uploadToCloudinary = async (file) => {
     const formData = new FormData();
     formData.append('file', file);
@@ -99,15 +94,14 @@ export default function AdminPanel() {
     return data.secure_url;
   };
 
-  // Product Actions
   const handleAddProduct = async (e) => {
     e.preventDefault();
     if (!showcaseImage || !tryonImage) {
       setMessage('Please select both Showcase and Try-On images.');
       return;
     }
-    if (!productForm.category) {
-      setMessage('Please select a category.');
+    if (!productForm.category || !productForm.tryOnType) {
+      setMessage('Please select a category and try-on mapping type.');
       return;
     }
 
@@ -115,17 +109,16 @@ export default function AdminPanel() {
     setMessage('Uploading images and saving product...');
 
     try {
-      // 1. Upload Images
       const showcaseUrl = await uploadToCloudinary(showcaseImage);
       const tryonUrl = await uploadToCloudinary(tryonImage);
 
-      // 2. Create Product Object
       const newProduct = {
         id: Date.now().toString(),
         name: productForm.name,
         category: productForm.category,
         price: parseFloat(productForm.price),
         description: productForm.description,
+        tryOnType: productForm.tryOnType, // e.g. necklace, ring
         images: {
           showcase: showcaseUrl,
           tryon: tryonUrl
@@ -133,20 +126,17 @@ export default function AdminPanel() {
         createdAt: new Date().toISOString()
       };
 
-      // 3. Append to Array
       const updatedProducts = [...products, newProduct];
-
-      // 4. Stringify and save to single JSON string in Firebase
       await set(ref(db, 'catalog/data'), JSON.stringify(updatedProducts));
       
       setProducts(updatedProducts);
       setMessage('Product added successfully!');
       
-      // Reset form
-      setProductForm({ name: '', category: '', price: '', description: '' });
+      // Reset & Close
+      setProductForm({ name: '', category: '', price: '', description: '', tryOnType: '' });
       setShowcaseImage(null);
       setTryonImage(null);
-      e.target.reset();
+      setIsModalOpen(false);
 
     } catch (err) {
       console.error(err);
@@ -158,41 +148,43 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="container py-5" style={{ minHeight: '80vh' }}>
-      <h1 className="mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Admin Dashboard</h1>
-      
-      {message && <div className="alert alert-info">{message}</div>}
+    <div style={{ position: 'relative', minHeight: '100%' }}>
+      {message && (
+        <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 9999, background: 'var(--clr-gold-theme)', color: '#000', padding: '15px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-luxury)', fontWeight: 'bold' }}>
+          {message}
+        </div>
+      )}
 
-      <ul className="nav nav-tabs mb-4">
-        <li className="nav-item">
+      {/* Tabs */}
+      <ul className="nav nav-tabs mb-4 border-0">
+        <li className="nav-item me-2">
           <button 
-            className={`nav-link ${activeTab === 'products' ? 'active' : ''}`}
+            className={`btn ${activeTab === 'products' ? 'btn-dark' : 'btn-outline-dark'}`}
             onClick={() => setActiveTab('products')}
-            style={activeTab === 'products' ? { color: 'var(--clr-gold-dark)', fontWeight: 'bold' } : {}}
+            style={{ borderRadius: '20px', padding: '8px 24px' }}
           >
             Manage Products
           </button>
         </li>
         <li className="nav-item">
           <button 
-            className={`nav-link ${activeTab === 'categories' ? 'active' : ''}`}
+            className={`btn ${activeTab === 'categories' ? 'btn-dark' : 'btn-outline-dark'}`}
             onClick={() => setActiveTab('categories')}
-            style={activeTab === 'categories' ? { color: 'var(--clr-gold-dark)', fontWeight: 'bold' } : {}}
+            style={{ borderRadius: '20px', padding: '8px 24px' }}
           >
             Manage Categories
           </button>
         </li>
       </ul>
 
+      {/* Categories View */}
       {activeTab === 'categories' && (
         <div className="row">
-          <div className="col-md-6">
-            <div className="card shadow-sm mb-4">
-              <div className="card-header bg-white">
-                <h5 className="mb-0">Add Category</h5>
-              </div>
-              <div className="card-body">
-                <form onSubmit={handleAddCategory} className="d-flex gap-2">
+          <div className="col-md-6 mb-4">
+            <div className="card border-0 shadow-sm rounded-4">
+              <div className="card-body p-4">
+                <h5 className="mb-4 font-weight-bold">Add Category</h5>
+                <form onSubmit={handleAddCategory} className="d-flex gap-3">
                   <input 
                     type="text" 
                     className="form-control" 
@@ -200,156 +192,250 @@ export default function AdminPanel() {
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
                     required
+                    style={{ borderRadius: '12px' }}
                   />
-                  <button type="submit" className="btn" style={{ background: 'var(--grad-gold)' }}>Add</button>
+                  <button type="submit" className="btn px-4" style={{ background: 'var(--grad-gold)', borderRadius: '12px', fontWeight: 'bold' }}>Add</button>
                 </form>
               </div>
             </div>
           </div>
           <div className="col-md-6">
-            <div className="card shadow-sm">
-              <div className="card-header bg-white">
-                <h5 className="mb-0">Current Categories</h5>
+            <div className="card border-0 shadow-sm rounded-4">
+              <div className="card-body p-4">
+                <h5 className="mb-4 font-weight-bold">Current Categories</h5>
+                <ul className="list-group list-group-flush">
+                  {categories.length === 0 ? <li className="list-group-item text-muted border-0 px-0">No categories found.</li> : null}
+                  {categories.map((cat, index) => (
+                    <li key={index} className="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2 py-2" style={{ borderBottom: '1px solid #eee' }}>
+                      <span style={{ fontSize: '1.1rem' }}>{cat}</span>
+                      <button className="btn btn-sm btn-outline-danger rounded-pill px-3" onClick={() => handleDeleteCategory(cat)}>
+                        Delete
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="list-group list-group-flush">
-                {categories.length === 0 ? <li className="list-group-item text-muted">No categories found.</li> : null}
-                {categories.map((cat, index) => (
-                  <li key={index} className="list-group-item d-flex justify-content-between align-items-center">
-                    {cat}
-                    <button 
-                      className="btn btn-sm btn-outline-danger" 
-                      onClick={() => handleDeleteCategory(cat)}
-                    >
-                      Delete
-                    </button>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
       )}
 
+      {/* Products View */}
       {activeTab === 'products' && (
-        <div className="row">
-          <div className="col-md-12 mb-4">
-            <div className="card shadow-sm">
-              <div className="card-header bg-white">
-                <h5 className="mb-0">Add New Product</h5>
+        <>
+          <h4 className="mb-4">Product Catalog ({products.length})</h4>
+          
+          <div className="row g-4">
+            {products.length === 0 && (
+              <div className="col-12 text-center py-5 text-muted">
+                No products found. Click the + button to add one.
               </div>
-              <div className="card-body">
-                <form onSubmit={handleAddProduct}>
-                  <div className="row">
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label">Product Name</label>
-                      <input 
-                        type="text" 
-                        className="form-control"
-                        value={productForm.name}
-                        onChange={(e) => setProductForm({...productForm, name: e.target.value})}
-                        required
-                      />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label">Category</label>
-                      <select 
-                        className="form-select"
-                        value={productForm.category}
-                        onChange={(e) => setProductForm({...productForm, category: e.target.value})}
-                        required
-                      >
-                        <option value="">Select Category</option>
-                        {categories.map((cat, i) => <option key={i} value={cat}>{cat}</option>)}
-                      </select>
-                    </div>
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label">Price (₹)</label>
-                      <input 
-                        type="number" 
-                        step="0.01"
-                        className="form-control"
-                        value={productForm.price}
-                        onChange={(e) => setProductForm({...productForm, price: e.target.value})}
-                        required
-                      />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label">Description</label>
-                      <textarea 
-                        className="form-control"
-                        rows="1"
-                        value={productForm.description}
-                        onChange={(e) => setProductForm({...productForm, description: e.target.value})}
-                      ></textarea>
+            )}
+            
+            {products.map((p) => (
+              <div key={p.id} className="col-md-4 col-lg-3">
+                <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style={{ transition: 'transform 0.2s' }} onMouseOver={e => e.currentTarget.style.transform='translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform='none'}>
+                  <div style={{ position: 'relative', paddingTop: '100%', backgroundColor: '#f8f9fa' }}>
+                    <img src={p.images.showcase} alt={p.name} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <span className="badge bg-dark position-absolute" style={{ top: '10px', right: '10px', borderRadius: '12px', padding: '6px 12px' }}>
+                      ₹{p.price}
+                    </span>
+                  </div>
+                  <div className="card-body p-4">
+                    <h5 className="card-title text-truncate mb-1">{p.name}</h5>
+                    <p className="card-text text-muted small mb-2">{p.category}</p>
+                    <div className="d-flex align-items-center gap-2 mt-3 pt-3 border-top">
+                      <span className="badge" style={{ background: 'rgba(204, 164, 80, 0.2)', color: 'var(--clr-gold-dark)', borderRadius: '6px' }}>
+                        Maps to: {p.tryOnType}
+                      </span>
                     </div>
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
 
-                  <div className="row mt-3">
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label font-weight-bold">Product Showcase Image</label>
-                      <p className="small text-muted mb-1">Standard image for the shop grid.</p>
+          {/* Floating Action Button */}
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            style={{
+              position: 'fixed',
+              bottom: '40px',
+              right: '40px',
+              width: '65px',
+              height: '65px',
+              borderRadius: '50%',
+              background: 'var(--grad-gold)',
+              color: 'var(--clr-black)',
+              border: 'none',
+              boxShadow: '0 10px 30px rgba(204, 164, 80, 0.4)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              zIndex: 100,
+              transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+            }}
+            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1) rotate(90deg)'}
+            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
+          >
+            <Plus size={32} />
+          </button>
+        </>
+      )}
+
+      {/* Floating Dialog (Modal) */}
+      {isModalOpen && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+          background: 'rgba(0,0,0,0.6)',
+          backdropFilter: 'blur(5px)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px'
+        }}>
+          <div style={{
+            background: 'var(--clr-white)',
+            width: '100%',
+            maxWidth: '700px',
+            borderRadius: '24px',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+            maxHeight: '90vh',
+            overflowY: 'auto',
+            position: 'relative'
+          }}>
+            {/* Modal Header */}
+            <div className="d-flex justify-content-between align-items-center p-4 border-bottom">
+              <h4 className="m-0 font-weight-bold" style={{ fontFamily: 'var(--font-heading)' }}>Add New Product</h4>
+              <button 
+                onClick={() => setIsModalOpen(false)}
+                className="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-4 p-md-5">
+              <form onSubmit={handleAddProduct}>
+                <div className="row g-4">
+                  
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Product Name</label>
+                    <input 
+                      type="text" 
+                      className="form-control form-control-lg bg-light border-0 rounded-3"
+                      value={productForm.name}
+                      onChange={(e) => setProductForm({...productForm, name: e.target.value})}
+                      required
+                    />
+                  </div>
+                  
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Category</label>
+                    <select 
+                      className="form-select form-select-lg bg-light border-0 rounded-3"
+                      value={productForm.category}
+                      onChange={(e) => setProductForm({...productForm, category: e.target.value})}
+                      required
+                    >
+                      <option value="">Select Category</option>
+                      {categories.map((cat, i) => <option key={i} value={cat}>{cat}</option>)}
+                    </select>
+                  </div>
+                  
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Try-On Mapping Type</label>
+                    <select 
+                      className="form-select form-select-lg bg-light border-0 rounded-3"
+                      value={productForm.tryOnType}
+                      onChange={(e) => setProductForm({...productForm, tryOnType: e.target.value})}
+                      required
+                    >
+                      <option value="">Select Body Mapping</option>
+                      <option value="necklace">Necklace / Chain</option>
+                      <option value="ring">Ring</option>
+                      <option value="earring">Earring</option>
+                      <option value="bracelet">Bracelet / Bangle</option>
+                      <option value="watch">Watch</option>
+                    </select>
+                    <small className="text-muted mt-1 d-block">Required to map the jewelry to the correct body part during virtual try-on.</small>
+                  </div>
+
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Price (₹)</label>
+                    <input 
+                      type="number" 
+                      step="0.01"
+                      className="form-control form-control-lg bg-light border-0 rounded-3"
+                      value={productForm.price}
+                      onChange={(e) => setProductForm({...productForm, price: e.target.value})}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-12">
+                    <label className="form-label fw-bold">Description</label>
+                    <textarea 
+                      className="form-control bg-light border-0 rounded-3"
+                      rows="2"
+                      value={productForm.description}
+                      onChange={(e) => setProductForm({...productForm, description: e.target.value})}
+                    ></textarea>
+                  </div>
+
+                  <div className="col-md-6">
+                    <div className="p-4 bg-light rounded-4 border text-center h-100">
+                      <ImageIcon size={32} className="text-muted mb-2" />
+                      <h6 className="fw-bold">Showcase Image</h6>
+                      <p className="small text-muted mb-3">For shop grid layout.</p>
                       <input 
                         type="file" 
-                        className="form-control" 
+                        className="form-control form-control-sm" 
                         accept="image/*"
                         onChange={(e) => setShowcaseImage(e.target.files[0])}
                         required
                       />
                     </div>
-                    <div className="col-md-6 mb-3">
-                      <label className="form-label font-weight-bold">Product Try-On Image</label>
-                      <p className="small text-muted mb-1">Isolated image (no background) for virtual try-on.</p>
+                  </div>
+
+                  <div className="col-md-6">
+                    <div className="p-4 bg-light rounded-4 border text-center h-100">
+                      <ImageIcon size={32} className="text-muted mb-2" />
+                      <h6 className="fw-bold">Try-On Transparent PNG</h6>
+                      <p className="small text-muted mb-3">Background-free for overlay.</p>
                       <input 
                         type="file" 
-                        className="form-control" 
+                        className="form-control form-control-sm" 
                         accept="image/*"
                         onChange={(e) => setTryonImage(e.target.files[0])}
                         required
                       />
                     </div>
                   </div>
+                </div>
 
+                <div className="mt-5 pt-4 border-top text-end">
+                  <button 
+                    type="button" 
+                    className="btn btn-light px-4 py-2 me-2 rounded-pill fw-bold"
+                    onClick={() => setIsModalOpen(false)}
+                    disabled={isUploading}
+                  >
+                    Cancel
+                  </button>
                   <button 
                     type="submit" 
-                    className="btn mt-3 px-5" 
+                    className="btn px-5 py-2 rounded-pill fw-bold" 
                     style={{ background: 'var(--grad-gold)', color: 'var(--clr-black)' }}
                     disabled={isUploading}
                   >
-                    {isUploading ? 'Saving...' : 'Add Product'}
+                    {isUploading ? 'Uploading & Saving...' : 'Save Product'}
                   </button>
-                </form>
-              </div>
-            </div>
-          </div>
-          
-          <div className="col-md-12">
-            <h5 className="mb-3">Products Catalog ({products.length})</h5>
-            <div className="table-responsive">
-              <table className="table table-hover">
-                <thead className="table-light">
-                  <tr>
-                    <th>Showcase</th>
-                    <th>Try-On</th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {products.length === 0 ? (
-                    <tr><td colSpan="5" className="text-center">No products found.</td></tr>
-                  ) : null}
-                  {products.map((p) => (
-                    <tr key={p.id}>
-                      <td><img src={p.images.showcase} alt="showcase" width="50" style={{ borderRadius: '8px' }}/></td>
-                      <td><img src={p.images.tryon} alt="tryon" width="50" style={{ borderRadius: '8px' }}/></td>
-                      <td>{p.name}</td>
-                      <td>{p.category}</td>
-                      <td>₹{p.price}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                </div>
+              </form>
             </div>
           </div>
         </div>
