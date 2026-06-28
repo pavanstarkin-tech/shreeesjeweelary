@@ -159,11 +159,11 @@ const Layout = ({ children }) => {
                     </nav>
 
                     <div className="d-flex align-items-center">
-                        <Link to={currentUser ? "/account" : "/login"} style={{ color: '#000', transition: 'color 0.3s', marginRight: '20px' }} className="hover-gold">
+                        <Link to={currentUser ? "/account" : "/login"} style={{ color: '#fff', transition: 'color 0.3s', marginRight: '20px' }} className="hover-gold">
                             <User size={22} />
                         </Link>
                         
-                        <Link to="/cart" className="position-relative d-inline-flex align-items-center hover-gold" style={{ color: '#000', transition: 'color 0.3s' }}>
+                        <Link to="/cart" className="position-relative d-inline-flex align-items-center hover-gold" style={{ color: '#fff', transition: 'color 0.3s' }}>
                             <ShoppingCart size={22} />
                             {cartCount > 0 && (
                                 <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.65rem' }}>

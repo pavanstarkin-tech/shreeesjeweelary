@@ -66,7 +66,7 @@ const Cart = () => {
                                                 >
                                                     <td className="p-4 border-0">
                                                         <div className="d-flex align-items-center">
-                                                            <div className="me-3">
+                                                            <div style={{ marginRight: '20px' }}>
                                                                 <img 
                                                                     src={item.images?.showcase} 
                                                                     alt={item.name} 
