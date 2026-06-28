@@ -258,46 +258,7 @@ const Home = () => {
     }, []);
 
     // Collections Categories Data
-    const categoryProducts = {
-        "Necklaces & Haraalu": [
-            { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1 },
-            { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2 },
-            { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3 },
-            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4 }
-        ],
-        "Gold Bangles": [
-            { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1 },
-            { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: bangles2 },
-            { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: bangles3 },
-            { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: bangles4 }
-        ],
-        "Earrings": [
-            { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: earrings1 },
-            { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: earrings2 },
-            { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: earrings3 },
-            { id: 304, name: "Elegant Dangler Earrings", rating: "4.7", price: "₹52,000", image: earrings4 },
-            { id: 305, name: "Antique Emerald Jhumkas", rating: "4.9", price: "₹85,000", image: earrings5 },
-            { id: 306, name: "Classic Pearl Studs", rating: "4.8", price: "₹48,000", image: earrings6 }
-        ],
-        "Rings": [
-            { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: rings1 },
-            { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: rings2 },
-            { id: 403, name: "Solitaire Gold Ring", rating: "4.8", price: "₹85,000", image: rings3 },
-            { id: 404, name: "Vintage Band Ring", rating: "4.7", price: "₹45,000", image: rings4 }
-        ],
-        "Navarathnas": [
-            { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: navaratnas1 },
-            { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: navaratnas2 },
-            { id: 503, name: "Royal Navarathna Pendant", rating: "4.9", price: "₹1,25,000", image: navaratnas3 },
-            { id: 504, name: "Classic Nine-Gem Chain", rating: "4.8", price: "₹1,65,000", image: navaratnas4 }
-        ],
-        "Modal Jewelry": [
-            { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: model1 },
-            { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: model2 },
-            { id: 603, name: "Contemporary Gold Mesh", rating: "4.8", price: "₹1,85,000", image: model3 },
-            { id: 604, name: "Fusion Kundan Set", rating: "4.9", price: "₹2,45,000", image: model4 }
-        ]
-    };
+    // (Category data fetched dynamically from Firebase)
 
     const [activeTab, setActiveTab] = useState("Necklaces & Haraalu");
 
