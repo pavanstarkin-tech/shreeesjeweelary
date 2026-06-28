@@ -252,7 +252,7 @@ export default function AdminPanel() {
                     <label className="form-label fw-bold">Product Name</label>
                     <input 
                       type="text" 
-                      className="form-control form-control-lg bg-light border-0 rounded-3"
+                      className="form-control p-3 border rounded-3 shadow-sm"
                       value={productForm.name}
                       onChange={(e) => setProductForm({...productForm, name: e.target.value})}
                       required
@@ -262,7 +262,7 @@ export default function AdminPanel() {
                   <div className="col-md-6">
                     <label className="form-label fw-bold">Category</label>
                     <select 
-                      className="form-select form-select-lg bg-light border-0 rounded-3"
+                      className="form-select p-3 border rounded-3 shadow-sm"
                       value={productForm.category}
                       onChange={(e) => setProductForm({...productForm, category: e.target.value})}
                       required
@@ -275,7 +275,7 @@ export default function AdminPanel() {
                   <div className="col-md-6">
                     <label className="form-label fw-bold">Try-On Mapping Type</label>
                     <select 
-                      className="form-select form-select-lg bg-light border-0 rounded-3"
+                      className="form-select p-3 border rounded-3 shadow-sm"
                       value={productForm.tryOnType}
                       onChange={(e) => setProductForm({...productForm, tryOnType: e.target.value})}
                       required
@@ -295,7 +295,7 @@ export default function AdminPanel() {
                     <input 
                       type="number" 
                       step="0.01"
-                      className="form-control form-control-lg bg-light border-0 rounded-3"
+                      className="form-control p-3 border rounded-3 shadow-sm"
                       value={productForm.price}
                       onChange={(e) => setProductForm({...productForm, price: e.target.value})}
                       required
@@ -305,24 +305,27 @@ export default function AdminPanel() {
                   <div className="col-12">
                     <label className="form-label fw-bold">Description</label>
                     <textarea 
-                      className="form-control bg-light border-0 rounded-3"
+                      className="form-control p-3 border rounded-3 shadow-sm"
                       rows="2"
                       value={productForm.description}
                       onChange={(e) => setProductForm({...productForm, description: e.target.value})}
                     ></textarea>
                   </div>
 
-                  <div className="col-12 mt-3 mb-2">
-                    <div className="form-check form-switch p-0 d-flex align-items-center gap-3">
-                      <label className="form-check-label fw-bold m-0 text-dark">Mark as "New Arrival"</label>
+                  <div className="col-12 mt-3 mb-4">
+                    <div className="form-check form-switch p-0 d-flex align-items-center gap-3 bg-light p-3 rounded-3 border shadow-sm" style={{ cursor: 'pointer' }} onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}>
                       <input 
-                        className="form-check-input m-0 border-dark" 
+                        className="form-check-input m-0" 
                         type="checkbox" 
                         role="switch"
-                        style={{ cursor: 'pointer', height: '24px', width: '48px' }}
+                        style={{ cursor: 'pointer', transform: 'scale(1.5)', marginLeft: '5px' }}
                         checked={productForm.isNewArrival}
-                        onChange={(e) => setProductForm({...productForm, isNewArrival: e.target.checked})}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          setProductForm({...productForm, isNewArrival: e.target.checked});
+                        }}
                       />
+                      <label className="form-check-label fw-bold m-0 text-dark ms-2" style={{ cursor: 'pointer' }}>Mark as "New Arrival"</label>
                     </div>
                   </div>
 
