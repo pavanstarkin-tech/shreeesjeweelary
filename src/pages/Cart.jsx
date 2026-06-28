@@ -65,18 +65,18 @@ const Cart = () => {
                                                     transition={{ delay: index * 0.1 }}
                                                 >
                                                     <td className="p-4 d-flex align-items-center gap-3 border-0">
-                                                        <Link to={`/product`}>
+                                                        <div>
                                                             <img 
                                                                 src={item.images?.showcase} 
                                                                 alt={item.name} 
                                                                 className="rounded-3" 
                                                                 style={{ width: '80px', height: '80px', objectFit: 'cover', background: '#f8f9fa' }}
                                                             />
-                                                        </Link>
+                                                        </div>
                                                         <div>
-                                                            <Link to={`/product`} className="text-dark fw-bold text-decoration-none d-block mb-1 fs-5">
+                                                            <div className="text-dark fw-bold d-block mb-1 fs-5">
                                                                 {item.name}
-                                                            </Link>
+                                                            </div>
                                                             <div className="text-muted small">{item.category}</div>
                                                         </div>
                                                     </td>
