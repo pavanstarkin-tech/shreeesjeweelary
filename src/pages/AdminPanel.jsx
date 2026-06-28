@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { db } from '../firebase';
+import { useNavigate } from 'react-router-dom';
+import { db, auth } from '../firebase';
 import { ref, get, set, update } from 'firebase/database';
+import { signOut } from 'firebase/auth';
 import { useAuth } from '../contexts/AuthContext';
-import { Plus, X, Image as ImageIcon, Edit2, Trash2, Package, Users, Settings as SettingsIcon, ShoppingBag } from 'lucide-react';
+import { Plus, X, Image as ImageIcon, Edit2, Trash2, Package, Users, Settings as SettingsIcon, ShoppingBag, LogOut } from 'lucide-react';
 
 export default function AdminPanel() {
   const { currentUser } = useAuth();
+  const navigate = useNavigate();
   
   const [activeTab, setActiveTab] = useState('products');
   const [message, setMessage] = useState('');
@@ -178,6 +181,15 @@ export default function AdminPanel() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+        await signOut(auth);
+        navigate('/');
+    } catch (error) {
+        console.error("Error logging out", error);
+    }
+  };
+
 
   return (
     <div className="container-fluid p-0" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
@@ -253,10 +265,33 @@ export default function AdminPanel() {
                 <i className="fa fa-home me-3" style={{ fontSize: '18px' }}></i> View Storefront
             </a>
           </div>
+
+          <div className="mt-auto p-4" style={{ position: 'absolute', bottom: 0, width: '100%', borderTop: '1px solid #2a2a2a' }}>
+            <button 
+                onClick={handleLogout}
+                className="btn w-100 d-flex align-items-center justify-content-center"
+                style={{ background: 'transparent', color: '#8a8f99', border: '1px solid #2a2a2a', padding: '10px' }}
+            >
+                <LogOut size={18} className="me-2" /> Logout
+            </button>
+          </div>
         </div>
 
         {/* Main Content Area */}
-        <div className="col-lg-10 col-md-9 py-5 px-4 px-md-5 pb-5 mb-5" style={{ minHeight: '100vh', overflowY: 'auto' }}>
+        <div className="col-lg-10 col-md-9 p-0" style={{ minHeight: '100vh', overflowY: 'auto' }}>
+            {/* Header */}
+            <header className="d-flex align-items-center justify-content-between px-5 py-4 bg-white" style={{ borderBottom: '1px solid #e9ecef', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+                <h4 className="m-0 fw-bold" style={{ color: '#111', fontFamily: 'var(--font-heading)' }}>System Administration</h4>
+                <div className="d-flex align-items-center gap-3">
+                    <span className="text-muted small">Logged in as <strong className="text-dark">{currentUser?.email || 'Administrator'}</strong></span>
+                    <div className="rounded-circle d-flex align-items-center justify-content-center fw-bold" style={{ width: '40px', height: '40px', background: 'var(--grad-gold)', color: '#000' }}>
+                        A
+                    </div>
+                </div>
+            </header>
+
+            {/* Content Padding */}
+            <div className="p-4 p-md-5 pb-5 mb-5">
       {/* -----------------------------
           PRODUCTS TAB
       ------------------------------ */}
@@ -519,6 +554,10 @@ export default function AdminPanel() {
 
         </div>
       </div>
+      
+      {/* Close Content Padding Div */}
+      </div>
+      
     </div>
   );
 }
