@@ -511,7 +511,6 @@ export default function AdminPanel() {
                   Save All Settings
                 </button>
               </div>
-              </div>
           </form>
         </motion.div>
       )}
