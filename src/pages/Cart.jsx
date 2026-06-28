@@ -65,8 +65,8 @@ const Cart = () => {
                                                     transition={{ delay: index * 0.1 }}
                                                 >
                                                     <td className="p-4 border-0">
-                                                        <div className="d-flex align-items-center gap-3">
-                                                            <div>
+                                                        <div className="d-flex align-items-center">
+                                                            <div className="me-3">
                                                                 <img 
                                                                     src={item.images?.showcase} 
                                                                     alt={item.name} 
