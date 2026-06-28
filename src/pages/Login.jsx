@@ -1,129 +1,86 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { auth, db } from '../firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { ref, get } from 'firebase/database';
+import { useAuth } from '../contexts/AuthContext';
 
 const Login = () => {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+            
+            // Check role to redirect
+            const userRef = ref(db, `users/${user.uid}`);
+            const snapshot = await get(userRef);
+            
+            if (snapshot.exists() && snapshot.val().role === 'admin') {
+                navigate('/admin');
+            } else {
+                navigate('/');
+            }
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
-        <>
-
-{/* == Page Title Area Start == */}
-<div id="page-title-area">
-    <div className="container">
-        <div className="row">
-            <div className="col-12 text-center">
-                <div className="page-title-content">
-                    <h1>Member Area</h1>
-                    <ul className="breadcrumb">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="login-register.html" className="active">Login & Register</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{/* == Page Title Area End == */}
-
-{/* == Page Content Wrapper Start == */}
-<div id="page-content-wrapper" className="p-9">
-    <div className="container">
-        <div className="row">
-            <div className="col-lg-7 m-auto">
-                {/*  Login & Register Content Start  */}
-                <div className="login-register-wrapper">
-                    {/*  Login & Register tab Menu  */}
-                    <nav className="nav login-reg-tab-menu">
-                        <a className="active" id="login-tab" data-toggle="tab" href="#login">Login</a>
-                        <a id="register-tab" data-toggle="tab" href="#register">Register</a>
-                    </nav>
-                    {/*  Login & Register tab Menu  */}
-
-                    <div className="tab-content" id="login-reg-tabcontent">
-                        <div className="tab-pane fade show active" id="login" role="tabpanel">
-                            <div className="login-reg-form-wrap">
-                                <form action="#" method="post">
-                                    <div className="single-input-item">
-                                        <input type="email" placeholder="Enter your Email" required/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <input type="password" placeholder="Enter your Password" required/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <div className="login-reg-form-meta d-flex align-items-center justify-content-between">
-                                            <div className="remember-meta">
-                                                <div className="custom-control custom-checkbox">
-                                                    <input type="checkbox" className="custom-control-input" id="rememberMe" />
-                                                    <label className="custom-control-label" htmlFor="rememberMe">Remember
-                                                        Me</label>
-                                                </div>
-                                            </div>
-
-                                            <a href="#" className="forget-pwd">Forget Password?</a>
-                                        </div>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <button className="btn-login">Login</button>
-                                    </div>
-                                </form>
-                            </div>
+        <div id="page-content-wrapper" className="p-9">
+            <div className="container" style={{ padding: '100px 0', maxWidth: '500px' }}>
+                <h2 className="text-center mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Login</h2>
+                {error && <div className="alert alert-danger">{error}</div>}
+                
+                <div className="login-reg-form-wrap" style={{ background: '#fdfbf7', padding: '30px', borderRadius: '12px', border: '1px solid rgba(204, 164, 80, 0.2)' }}>
+                    <form onSubmit={handleSubmit}>
+                        <div className="single-input-item mb-3">
+                            <input 
+                                type="email" 
+                                placeholder="Enter your Email" 
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className="form-control"
+                                style={{ borderRadius: '8px' }}
+                            />
                         </div>
-                        <div className="tab-pane fade" id="register" role="tabpanel">
-                            <div className="login-reg-form-wrap">
-                                <form action="#" method="post">
-                                    <div className="single-input-item">
-                                        <input type="text" placeholder="Full Name" required/>
-                                    </div>
 
-                                    <div className="single-input-item">
-                                        <input type="email" placeholder="Enter your Email" required/>
-                                    </div>
-
-                                    <div className="row">
-                                        <div className="col-lg-6">
-                                            <div className="single-input-item">
-                                                <input type="password" placeholder="Enter your Password" required/>
-                                            </div>
-                                        </div>
-
-                                        <div className="col-lg-6">
-                                            <div className="single-input-item">
-                                                <input type="password" placeholder="Repeat your Password" required/>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <div className="login-reg-form-meta">
-                                            <div className="remember-meta">
-                                                <div className="custom-control custom-checkbox">
-                                                    <input type="checkbox" className="custom-control-input"
-                                                           id="subnewsletter" />
-                                                    <label className="custom-control-label" htmlFor="subnewsletter">Subscribe
-                                                        Our Newsletter</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <button className="btn-login">Register</button>
-                                    </div>
-                                </form>
-                            </div>
+                        <div className="single-input-item mb-4">
+                            <input 
+                                type="password" 
+                                placeholder="Enter your Password" 
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                className="form-control"
+                                style={{ borderRadius: '8px' }}
+                            />
                         </div>
+
+                        <div className="single-input-item">
+                            <button disabled={loading} className="btn w-100" style={{ background: 'var(--grad-gold)', color: 'var(--clr-black)', fontWeight: 'bold', borderRadius: '8px', padding: '10px' }}>
+                                {loading ? 'Logging in...' : 'Login'}
+                            </button>
+                        </div>
+                    </form>
+                    <div className="text-center mt-3">
+                        Don't have an account? <Link to="/register" style={{ color: 'var(--clr-gold-dark)' }}>Register</Link>
                     </div>
                 </div>
-                {/*  Login & Register Content End  */}
             </div>
         </div>
-    </div>
-</div>
-{/* == Page Content Wrapper End == */}
-
-
-        </>
     );
 };
 
