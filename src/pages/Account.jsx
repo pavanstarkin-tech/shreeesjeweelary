@@ -1,274 +1,178 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { db } from '../firebase';
+import { ref, get, query, orderByChild, equalTo } from 'firebase/database';
+import { useNavigate, Link } from 'react-router-dom';
+import { User, Package, MapPin, LogOut } from 'lucide-react';
+import { auth } from '../firebase';
+import { signOut } from 'firebase/auth';
 
 const Account = () => {
+    const { currentUser, userRole } = useAuth();
+    const navigate = useNavigate();
+    
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [activeTab, setActiveTab] = useState('orders');
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate('/login');
+            return;
+        }
+
+        const fetchUserOrders = async () => {
+            try {
+                const ordersRef = query(ref(db, 'orders'), orderByChild('userId'), equalTo(currentUser.uid));
+                const snapshot = await get(ordersRef);
+                
+                if (snapshot.exists()) {
+                    const ordersData = [];
+                    snapshot.forEach((childSnapshot) => {
+                        ordersData.push({ id: childSnapshot.key, ...childSnapshot.val() });
+                    });
+                    // Sort by newest first
+                    ordersData.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    setOrders(ordersData);
+                }
+            } catch (error) {
+                console.error("Error fetching orders:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchUserOrders();
+    }, [currentUser, navigate]);
+
+    const handleLogout = async () => {
+        try {
+            await signOut(auth);
+            navigate('/login');
+        } catch (error) {
+            console.error("Failed to log out", error);
+        }
+    };
+
+    if (!currentUser) return null;
+
     return (
-        <>
+        <div className="py-5 bg-light min-vh-100">
+            <div className="container">
+                <div className="row g-4">
+                    {/* Sidebar */}
+                    <div className="col-lg-3">
+                        <div className="bg-white rounded-4 shadow-sm p-4 text-center mb-4">
+                            <div className="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style={{ width: '80px', height: '80px' }}>
+                                <User size={40} className="text-muted" />
+                            </div>
+                            <h5 className="fw-bold mb-1">{currentUser.displayName || 'Customer'}</h5>
+                            <p className="text-muted small mb-3">{currentUser.email}</p>
+                            {userRole === 'admin' && (
+                                <Link to="/admin" className="badge bg-danger text-decoration-none mb-3 d-inline-block px-3 py-2">
+                                    Admin Panel Access
+                                </Link>
+                            )}
+                        </div>
 
-{/* == Page Title Area Start == */}
-<div id="page-title-area">
-    <div className="container">
-        <div className="row">
-            <div className="col-12 text-center">
-                <div className="page-title-content">
-                    <h1>Dashboard</h1>
-                    <ul className="breadcrumb">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="login-register.html" className="active">Dashboard</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{/* == Page Title Area End == */}
-
-{/* == Page Content Wrapper Start == */}
-<div id="page-content-wrapper" className="p-9">
-    <div className="container">
-        <div className="row">
-            <div className="col-lg-12">
-                {/*  My Account Page Start  */}
-                <div className="myaccount-page-wrapper">
-                    {/*  My Account Tab Menu Start  */}
-                    <div className="row">
-                        <div className="col-lg-3">
-                            <div className="myaccount-tab-menu nav" role="tablist">
-                                <a href="#dashboad" className="active" data-toggle="tab"><i className="fa fa-dashboard"></i>
-                                    Dashboard</a>
-
-                                <a href="#orders" data-toggle="tab"><i className="fa fa-cart-arrow-down"></i> Orders</a>
-
-                                <a href="#download" data-toggle="tab"><i className="fa fa-cloud-download"></i> Download</a>
-
-                                <a href="#payment-method" data-toggle="tab"><i className="fa fa-credit-card"></i> Payment
-                                    Method</a>
-
-                                <a href="#address" data-toggle="tab"><i className="fa fa-map-marker"></i> address</a>
-
-                                <a href="#account-info" data-toggle="tab"><i className="fa fa-user"></i> Account Details</a>
-
-                                <a href="login-register.html"><i className="fa fa-sign-out"></i> Logout</a>
+                        <div className="bg-white rounded-4 shadow-sm overflow-hidden">
+                            <div className="list-group list-group-flush border-0">
+                                <button 
+                                    className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'orders' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                                    onClick={() => setActiveTab('orders')}
+                                >
+                                    <Package className="me-3" size={20} /> My Orders
+                                </button>
+                                <button 
+                                    className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'profile' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                                    onClick={() => setActiveTab('profile')}
+                                >
+                                    <User className="me-3" size={20} /> Account Details
+                                </button>
+                                <button 
+                                    className="list-group-item list-group-item-action p-4 border-0 text-danger"
+                                    onClick={handleLogout}
+                                >
+                                    <LogOut className="me-3" size={20} /> Logout
+                                </button>
                             </div>
                         </div>
-                        {/*  My Account Tab Menu End  */}
+                    </div>
 
-                        {/*  My Account Tab Content Start  */}
-                        <div className="col-lg-9 mt-5 mt-lg-0">
-                            <div className="tab-content" id="myaccountContent">
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade show active" id="dashboad" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Dashboard</h3>
-
-                                        <div className="welcome">
-                                            <p>Hello, <strong>Alex Tuntuni</strong> (If Not <strong>Tuntuni !</strong><a
-                                                    href="login-register.html" className="logout"> Logout</a>)</p>
+                    {/* Main Content */}
+                    <div className="col-lg-9">
+                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 min-vh-50">
+                            
+                            {activeTab === 'orders' && (
+                                <>
+                                    <h4 className="fw-bold mb-4">Order History</h4>
+                                    {loading ? (
+                                        <p>Loading orders...</p>
+                                    ) : orders.length === 0 ? (
+                                        <div className="text-center py-5 bg-light rounded-4">
+                                            <Package size={48} className="text-muted mb-3" />
+                                            <h5>No orders yet</h5>
+                                            <p className="text-muted">You haven't placed any orders.</p>
+                                            <Link to="/shop" className="btn btn-outline-dark rounded-pill px-4">Start Shopping</Link>
                                         </div>
-
-                                        <p className="mb-0">From your account dashboard. you can easily check & view your
-                                            recent orders, manage your shipping and billing addresses and edit your
-                                            password and account details.</p>
-                                    </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
-
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade" id="orders" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Orders</h3>
-
-                                        <div className="myaccount-table table-responsive text-center">
-                                            <table className="table table-bordered">
-                                                <thead className="thead-light">
-                                                <tr>
-                                                    <th>Order</th>
-                                                    <th>Date</th>
-                                                    <th>Status</th>
-                                                    <th>Total</th>
-                                                    <th>Action</th>
-                                                </tr>
+                                    ) : (
+                                        <div className="table-responsive">
+                                            <table className="table align-middle">
+                                                <thead className="table-light">
+                                                    <tr>
+                                                        <th>Order ID</th>
+                                                        <th>Date</th>
+                                                        <th>Status</th>
+                                                        <th>Total</th>
+                                                    </tr>
                                                 </thead>
-
                                                 <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>Aug 22, 2018</td>
-                                                    <td>Pending</td>
-                                                    <td>$3000</td>
-                                                    <td><a href="cart.html" className="btn-add-to-cart">View</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>2</td>
-                                                    <td>July 22, 2018</td>
-                                                    <td>Approved</td>
-                                                    <td>$200</td>
-                                                    <td><a href="cart.html" className="btn-add-to-cart">View</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>3</td>
-                                                    <td>June 12, 2017</td>
-                                                    <td>On Hold</td>
-                                                    <td>$990</td>
-                                                    <td><a href="cart.html" className="btn-add-to-cart">View</a></td>
-                                                </tr>
+                                                    {orders.map(order => (
+                                                        <tr key={order.id}>
+                                                            <td>#{order.id.slice(-6)}</td>
+                                                            <td>{new Date(order.createdAt).toLocaleDateString()}</td>
+                                                            <td>
+                                                                <span className={`badge bg-${order.status === 'Pending' ? 'warning' : order.status === 'Shipped' ? 'info' : 'success'}`}>
+                                                                    {order.status || 'Pending'}
+                                                                </span>
+                                                            </td>
+                                                            <td className="fw-bold">₹{order.total.toFixed(2)}</td>
+                                                        </tr>
+                                                    ))}
                                                 </tbody>
                                             </table>
                                         </div>
-                                    </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
+                                    )}
+                                </>
+                            )}
 
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade" id="download" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Downloads</h3>
-
-                                        <div className="myaccount-table table-responsive text-center">
-                                            <table className="table table-bordered">
-                                                <thead className="thead-light">
-                                                <tr>
-                                                    <th>Product</th>
-                                                    <th>Date</th>
-                                                    <th>Expire</th>
-                                                    <th>Download</th>
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                <tr>
-                                                    <td>Haven - Free Real Estate PSD Template</td>
-                                                    <td>Aug 22, 2018</td>
-                                                    <td>Yes</td>
-                                                    <td><a href="#" className="btn-add-to-cart">Download File</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>HasTech - Profolio Business Template</td>
-                                                    <td>Sep 12, 2018</td>
-                                                    <td>Never</td>
-                                                    <td><a href="#" className="btn-add-to-cart">Download File</a></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
+                            {activeTab === 'profile' && (
+                                <>
+                                    <h4 className="fw-bold mb-4">Account Details</h4>
+                                    <div className="row g-4">
+                                        <div className="col-md-6">
+                                            <label className="form-label text-muted small">Email Address</label>
+                                            <input type="email" className="form-control bg-light" value={currentUser.email} readOnly disabled />
+                                        </div>
+                                        <div className="col-md-6">
+                                            <label className="form-label text-muted small">Account Created</label>
+                                            <input type="text" className="form-control bg-light" value={new Date(currentUser.metadata.creationTime).toLocaleDateString()} readOnly disabled />
+                                        </div>
+                                        <div className="col-12 mt-4">
+                                            <div className="alert alert-info border-0 bg-light text-dark rounded-4 p-4">
+                                                <h6 className="fw-bold mb-2"><MapPin size={18} className="me-2 d-inline" /> Shipping Addresses</h6>
+                                                <p className="mb-0 small text-muted">Addresses are currently collected dynamically during checkout.</p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
+                                </>
+                            )}
 
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade" id="payment-method" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Payment Method</h3>
-
-                                        <p className="saved-message">You Can't Saved Your Payment Method yet.</p>
-                                    </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
-
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade" id="address" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Billing Address</h3>
-
-                                        <address>
-                                            <p><strong>Alex Tuntuni</strong></p>
-                                            <p>1355 Market St, Suite 900 <br />
-                                                San Francisco, CA 94103</p>
-                                            <p>Mobile: (123) 456-7890</p>
-                                        </address>
-
-                                        <a href="#" className="btn-add-to-cart d-inline-block"><i className="fa fa-edit"></i>
-                                            Edit Address</a>
-                                    </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
-
-                                {/*  Single Tab Content Start  */}
-                                <div className="tab-pane fade" id="account-info" role="tabpanel">
-                                    <div className="myaccount-content">
-                                        <h3>Account Details</h3>
-
-                                        <div className="account-details-form">
-                                            <form action="#">
-                                                <div className="row">
-                                                    <div className="col-lg-6">
-                                                        <div className="single-input-item">
-                                                            <label htmlFor="first-name" className="required">First Name</label>
-                                                            <input type="text" id="first-name"
-                                                                   placeholder="First Name"/>
-                                                        </div>
-                                                    </div>
-
-                                                    <div className="col-lg-6">
-                                                        <div className="single-input-item">
-                                                            <label htmlFor="last-name" className="required">Last Name</label>
-                                                            <input type="text" id="last-name" placeholder="Last Name"/>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div className="single-input-item">
-                                                    <label htmlFor="display-name" className="required">Display Name</label>
-                                                    <input type="text" id="display-name" placeholder="Display Name"/>
-                                                </div>
-
-                                                <div className="single-input-item">
-                                                    <label htmlFor="email" className="required">Email Addres</label>
-                                                    <input type="email" id="email" placeholder="Email Address"/>
-                                                </div>
-
-                                                <fieldset>
-                                                    <legend>Password change</legend>
-                                                    <div className="single-input-item">
-                                                        <label htmlFor="current-pwd" className="required">Current
-                                                            Password</label>
-                                                        <input type="password" id="current-pwd"
-                                                               placeholder="Current Password"/>
-                                                    </div>
-
-                                                    <div className="row">
-                                                        <div className="col-lg-6">
-                                                            <div className="single-input-item">
-                                                                <label htmlFor="new-pwd" className="required">New
-                                                                    Password</label>
-                                                                <input type="password" id="new-pwd"
-                                                                       placeholder="New Password"/>
-                                                            </div>
-                                                        </div>
-
-                                                        <div className="col-lg-6">
-                                                            <div className="single-input-item">
-                                                                <label htmlFor="confirm-pwd" className="required">Confirm
-                                                                    Password</label>
-                                                                <input type="password" id="confirm-pwd"
-                                                                       placeholder="Confirm Password"/>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </fieldset>
-
-                                                <div className="single-input-item">
-                                                    <button className="btn-login btn-add-to-cart">Save Changes</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/*  Single Tab Content End  */}
-                            </div>
                         </div>
-                        {/*  My Account Tab Content End  */}
                     </div>
                 </div>
-                {/*  My Account Page End  */}
             </div>
         </div>
-    </div>
-</div>
-{/* == Page Content Wrapper End == */}
-
-
-        </>
     );
 };
 
