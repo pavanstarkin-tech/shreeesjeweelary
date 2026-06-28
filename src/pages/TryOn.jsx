@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
 import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp, ArrowLeft, Settings, X } from 'lucide-react';
+import { db } from '../firebase';
+import { ref, get } from 'firebase/database';
 
 const TryOn = () => {
     const videoRef = useRef(null);
@@ -28,70 +30,85 @@ const TryOn = () => {
     const [isControlsExpanded, setIsControlsExpanded] = useState(true);
     const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] }); // Keep ref for renderLoop
 
-    // Dynamic Asset Loading using Vite import.meta.glob
+    // Dynamic Asset Loading from Firebase
     useEffect(() => {
         const loadAssets = async () => {
-            const rawAssets = import.meta.glob('../assets/tryon/*.png', { eager: true });
-            
-            const grouped = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
-            
-            // Organize into categories correctly
-            for (const path in rawAssets) {
-                const url = rawAssets[path].default;
-                const lowerPath = path.toLowerCase();
-                if (lowerPath.includes('earring')) grouped.earring.push(url);
-                else if (lowerPath.includes('ring')) grouped.ring.push(url);
-                else if (lowerPath.includes('bangle')) grouped.bangle.push(url);
-                else if (lowerPath.includes('neck')) grouped.necklace.push(url);
-                else if (lowerPath.includes('forhead') || lowerPath.includes('forehead') || lowerPath.includes('tikka')) grouped.forehead.push(url);
-            }
-
-            const processImage = (src) => {
-                return new Promise((resolve) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = img.width;
-                        canvas.height = img.height;
-                        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                        ctx.drawImage(img, 0, 0);
-                        
-                        try {
-                            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                            const data = imageData.data;
-                            // Remove pure white backgrounds (RGB > 245 to protect bright jewelry)
-                            for (let i = 0; i < data.length; i += 4) {
-                                if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) {
-                                    data[i + 3] = 0; // Transparent
-                                }
-                            }
-                            ctx.putImageData(imageData, 0, 0);
-                        } catch (e) {
-                            console.error("Canvas pixel manipulation failed", e);
-                        }
-                        
-                        // Attach thumbnail for UI rendering (using the transparent processed canvas!)
-                        canvas.thumbnailUrl = canvas.toDataURL();
-                        resolve(canvas);
-                    };
-                    img.src = src;
-                });
-            };
-
-            const finalAssets = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
-            // Process all grouped assets
-            for (const key in grouped) {
-                const processed = [];
-                for (const url of grouped[key]) {
-                    const canvas = await processImage(url);
-                    processed.push(canvas);
+            try {
+                const snapshot = await get(ref(db, 'catalog/data'));
+                if (!snapshot.exists()) {
+                    setAssetsReady(true);
+                    return;
                 }
-                finalAssets[key] = processed;
-                processedAssetsRef.current[key] = processed; // Update ref for AR loop
-            }
+                
+                const products = JSON.parse(snapshot.val());
+                const grouped = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
+                
+                products.forEach(p => {
+                    if (!p.images || !p.images.tryon) return;
+                    
+                    const type = p.tryOnType;
+                    if (type === 'rings') grouped.ring.push(p.images.tryon);
+                    else if (type === 'bangles') grouped.bangle.push(p.images.tryon);
+                    else if (type === 'earrings') grouped.earring.push(p.images.tryon);
+                    else if (type === 'necklaces') grouped.necklace.push(p.images.tryon);
+                    else if (type === 'maang_tikka') grouped.forehead.push(p.images.tryon);
+                });
 
-            setProcessedAssets(finalAssets); // Update state for UI Gallery
-            setAssetsReady(true);
+                const processImage = (src) => {
+                    return new Promise((resolve, reject) => {
+                        const img = new Image();
+                        img.crossOrigin = "anonymous"; // Essential for Cloudinary CORS canvas manipulation
+                        img.onload = () => {
+                            const canvas = document.createElement('canvas');
+                            canvas.width = img.width;
+                            canvas.height = img.height;
+                            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                            ctx.drawImage(img, 0, 0);
+                            
+                            try {
+                                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                                const data = imageData.data;
+                                // Remove pure white backgrounds (RGB > 245 to protect bright jewelry)
+                                for (let i = 0; i < data.length; i += 4) {
+                                    if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) {
+                                        data[i + 3] = 0; // Transparent
+                                    }
+                                }
+                                ctx.putImageData(imageData, 0, 0);
+                            } catch (e) {
+                                console.error("Canvas pixel manipulation failed", e);
+                            }
+                            
+                            canvas.thumbnailUrl = canvas.toDataURL();
+                            resolve(canvas);
+                        };
+                        img.onerror = reject;
+                        img.src = src;
+                    });
+                };
+
+                const finalAssets = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
+                // Process all grouped assets
+                for (const key in grouped) {
+                    const processed = [];
+                    for (const url of grouped[key]) {
+                        try {
+                            const canvas = await processImage(url);
+                            processed.push(canvas);
+                        } catch (err) {
+                            console.error("Failed to load try-on image", url);
+                        }
+                    }
+                    finalAssets[key] = processed;
+                    processedAssetsRef.current[key] = processed; // Update ref for AR loop
+                }
+
+                setProcessedAssets(finalAssets); // Update state for UI Gallery
+                setAssetsReady(true);
+            } catch (err) {
+                console.error("Error loading assets from Firebase:", err);
+                setAssetsReady(true);
+            }
         };
 
         loadAssets();
