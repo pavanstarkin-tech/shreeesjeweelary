@@ -31,19 +31,6 @@ const Cart = () => {
                 .luxury-table thead th { background-color: transparent !important; color: var(--clr-gold-theme) !important; border-bottom: var(--border-gold-soft) !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
                 .luxury-table td { border-color: var(--border-white-soft) !important; color: var(--clr-gray-light); }
             `}</style>
-            {/* == Page Title Area Start == */}
-            <div id="page-title-area" className="py-5 bg-luxury-dark text-center border-bottom" style={{ borderColor: 'var(--border-white-soft)' }}>
-                <div className="container">
-                    <h1 className="fw-bold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>Shopping Cart</h1>
-                    <ul className="breadcrumb justify-content-center m-0">
-                        <li className="breadcrumb-item"><Link to="/" className="text-muted text-decoration-none">Home</Link></li>
-                        <li className="breadcrumb-item"><Link to="/shop" className="text-muted text-decoration-none">Shop</Link></li>
-                        <li className="breadcrumb-item active text-gold" style={{ color: 'var(--clr-gold-theme)' }}>Cart</li>
-                    </ul>
-                </div>
-            </div>
-            {/* == Page Title Area End == */}
-
             {/* == Page Content Wrapper Start == */}
             <div id="page-content-wrapper" className="py-5 bg-luxury-dark min-vh-100">
                 <div className="container">
