@@ -17,26 +17,26 @@ const Cart = () => {
             transition={{ duration: 0.4 }}
         >
             <style>{`
-                .cart-row-hover { transition: all 0.3s ease; border-bottom: var(--border-white-soft); }
-                .cart-row-hover:hover { background-color: var(--clr-charcoal); transform: translateY(-2px); box-shadow: var(--shadow-luxury); }
+                .cart-row-hover { transition: all 0.3s ease; border-bottom: 1px solid #dee2e6; }
+                .cart-row-hover:hover { background-color: #f8f9fa; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
                 .btn-luxury { transition: all 0.3s ease; position: relative; overflow: hidden; }
-                .btn-luxury:hover { transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+                .btn-luxury:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(204, 164, 80, 0.4); }
                 .btn-luxury::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
                 .btn-luxury:hover::after { left: 100%; }
                 .btn-remove-hover { transition: all 0.2s ease; background: transparent; border: 1px solid rgba(220,53,69,0.3); color: #dc3545; }
                 .btn-remove-hover:hover { background-color: #dc3545 !important; color: #fff !important; transform: scale(1.1); border-color: #dc3545; }
                 
                 /* Table Overrides */
-                .luxury-table { color: var(--clr-white); }
-                .luxury-table thead th { background-color: transparent !important; color: var(--clr-gold-theme) !important; border-bottom: var(--border-gold-soft) !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
-                .luxury-table td { border-color: var(--border-white-soft) !important; color: var(--clr-gray-light); }
+                .luxury-table { color: #212529; }
+                .luxury-table thead th { background-color: transparent !important; color: var(--clr-gold-theme) !important; border-bottom: 2px solid #dee2e6 !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
+                .luxury-table td { border-color: #dee2e6 !important; color: #6c757d; }
             `}</style>
             {/* == Page Content Wrapper Start == */}
-            <div id="page-content-wrapper" className="py-5 bg-luxury-dark min-vh-100">
+            <div id="page-content-wrapper" className="py-5 bg-white min-vh-100">
                 <div className="container">
                     {cartItems.length === 0 ? (
                         <div className="text-center py-5">
-                            <h3 className="mb-4 text-white">Your cart is currently empty.</h3>
+                            <h3 className="mb-4 text-dark">Your cart is currently empty.</h3>
                             <Link to="/shop" className="btn px-5 py-3 rounded-pill fw-bold" style={{ background: 'var(--grad-gold)', color: '#000' }}>
                                 Return to Shop
                             </Link>
@@ -44,7 +44,7 @@ const Cart = () => {
                     ) : (
                         <div className="row g-5">
                             <div className="col-lg-8">
-                                <div className="cart-table table-responsive rounded-4 p-3 bg-charcoal shadow-luxury" style={{ border: 'var(--border-white-soft)' }}>
+                                <div className="cart-table table-responsive rounded-4 p-3 bg-white shadow-sm border">
                                     <table className="table align-middle mb-0 luxury-table">
                                         <thead>
                                             <tr>
@@ -74,15 +74,15 @@ const Cart = () => {
                                                             />
                                                         </Link>
                                                         <div>
-                                                            <Link to={`/product`} className="text-white fw-bold text-decoration-none d-block mb-1 fs-5">
+                                                            <Link to={`/product`} className="text-dark fw-bold text-decoration-none d-block mb-1 fs-5">
                                                                 {item.name}
                                                             </Link>
-                                                            <div className="text-muted small" style={{ color: 'var(--clr-gold-theme) !important' }}>{item.category}</div>
+                                                            <div className="text-muted small">{item.category}</div>
                                                         </div>
                                                     </td>
-                                                    <td className="fw-bold" style={{ color: '#e2e8f0' }}>₹{item.price}</td>
+                                                    <td className="fw-bold text-dark">₹{item.price}</td>
                                                     <td>
-                                                        <div className="d-flex align-items-center rounded-pill px-3 py-1" style={{ width: 'fit-content', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)' }}>
+                                                        <div className="d-flex align-items-center rounded-pill px-3 py-1 border bg-light" style={{ width: 'fit-content' }}>
                                                             <button 
                                                                 className="btn btn-sm btn-link p-0 text-decoration-none" style={{ color: 'var(--clr-gold-theme)' }}
                                                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -90,7 +90,7 @@ const Cart = () => {
                                                             >
                                                                 <Minus size={14} />
                                                             </button>
-                                                            <span className="mx-3 fw-bold text-white">{item.quantity}</span>
+                                                            <span className="mx-3 fw-bold text-dark">{item.quantity}</span>
                                                             <button 
                                                                 className="btn btn-sm btn-link p-0 text-decoration-none" style={{ color: 'var(--clr-gold-theme)' }}
                                                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
@@ -119,21 +119,21 @@ const Cart = () => {
                             </div>
 
                             <div className="col-lg-4">
-                                <div className="bg-charcoal rounded-4 p-4 p-md-5 shadow-luxury" style={{ border: 'var(--border-white-soft)' }}>
-                                    <h4 className="fw-bold mb-4 text-white" style={{ fontFamily: 'var(--font-heading)' }}>Cart Totals</h4>
+                                <div className="bg-white rounded-4 p-4 p-md-5 shadow-sm border">
+                                    <h4 className="fw-bold mb-4 text-dark" style={{ fontFamily: 'var(--font-heading)' }}>Cart Totals</h4>
                                     
                                     <div className="d-flex justify-content-between mb-3">
                                         <span className="text-muted">Subtotal</span>
-                                        <span className="fw-bold text-white">₹{cartTotal.toFixed(2)}</span>
+                                        <span className="fw-bold text-dark">₹{cartTotal.toFixed(2)}</span>
                                     </div>
-                                    <div className="d-flex justify-content-between mb-4 pb-4" style={{ borderBottom: 'var(--border-white-soft)' }}>
+                                    <div className="d-flex justify-content-between mb-4 pb-4 border-bottom">
                                         <span className="text-muted">Shipping</span>
                                         <span className="fw-bold" style={{ color: 'var(--clr-gold-theme)' }}>Complimentary</span>
                                     </div>
                                     
                                     <div className="d-flex justify-content-between mb-5">
-                                        <span className="fw-bold fs-5 text-white">Total</span>
-                                        <span className="fw-bold fs-5 text-white">₹{cartTotal.toFixed(2)}</span>
+                                        <span className="fw-bold fs-5 text-dark">Total</span>
+                                        <span className="fw-bold fs-5 text-dark">₹{cartTotal.toFixed(2)}</span>
                                     </div>
 
                                     <button 
