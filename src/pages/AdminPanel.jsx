@@ -17,7 +17,8 @@ export default function AdminPanel() {
     category: '',
     price: '',
     description: '',
-    tryOnType: '' // New Field for Virtual Try-On Mapping
+    tryOnType: '', // New Field for Virtual Try-On Mapping
+    isNewArrival: false
   });
   const [showcaseImage, setShowcaseImage] = useState(null);
   const [tryonImage, setTryonImage] = useState(null);
@@ -107,6 +108,7 @@ export default function AdminPanel() {
         price: parseFloat(productForm.price),
         description: productForm.description,
         tryOnType: productForm.tryOnType, // e.g. necklace, ring
+        isNewArrival: productForm.isNewArrival,
         images: {
           showcase: showcaseUrl,
           tryon: tryonUrl
@@ -121,7 +123,7 @@ export default function AdminPanel() {
       setMessage('Product added successfully!');
       
       // Reset & Close
-      setProductForm({ name: '', category: '', price: '', description: '', tryOnType: '' });
+      setProductForm({ name: '', category: '', price: '', description: '', tryOnType: '', isNewArrival: false });
       setShowcaseImage(null);
       setTryonImage(null);
       setIsModalOpen(false);
@@ -169,6 +171,11 @@ export default function AdminPanel() {
                   <span className="badge" style={{ background: 'rgba(204, 164, 80, 0.2)', color: 'var(--clr-gold-dark)', borderRadius: '6px' }}>
                     Maps to: {p.tryOnType}
                   </span>
+                  {p.isNewArrival && (
+                    <span className="badge" style={{ background: 'rgba(0, 0, 0, 0.8)', color: 'var(--clr-gold-theme)', borderRadius: '6px' }}>
+                      New Arrival
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -303,6 +310,20 @@ export default function AdminPanel() {
                       value={productForm.description}
                       onChange={(e) => setProductForm({...productForm, description: e.target.value})}
                     ></textarea>
+                  </div>
+
+                  <div className="col-12 mt-3 mb-2">
+                    <div className="form-check form-switch p-0 d-flex align-items-center gap-3">
+                      <label className="form-check-label fw-bold m-0 text-dark">Mark as "New Arrival"</label>
+                      <input 
+                        className="form-check-input m-0 border-dark" 
+                        type="checkbox" 
+                        role="switch"
+                        style={{ cursor: 'pointer', height: '24px', width: '48px' }}
+                        checked={productForm.isNewArrival}
+                        onChange={(e) => setProductForm({...productForm, isNewArrival: e.target.checked})}
+                      />
+                    </div>
                   </div>
 
                   <div className="col-md-6">
