@@ -1,67 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from './Home';
-
-import haralu1 from '../assets/jeweelary-defults/haralu (1).png';
-import haralu2 from '../assets/jeweelary-defults/haralu (2).png';
-import haralu3 from '../assets/jeweelary-defults/haralu (3).png';
-import haralu4 from '../assets/jeweelary-defults/haralu (4).png';
-import bangles1 from '../assets/jeweelary-defults/bangles (1).png';
-import bangles2 from '../assets/jeweelary-defults/bangles (2).png';
-import bangles3 from '../assets/jeweelary-defults/bangles (3).png';
-import bangles4 from '../assets/jeweelary-defults/bangles (4).png';
-import earrings1 from '../assets/jeweelary-defults/earrings (1).png';
-import earrings2 from '../assets/jeweelary-defults/earrings (2).png';
-import earrings3 from '../assets/jeweelary-defults/earrings (3).png';
-import earrings4 from '../assets/jeweelary-defults/earrings (4).png';
-import earrings5 from '../assets/jeweelary-defults/earrings (5).png';
-import earrings6 from '../assets/jeweelary-defults/earrings (6).png';
-import rings1 from '../assets/jeweelary-defults/rings (1).png';
-import rings2 from '../assets/jeweelary-defults/rings (2).png';
-import rings3 from '../assets/jeweelary-defults/rings (3).png';
-import rings4 from '../assets/jeweelary-defults/rings (4).png';
-import navaratnas1 from '../assets/jeweelary-defults/navaratnas (1).png';
-import navaratnas2 from '../assets/jeweelary-defults/navaratnas (2).png';
-import navaratnas3 from '../assets/jeweelary-defults/navaratnas (3).png';
-import navaratnas4 from '../assets/jeweelary-defults/navaratnas (4).png';
-import model1 from '../assets/jeweelary-defults/model (1).png';
-import model2 from '../assets/jeweelary-defults/model (2).png';
-import model3 from '../assets/jeweelary-defults/model (3).png';
-import model4 from '../assets/jeweelary-defults/model (4).png';
-
-const allProducts = [
-    { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1, category: "Necklaces" },
-    { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2, category: "Necklaces" },
-    { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3, category: "Necklaces" },
-    { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4, category: "Necklaces" },
-    { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1, category: "Bangles" },
-    { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: bangles2, category: "Bangles" },
-    { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: bangles3, category: "Bangles" },
-    { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: bangles4, category: "Bangles" },
-    { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: earrings1, category: "Earrings" },
-    { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: earrings2, category: "Earrings" },
-    { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: earrings3, category: "Earrings" },
-    { id: 304, name: "Elegant Dangler Earrings", rating: "4.7", price: "₹52,000", image: earrings4, category: "Earrings" },
-    { id: 305, name: "Antique Emerald Jhumkas", rating: "4.9", price: "₹85,000", image: earrings5, category: "Earrings" },
-    { id: 306, name: "Classic Pearl Studs", rating: "4.8", price: "₹48,000", image: earrings6, category: "Earrings" },
-    { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: rings1, category: "Rings" },
-    { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: rings2, category: "Rings" },
-    { id: 403, name: "Solitaire Gold Ring", rating: "4.8", price: "₹85,000", image: rings3, category: "Rings" },
-    { id: 404, name: "Vintage Band Ring", rating: "4.7", price: "₹45,000", image: rings4, category: "Rings" },
-    { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: navaratnas1, category: "Navarathnas" },
-    { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: navaratnas2, category: "Navarathnas" },
-    { id: 503, name: "Royal Navarathna Pendant", rating: "4.9", price: "₹1,25,000", image: navaratnas3, category: "Navarathnas" },
-    { id: 504, name: "Classic Nine-Gem Chain", rating: "4.8", price: "₹1,65,000", image: navaratnas4, category: "Navarathnas" },
-    { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: model1, category: "Modal Jewelry" },
-    { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: model2, category: "Modal Jewelry" },
-    { id: 603, name: "Contemporary Gold Mesh", rating: "4.8", price: "₹1,85,000", image: model3, category: "Modal Jewelry" },
-    { id: 604, name: "Fusion Kundan Set", rating: "4.9", price: "₹2,45,000", image: model4, category: "Modal Jewelry" }
-];
-
-const categories = ["All", "Necklaces", "Bangles", "Earrings", "Rings", "Navarathnas", "Modal Jewelry"];
+import { db } from '../firebase';
+import { ref, get } from 'firebase/database';
 
 const Shop = () => {
     const [activeCategory, setActiveCategory] = useState("All");
+    const [allProducts, setAllProducts] = useState([]);
+    const [categories, setCategories] = useState(["All"]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const snapshot = await get(ref(db, 'catalog/data'));
+                if (snapshot.exists()) {
+                    const products = JSON.parse(snapshot.val());
+                    setAllProducts(products);
+                    
+                    const uniqueCats = new Set(["All"]);
+                    products.forEach(p => uniqueCats.add(p.category));
+                    setCategories(Array.from(uniqueCats));
+                }
+            } catch (error) {
+                console.error("Error fetching shop products:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchProducts();
+    }, []);
 
     const filteredProducts = activeCategory === "All" 
         ? allProducts 
@@ -69,8 +37,6 @@ const Shop = () => {
 
     return (
         <>
-
-        {/* == Page Content Wrapper Start == */}
         <div id="page-content-wrapper" className="p-9 page-padding-top">
             <div className="ruby-container">
                 <div className="row">
@@ -81,7 +47,6 @@ const Shop = () => {
                                 <h2 className="sidebar-title">Shop By</h2>
                                 <div className="sidebar-body">
                                     <div className="shopping-option">
-
                                         <div className="shopping-option-item">
                                             <h4>CATEGORIES</h4>
                                             <ul className="sidebar-list">
@@ -92,7 +57,7 @@ const Shop = () => {
                                                             onClick={(e) => { e.preventDefault(); setActiveCategory(cat); }}
                                                             className={`luxury-category-link ${activeCategory === cat ? 'active' : ''}`}
                                                         >
-                                                            {cat === 'Necklaces' ? 'Necklaces & Haraalu' : cat === 'Bangles' ? 'Gold Bangles' : cat}
+                                                            {cat}
                                                             {activeCategory === cat && <i className="fa fa-angle-right"></i>}
                                                         </a>
                                                     </li>
@@ -102,8 +67,6 @@ const Shop = () => {
                                     </div>
                                 </div>
                             </div>
-
-
                         </div>
                     </div>
                     {/*  Sidebar Area End  */}
@@ -111,28 +74,36 @@ const Shop = () => {
                     {/*  Shop Page Content Start  */}
                     <div className="col-lg-10 order-first order-lg-last">
                         <div className="shop-page-content-wrap">
-
-
                             <div className="shop-page-products-wrap">
                                 <div className="products-wrapper">
                                     <div className="row">
-                                        {filteredProducts.map((product) => (
-                                            <div key={product.id} className="col-6 col-sm-6 col-md-4 col-lg-3 mb-4">
-                                                <ProductCard product={product} category={product.category} />
+                                        {isLoading ? (
+                                            <div className="col-12 text-center py-5">
+                                                <div className="spinner-border text-warning" role="status">
+                                                    <span className="visually-hidden">Loading...</span>
+                                                </div>
+                                                <p className="mt-3 text-muted">Loading our collection...</p>
                                             </div>
-                                        ))}
+                                        ) : filteredProducts.length === 0 ? (
+                                            <div className="col-12 text-center py-5">
+                                                <p className="text-muted">No products found in this category.</p>
+                                            </div>
+                                        ) : (
+                                            filteredProducts.map((product) => (
+                                                <div key={product.id} className="col-6 col-sm-6 col-md-4 col-lg-3 mb-4">
+                                                    <ProductCard product={product} category={product.category} />
+                                                </div>
+                                            ))
+                                        )}
                                     </div>
                                 </div>
                             </div>
-
-
                         </div>
                     </div>
                     {/*  Shop Page Content End  */}
                 </div>
             </div>
         </div>
-        {/* == Page Content Wrapper End == */}
         </>
     );
 };
