@@ -5,6 +5,7 @@ import { ref, get, set, update } from 'firebase/database';
 import { signOut } from 'firebase/auth';
 import { useAuth } from '../contexts/AuthContext';
 import { Plus, X, Image as ImageIcon, Edit2, Trash2, Package, Users, Settings as SettingsIcon, ShoppingBag, LogOut } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AdminPanel() {
   const { currentUser } = useAuth();
@@ -208,6 +209,11 @@ export default function AdminPanel() {
           color: #000 !important;
           font-weight: 600;
         }
+        .admin-card-hover { transition: all 0.3s ease; }
+        .admin-card-hover:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important; }
+        .form-control:focus, .form-select:focus { border-color: #cfa85f; box-shadow: 0 0 0 0.25rem rgba(207, 168, 95, 0.25); }
+        .fab-hover { transition: all 0.3s ease; }
+        .fab-hover:hover { transform: scale(1.1) rotate(90deg); }
       `}</style>
 
       {message && (
@@ -284,16 +290,29 @@ export default function AdminPanel() {
 
             {/* Content Padding */}
             <div className="p-4 p-md-5 pb-5 mb-5">
+              <AnimatePresence mode="wait">
       {/* -----------------------------
           PRODUCTS TAB
       ------------------------------ */}
       {activeTab === 'products' && (
-        <>
+        <motion.div
+          key="products"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.3 }}
+        >
           <div className="row g-4">
             {products.length === 0 && <div className="col-12 text-center py-5 text-muted">No products found.</div>}
-            {products.map((p) => (
-              <div key={p.id} className="col-md-4 col-lg-3">
-                <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            {products.map((p, index) => (
+              <motion.div 
+                key={p.id} 
+                className="col-md-4 col-lg-3"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden admin-card-hover">
                   <div style={{ position: 'relative', paddingTop: '100%', backgroundColor: '#f8f9fa' }}>
                     <img src={p.images?.showcase} alt={p.name} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                     <span className="badge bg-dark position-absolute" style={{ top: '10px', left: '10px', borderRadius: '12px', padding: '6px 12px' }}>₹{p.price}</span>
@@ -306,24 +325,31 @@ export default function AdminPanel() {
                     <h5 className="card-title text-truncate mb-1">{p.name}</h5>
                     <p className="card-text text-muted small mb-2">Stock: {p.stock || 0} | {p.category}</p>
                   </div>
-                </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* FAB */}
           <button 
             onClick={openAddModal}
+            className="fab-hover"
             style={{ position: 'fixed', bottom: '40px', right: '40px', width: '65px', height: '65px', borderRadius: '50%', background: 'var(--grad-gold)', color: 'var(--clr-black)', border: 'none', boxShadow: '0 10px 30px rgba(204, 164, 80, 0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 100 }}
           ><Plus size={32} /></button>
-        </>
+        </motion.div>
       )}
 
       {/* -----------------------------
           ORDERS TAB
       ------------------------------ */}
       {activeTab === 'orders' && (
-        <div className="bg-white rounded-4 shadow-sm p-4">
+        <motion.div
+          key="orders"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.3 }}
+          className="bg-white rounded-4 shadow-sm p-4 admin-card-hover"
+        >
           <h5 className="mb-4 fw-bold">Recent Orders</h5>
           <div className="table-responsive">
             <table className="table align-middle">
@@ -367,14 +393,21 @@ export default function AdminPanel() {
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* -----------------------------
           USERS TAB
       ------------------------------ */}
       {activeTab === 'users' && (
-        <div className="bg-white rounded-4 shadow-sm p-4">
+        <motion.div
+          key="users"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.3 }}
+          className="bg-white rounded-4 shadow-sm p-4 admin-card-hover"
+        >
           <h5 className="mb-4 fw-bold">Registered Users</h5>
           <div className="table-responsive">
             <table className="table align-middle">
@@ -412,14 +445,21 @@ export default function AdminPanel() {
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* -----------------------------
           SETTINGS TAB
       ------------------------------ */}
       {activeTab === 'settings' && (
-        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 max-w-3xl">
+        <motion.div
+          key="settings"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.3 }}
+          className="bg-white rounded-4 shadow-sm p-4 p-md-5 max-w-3xl admin-card-hover"
+        >
           <h5 className="mb-4 fw-bold">Global Store Settings</h5>
           <form onSubmit={handleSaveSettings}>
             
@@ -465,13 +505,16 @@ export default function AdminPanel() {
               </div>
             </div>
 
-            <div className="border-top pt-4">
-              <button type="submit" className="btn px-5 py-2 rounded-pill fw-bold" style={{ background: 'var(--grad-gold)', color: '#000' }}>Save All Settings</button>
+              <div className="col-12 mt-5">
+                <button type="submit" className="btn px-5 py-3 rounded-pill fw-bold" style={{ background: 'var(--grad-gold)', color: 'var(--clr-black)', transition: 'transform 0.2s' }} onMouseOver={e=>e.currentTarget.style.transform='translateY(-2px)'} onMouseOut={e=>e.currentTarget.style.transform='translateY(0)'}>
+                  Save All Settings
+                </button>
+              </div>
             </div>
           </form>
-        </div>
+        </motion.div>
       )}
-
+      </AnimatePresence>
 
       {/* Modal for Products (Unchanged essentially) */}
       {isModalOpen && (
