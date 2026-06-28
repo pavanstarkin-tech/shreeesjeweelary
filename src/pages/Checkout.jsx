@@ -114,30 +114,38 @@ const Checkout = () => {
 
     return (
         <motion.div 
-            className="py-5 bg-light min-vh-100"
+            className="py-5 bg-luxury-dark min-vh-100"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
         >
             <style>{`
+                .form-control {
+                    background-color: rgba(255, 255, 255, 0.05);
+                    border: var(--border-white-soft);
+                    color: var(--clr-white);
+                }
                 .form-control:focus {
+                    background-color: rgba(255, 255, 255, 0.08);
                     border-color: #cfa85f;
                     box-shadow: 0 0 0 0.25rem rgba(207, 168, 95, 0.25);
+                    color: var(--clr-white);
                 }
+                .form-label { color: var(--clr-gray-light); }
                 .btn-luxury { transition: all 0.3s ease; position: relative; overflow: hidden; }
                 .btn-luxury:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(207, 168, 95, 0.3); }
                 .btn-luxury::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
                 .btn-luxury:hover:not(:disabled)::after { left: 100%; }
-                .checkout-card { transition: all 0.3s ease; }
-                .checkout-card:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important; }
+                .checkout-card { transition: all 0.3s ease; border: var(--border-white-soft); }
+                .checkout-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-luxury) !important; }
             `}</style>
             
             <div className="container">
                 <motion.h2 
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="fw-bold mb-5 text-center" 
+                    className="fw-bold mb-5 text-center text-white" 
                     style={{ fontFamily: 'var(--font-heading)' }}
                 >
                     Secure Checkout <ShieldCheck className="text-success ms-2 mb-1" size={30} />
@@ -150,8 +158,8 @@ const Checkout = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.1, duration: 0.5 }}
                     >
-                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 checkout-card">
-                            <h4 className="fw-bold mb-4">Billing Details</h4>
+                        <div className="bg-charcoal rounded-4 shadow-luxury p-4 p-md-5 checkout-card">
+                            <h4 className="fw-bold mb-4 text-white">Billing Details</h4>
                             <form id="checkout-form" onSubmit={handlePlaceOrder}>
                                 <div className="row g-3">
                                     <div className="col-md-6">
@@ -197,29 +205,29 @@ const Checkout = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.2, duration: 0.5 }}
                     >
-                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 checkout-card position-sticky" style={{ top: '100px' }}>
-                            <h4 className="fw-bold mb-4">Your Order Summary</h4>
-                            <div className="bg-light rounded-3 p-4 mb-4">
-                                <div className="d-flex justify-content-between border-bottom pb-2 mb-3">
-                                    <span className="fw-bold">Product</span>
-                                    <span className="fw-bold">Total</span>
+                        <div className="bg-charcoal rounded-4 shadow-luxury p-4 p-md-5 checkout-card position-sticky" style={{ top: '100px' }}>
+                            <h4 className="fw-bold mb-4 text-white">Your Order Summary</h4>
+                            <div className="rounded-3 p-4 mb-4" style={{ backgroundColor: 'rgba(0,0,0,0.3)', border: 'var(--border-white-soft)' }}>
+                                <div className="d-flex justify-content-between border-bottom pb-2 mb-3" style={{ borderColor: 'var(--border-white-soft) !important' }}>
+                                    <span className="fw-bold text-white">Product</span>
+                                    <span className="fw-bold text-white">Total</span>
                                 </div>
                                 {cartItems.map((item) => (
-                                    <div key={item.id} className="d-flex justify-content-between mb-2 pb-2 border-bottom">
-                                        <span className="text-muted">{item.name} <strong className="text-dark">× {item.quantity}</strong></span>
-                                        <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+                                    <div key={item.id} className="d-flex justify-content-between mb-2 pb-2 border-bottom" style={{ borderColor: 'rgba(255,255,255,0.05) !important' }}>
+                                        <span className="text-muted">{item.name} <strong className="text-gold" style={{ color: 'var(--clr-gold-theme)' }}>× {item.quantity}</strong></span>
+                                        <span className="text-white">₹{(item.price * item.quantity).toFixed(2)}</span>
                                     </div>
                                 ))}
                                 <div className="d-flex justify-content-between mt-3 pt-2">
-                                    <span className="fw-bold text-dark fs-5">Order Total</span>
-                                    <span className="fw-bold text-dark fs-5" style={{ color: 'var(--clr-gold-theme)' }}>₹{cartTotal.toFixed(2)}</span>
+                                    <span className="fw-bold text-white fs-5">Order Total</span>
+                                    <span className="fw-bold fs-5" style={{ color: 'var(--clr-gold-theme)' }}>₹{cartTotal.toFixed(2)}</span>
                                 </div>
                             </div>
                             
                             <div className="mb-4">
                                 <div className="form-check mb-2">
                                     <input className="form-check-input" type="radio" name="paymentMethod" id="cod" defaultChecked />
-                                    <label className="form-check-label fw-bold" htmlFor="cod">
+                                    <label className="form-check-label fw-bold text-white" htmlFor="cod">
                                         Cash on Delivery (Pay Later)
                                     </label>
                                 </div>
