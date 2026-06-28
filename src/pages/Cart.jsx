@@ -64,20 +64,22 @@ const Cart = () => {
                                                     animate={{ opacity: 1, y: 0 }}
                                                     transition={{ delay: index * 0.1 }}
                                                 >
-                                                    <td className="p-4 d-flex align-items-center gap-3 border-0">
-                                                        <div>
-                                                            <img 
-                                                                src={item.images?.showcase} 
-                                                                alt={item.name} 
-                                                                className="rounded-3" 
-                                                                style={{ width: '80px', height: '80px', objectFit: 'cover', background: '#f8f9fa' }}
-                                                            />
-                                                        </div>
-                                                        <div>
-                                                            <div className="text-dark fw-bold d-block mb-1 fs-5">
-                                                                {item.name}
+                                                    <td className="p-4 border-0">
+                                                        <div className="d-flex align-items-center gap-3">
+                                                            <div>
+                                                                <img 
+                                                                    src={item.images?.showcase} 
+                                                                    alt={item.name} 
+                                                                    className="rounded-3" 
+                                                                    style={{ width: '80px', height: '80px', objectFit: 'cover', background: '#f8f9fa' }}
+                                                                />
                                                             </div>
-                                                            <div className="text-muted small">{item.category}</div>
+                                                            <div>
+                                                                <div className="text-dark fw-bold d-block mb-1 fs-5">
+                                                                    {item.name}
+                                                                </div>
+                                                                <div className="text-muted small">{item.category}</div>
+                                                            </div>
                                                         </div>
                                                     </td>
                                                     <td className="fw-bold text-dark">₹{item.price}</td>
