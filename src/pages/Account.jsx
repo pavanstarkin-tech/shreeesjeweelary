@@ -80,7 +80,7 @@ const Account = () => {
                 .badge-admin-hover:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(204, 164, 80, 0.3); }
                 
                 .luxury-table { color: #212529; }
-                .luxury-table thead th { background-color: transparent !important; color: var(--clr-gold-theme) !important; border-bottom: 2px solid #dee2e6 !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
+                .luxury-table thead th { background-color: var(--clr-gold-theme) !important; color: #fff !important; border-bottom: none !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
                 .luxury-table td { border-color: #dee2e6 !important; color: #6c757d; }
             `}</style>
             <div className="container">
