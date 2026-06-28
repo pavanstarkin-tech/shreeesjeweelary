@@ -195,7 +195,7 @@ const Account = () => {
                                     )}
                                 </motion.div>
                             )}
-
+                            {activeTab === 'profile' && (
                                 <motion.div
                                     key="profile"
                                     initial={{ opacity: 0, y: 10 }}
@@ -206,12 +206,6 @@ const Account = () => {
                                     <h4 className="fw-bold mb-4 text-dark" style={{ fontFamily: 'var(--font-heading)' }}>Account Details</h4>
                                     <div className="row g-4">
                                         <div className="col-md-6">
-                                            <label className="form-label text-muted small">Email Address</label>
-                                            <input type="email" className="form-control text-white" style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: 'var(--border-white-soft)' }} value={currentUser.email} readOnly disabled />
-                                        </div>
-                                        <div className="col-md-6">
-                                            <label className="form-label text-muted small">Account Created</label>
-                                            <input type="text" className="form-control text-white" style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: 'var(--border-white-soft)' }} value={new Date(currentUser.metadata.creationTime).toLocaleDateString()} readOnly disabled />
                                             <div className="p-4 rounded-4 border bg-light h-100">
                                                 <h6 className="text-muted mb-3 text-uppercase" style={{ letterSpacing: '1px', fontSize: '0.85rem' }}>Personal Information</h6>
                                                 <p className="mb-1 text-dark"><strong className="text-dark">Name:</strong> {currentUser.displayName || 'Not provided'}</p>
