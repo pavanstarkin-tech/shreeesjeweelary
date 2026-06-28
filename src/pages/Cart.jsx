@@ -1,14 +1,30 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
-import { Trash2, Plus, Minus } from 'lucide-react';
+import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Cart = () => {
     const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
     const navigate = useNavigate();
 
     return (
-        <>
+        <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+        >
+            <style>{`
+                .cart-row-hover { transition: all 0.3s ease; }
+                .cart-row-hover:hover { background-color: #fdfbf7; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+                .btn-luxury { transition: all 0.3s ease; position: relative; overflow: hidden; }
+                .btn-luxury:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(207, 168, 95, 0.3); }
+                .btn-luxury::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
+                .btn-luxury:hover::after { left: 100%; }
+                .btn-remove-hover { transition: all 0.2s ease; }
+                .btn-remove-hover:hover { background-color: #ffeef0 !important; color: #dc3545 !important; transform: scale(1.1); }
+            `}</style>
             {/* == Page Title Area Start == */}
             <div id="page-title-area" className="py-5 bg-light text-center">
                 <div className="container">
@@ -47,9 +63,15 @@ const Cart = () => {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {cartItems.map((item) => (
-                                                <tr key={item.id}>
-                                                    <td className="p-4 d-flex align-items-center gap-3">
+                                            {cartItems.map((item, index) => (
+                                                <motion.tr 
+                                                    key={item.id} 
+                                                    className="cart-row-hover"
+                                                    initial={{ opacity: 0, y: 20 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    transition={{ delay: index * 0.1 }}
+                                                >
+                                                    <td className="p-4 d-flex align-items-center gap-3 border-0">
                                                         <Link to={`/product`}>
                                                             <img 
                                                                 src={item.images?.showcase} 
@@ -87,15 +109,15 @@ const Cart = () => {
                                                     <td className="fw-bold" style={{ color: 'var(--clr-gold-theme)' }}>
                                                         ₹{(item.price * item.quantity).toFixed(2)}
                                                     </td>
-                                                    <td className="text-center">
+                                                    <td className="text-center border-0">
                                                         <button 
-                                                            className="btn btn-sm btn-light rounded-circle text-danger"
+                                                            className="btn btn-sm btn-light rounded-circle text-danger btn-remove-hover"
                                                             onClick={() => removeFromCart(item.id)}
                                                         >
                                                             <Trash2 size={18} />
                                                         </button>
                                                     </td>
-                                                </tr>
+                                                </motion.tr>
                                             ))}
                                         </tbody>
                                     </table>
@@ -122,10 +144,10 @@ const Cart = () => {
 
                                     <button 
                                         onClick={() => navigate('/checkout')}
-                                        className="btn w-100 py-3 rounded-pill fw-bold"
+                                        className="btn w-100 py-3 rounded-pill fw-bold btn-luxury d-flex align-items-center justify-content-center gap-2"
                                         style={{ background: 'var(--grad-gold)', color: '#000' }}
                                     >
-                                        Proceed To Checkout
+                                        Proceed To Checkout <ArrowRight size={18} />
                                     </button>
                                 </div>
                             </div>
@@ -134,7 +156,7 @@ const Cart = () => {
                 </div>
             </div>
             {/* == Page Content Wrapper End == */}
-        </>
+        </motion.div>
     );
 };
 
