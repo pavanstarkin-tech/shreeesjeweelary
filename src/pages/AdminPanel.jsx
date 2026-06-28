@@ -187,40 +187,76 @@ export default function AdminPanel() {
         </div>
       )}
 
-      <div className="row g-0 h-100 min-vh-100">
+      <div className="row g-0 min-vh-100">
         {/* Sidebar Nav */}
-        <div className="col-lg-3 col-md-4 bg-white border-end shadow-sm py-5">
-          <h4 className="fw-bold px-4 mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Admin Dashboard</h4>
-          <div className="list-group list-group-flush border-0">
+        <div className="col-lg-2 col-md-3 p-0" style={{ backgroundColor: '#131313', borderRight: '1px solid #2a2a2a', zIndex: 10 }}>
+          <div className="p-4 text-center" style={{ borderBottom: '1px solid #2a2a2a' }}>
+            <img src="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png" alt="Logo" style={{ height: '60px', marginBottom: '15px' }} />
+            <h6 className="fw-bold m-0" style={{ color: 'var(--clr-gold-theme)', letterSpacing: '1px', textTransform: 'uppercase' }}>Admin Portal</h6>
+          </div>
+          
+          <div className="list-group list-group-flush border-0 mt-3 rounded-0">
             <button 
-                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'products' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
+                style={{ 
+                    backgroundColor: activeTab === 'products' ? '#cfa85f' : 'transparent', 
+                    color: activeTab === 'products' ? '#000' : '#8a8f99',
+                    fontWeight: activeTab === 'products' ? '600' : '500',
+                    transition: 'all 0.2s'
+                }}
                 onClick={() => setActiveTab('products')}
             >
-                <Package className="me-3" size={20} /> Products Catalog
+                <Package className="me-3" size={20} /> Products
             </button>
             <button 
-                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'orders' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
+                style={{ 
+                    backgroundColor: activeTab === 'orders' ? '#cfa85f' : 'transparent', 
+                    color: activeTab === 'orders' ? '#000' : '#8a8f99',
+                    fontWeight: activeTab === 'orders' ? '600' : '500',
+                    transition: 'all 0.2s'
+                }}
                 onClick={() => setActiveTab('orders')}
             >
-                <ShoppingBag className="me-3" size={20} /> Orders Management
+                <ShoppingBag className="me-3" size={20} /> Orders
             </button>
             <button 
-                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'users' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
+                style={{ 
+                    backgroundColor: activeTab === 'users' ? '#cfa85f' : 'transparent', 
+                    color: activeTab === 'users' ? '#000' : '#8a8f99',
+                    fontWeight: activeTab === 'users' ? '600' : '500',
+                    transition: 'all 0.2s'
+                }}
                 onClick={() => setActiveTab('users')}
             >
-                <Users className="me-3" size={20} /> Users & Roles
+                <Users className="me-3" size={20} /> Users
             </button>
             <button 
-                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'settings' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
+                style={{ 
+                    backgroundColor: activeTab === 'settings' ? '#cfa85f' : 'transparent', 
+                    color: activeTab === 'settings' ? '#000' : '#8a8f99',
+                    fontWeight: activeTab === 'settings' ? '600' : '500',
+                    transition: 'all 0.2s'
+                }}
                 onClick={() => setActiveTab('settings')}
             >
-                <SettingsIcon className="me-3" size={20} /> Store Settings
+                <SettingsIcon className="me-3" size={20} /> Settings
             </button>
+            
+            <a 
+                href="/"
+                className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 mt-2"
+                style={{ backgroundColor: 'transparent', color: '#5b8bc0', fontWeight: '500' }}
+            >
+                <i className="fa fa-home me-3" style={{ fontSize: '18px' }}></i> View Storefront
+            </a>
           </div>
         </div>
 
         {/* Main Content Area */}
-        <div className="col-lg-9 col-md-8 py-5 px-4 px-md-5 pb-5 mb-5">
+        <div className="col-lg-10 col-md-9 py-5 px-4 px-md-5 pb-5 mb-5" style={{ minHeight: '100vh', overflowY: 'auto' }}>
       {/* -----------------------------
           PRODUCTS TAB
       ------------------------------ */}
