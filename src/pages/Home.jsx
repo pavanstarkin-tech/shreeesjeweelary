@@ -25,7 +25,32 @@ import necklessImg from '../assets/chetogerys/neckless.png';
 import earringsImg from '../assets/chetogerys/earrings.png';
 import banglesImg from '../assets/chetogerys/bangles.png';
 
-
+import haralu1 from '../assets/jeweelary-defults/haralu (1).png';
+import haralu2 from '../assets/jeweelary-defults/haralu (2).png';
+import haralu3 from '../assets/jeweelary-defults/haralu (3).png';
+import haralu4 from '../assets/jeweelary-defults/haralu (4).png';
+import bangles1 from '../assets/jeweelary-defults/bangles (1).png';
+import bangles2 from '../assets/jeweelary-defults/bangles (2).png';
+import bangles3 from '../assets/jeweelary-defults/bangles (3).png';
+import bangles4 from '../assets/jeweelary-defults/bangles (4).png';
+import earrings1 from '../assets/jeweelary-defults/earrings (1).png';
+import earrings2 from '../assets/jeweelary-defults/earrings (2).png';
+import earrings3 from '../assets/jeweelary-defults/earrings (3).png';
+import earrings4 from '../assets/jeweelary-defults/earrings (4).png';
+import earrings5 from '../assets/jeweelary-defults/earrings (5).png';
+import earrings6 from '../assets/jeweelary-defults/earrings (6).png';
+import rings1 from '../assets/jeweelary-defults/rings (1).png';
+import rings2 from '../assets/jeweelary-defults/rings (2).png';
+import rings3 from '../assets/jeweelary-defults/rings (3).png';
+import rings4 from '../assets/jeweelary-defults/rings (4).png';
+import navaratnas1 from '../assets/jeweelary-defults/navaratnas (1).png';
+import navaratnas2 from '../assets/jeweelary-defults/navaratnas (2).png';
+import navaratnas3 from '../assets/jeweelary-defults/navaratnas (3).png';
+import navaratnas4 from '../assets/jeweelary-defults/navaratnas (4).png';
+import model1 from '../assets/jeweelary-defults/model (1).png';
+import model2 from '../assets/jeweelary-defults/model (2).png';
+import model3 from '../assets/jeweelary-defults/model (3).png';
+import model4 from '../assets/jeweelary-defults/model (4).png';
 
 // Count-up Statistics Subcomponent
 const StatCounter = ({ from = 0, to, suffix = "", decimals = 0 }) => {
@@ -176,15 +201,25 @@ export const ProductCard = ({ product, category, size = "" }) => {
 
 const Home = () => {
     const [isLoading, setIsLoading] = useState(true);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-    
-    // Dynamic Firebase Data States
-    const [categoryProducts, setCategoryProducts] = useState({});
-    const [collectionSlides, setCollectionSlides] = useState([]);
-    const [bestSellers, setBestSellers] = useState([]);
-    const [newArrivals, setNewArrivals] = useState([]);
-    const [instagramPics, setInstagramPics] = useState([]);
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 1000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    const handleTabChange = (tab) => {
+        if (tab === activeTab) return;
+        setIsLoading(true);
+        setActiveTab(tab);
+        setTimeout(() => {
+            setIsLoading(false);
+        }, 500);
+    };
+
+    // Global Cursor coordinates
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
     useEffect(() => {
         const handleMouseMove = (e) => {
             setMousePos({ x: e.clientX, y: e.clientY });
@@ -193,88 +228,93 @@ const Home = () => {
         return () => window.removeEventListener('mousemove', handleMouseMove);
     }, []);
 
-    useEffect(() => {
-        const fetchHomeData = async () => {
-            try {
-                const { db } = await import('../firebase');
-                const { ref, get } = await import('firebase/database');
-                
-                const prodRef = ref(db, 'catalog/data');
-                const snapshot = await get(prodRef);
-                
-                if (snapshot.exists()) {
-                    const products = JSON.parse(snapshot.val());
-                    
-                    // Group by category
-                    const grouped = {};
-                    products.forEach(p => {
-                        if (!grouped[p.category]) grouped[p.category] = [];
-                        grouped[p.category].push({
-                            ...p,
-                            image: p.images?.showcase || '',
-                            rating: p.rating || "4.9"
-                        });
-                    });
-                    setCategoryProducts(grouped);
-
-                    // Map all processed products for generic usage
-                    const flatProducts = Object.values(grouped).flat();
-
-                    // Fallback placeholder if no products
-                    if (flatProducts.length === 0) {
-                        setIsLoading(false);
-                        return;
-                    }
-
-                    // 3D Carousel (First 5 products)
-                    const colors = ["#0f0c08", "#080b0f", "#0a0a0a", "#120f0c", "#070c08"];
-                    setCollectionSlides(flatProducts.slice(0, 5).map((p, i) => ({
-                        id: p.id,
-                        title: p.name,
-                        subtitle: p.category,
-                        image: p.image,
-                        color: colors[i % colors.length]
-                    })));
-
-                    // Best Sellers (Random 3 or next 3)
-                    setBestSellers(flatProducts.slice(0, 3).map(p => ({
-                        ...p,
-                        soldCount: Math.floor(Math.random() * 100) + 50
-                    })));
-
-                    // New Arrivals (Up to 10)
-                    const sizes = ["tall", "medium", "tall", "medium", "tall", "medium", "tall", "medium", "medium", "tall"];
-                    setNewArrivals(flatProducts.slice(0, 10).map((p, i) => ({
-                        ...p,
-                        date: new Date().toLocaleDateString(),
-                        size: sizes[i % sizes.length]
-                    })));
-
-                    // Instagram Pics (5 items)
-                    setInstagramPics(flatProducts.slice(0, 5));
-                }
-            } catch (error) {
-                console.error("Error fetching home data", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        fetchHomeData();
-    }, []);
+    // Collections Categories Data
+    const categoryProducts = {
+        "Necklaces & Haraalu": [
+            { id: 101, name: "Royal Heritage Necklace", rating: "4.9", price: "₹1,25,000", image: haralu1 },
+            { id: 102, name: "Traditional Gold Set", rating: "4.9", price: "₹98,000", image: haralu2 },
+            { id: 103, name: "Bridal Collection", rating: "4.9", price: "₹2,15,000", image: haralu3 },
+            { id: 104, name: "Classic Design", rating: "4.9", price: "₹85,000", image: haralu4 }
+        ],
+        "Gold Bangles": [
+            { id: 201, name: "Traditional Kada Bangle", rating: "4.8", price: "₹82,000", image: bangles1 },
+            { id: 202, name: "Sleek Filigree Bangle", rating: "4.9", price: "₹68,000", image: bangles2 },
+            { id: 203, name: "Heavy Antique Bangle", rating: "4.7", price: "₹1,15,000", image: bangles3 },
+            { id: 204, name: "Divine Temple Bangle", rating: "4.9", price: "₹95,000", image: bangles4 }
+        ],
+        "Earrings": [
+            { id: 301, name: "Floral Jhumka Earrings", rating: "4.9", price: "₹45,000", image: earrings1 },
+            { id: 302, name: "Royal Chandbali Drops", rating: "4.8", price: "₹62,000", image: earrings2 },
+            { id: 303, name: "Traditional Gold Studs", rating: "4.9", price: "₹38,000", image: earrings3 },
+            { id: 304, name: "Elegant Dangler Earrings", rating: "4.7", price: "₹52,000", image: earrings4 },
+            { id: 305, name: "Antique Emerald Jhumkas", rating: "4.9", price: "₹85,000", image: earrings5 },
+            { id: 306, name: "Classic Pearl Studs", rating: "4.8", price: "₹48,000", image: earrings6 }
+        ],
+        "Rings": [
+            { id: 401, name: "Luxury Diamond Ring", rating: "4.9", price: "₹55,000", image: rings1 },
+            { id: 402, name: "Royal Bridal Ring Set", rating: "4.9", price: "₹1,10,000", image: rings2 },
+            { id: 403, name: "Solitaire Gold Ring", rating: "4.8", price: "₹85,000", image: rings3 },
+            { id: 404, name: "Vintage Band Ring", rating: "4.7", price: "₹45,000", image: rings4 }
+        ],
+        "Navarathnas": [
+            { id: 501, name: "Navarathna Choker Set", rating: "4.9", price: "₹1,95,000", image: navaratnas1 },
+            { id: 502, name: "Gemstone Haraalu", rating: "4.8", price: "₹2,10,000", image: navaratnas2 },
+            { id: 503, name: "Royal Navarathna Pendant", rating: "4.9", price: "₹1,25,000", image: navaratnas3 },
+            { id: 504, name: "Classic Nine-Gem Chain", rating: "4.8", price: "₹1,65,000", image: navaratnas4 }
+        ],
+        "Modal Jewelry": [
+            { id: 601, name: "Designer Choker Piece", rating: "4.9", price: "₹1,55,000", image: model1 },
+            { id: 602, name: "Intricate Bridal Haraalu", rating: "4.9", price: "₹2,25,000", image: model2 },
+            { id: 603, name: "Contemporary Gold Mesh", rating: "4.8", price: "₹1,85,000", image: model3 },
+            { id: 604, name: "Fusion Kundan Set", rating: "4.9", price: "₹2,45,000", image: model4 }
+        ]
+    };
 
     const [activeTab, setActiveTab] = useState("Necklaces & Haraalu");
-    const [activeSlide, setActiveSlide] = useState(0);
-    const [activeTestimonial, setActiveTestimonial] = useState(0);
 
-    const handleTabChange = (tab) => {
-        if (tab === activeTab) return;
-        setActiveTab(tab);
-    };
+    // 3D Carousel Slide Details
+    const collectionSlides = [
+        {
+            id: 1,
+            title: "Bridal Sets Necklaces",
+            subtitle: "Bridal",
+            image: model1,
+            color: "#0f0c08" // Dark bronze
+        },
+        {
+            id: 2,
+            title: "Gold Chains & Chokers",
+            subtitle: "Chains",
+            image: model2,
+            color: "#080b0f" // Dark blue-grey
+        },
+        {
+            id: 3,
+            title: "Heritage Necklaces",
+            subtitle: "Heritage",
+            image: model3,
+            color: "#0a0a0a" // Charcoal black
+        },
+        {
+            id: 4,
+            title: "Traditional Gold Bangles",
+            subtitle: "Bangles",
+            image: bangles3,
+            color: "#120f0c" // Warm brown
+        },
+        {
+            id: 5,
+            title: "Royal Emerald Sets",
+            subtitle: "Royal",
+            image: navaratnas3,
+            color: "#070c08" // Deep forest green
+        }
+    ];
+
+    const [activeSlide, setActiveSlide] = useState(0);
 
     // Carousel Autoplay Timer
     useEffect(() => {
-        if (collectionSlides.length === 0) return;
         const slideTimer = setInterval(() => {
             setActiveSlide((prev) => (prev + 1) % collectionSlides.length);
         }, 5000);
@@ -290,6 +330,133 @@ const Home = () => {
         if (index === (activeSlide + 2) % total) return "far-next";
         return "";
     };
+
+    // Best Sellers Data
+    const bestSellers = [
+        {
+            id: 701,
+            name: "Royal Heritage Choker",
+            category: "NECKLACES & HARAALU",
+            price: "₹1,85,000",
+            image: haralu4,
+            rating: "4.9",
+            soldCount: 124
+        },
+        {
+            id: 702,
+            name: "Sleek Filigree Kada",
+            category: "GOLD BANGLES",
+            price: "₹95,000",
+            image: bangles2,
+            rating: "4.8",
+            soldCount: 86
+        },
+        {
+            id: 703,
+            name: "Diamond Floral Studs",
+            category: "EARRINGS",
+            price: "₹58,000",
+            image: earrings4,
+            rating: "4.9",
+            soldCount: 95
+        }
+    ];
+
+
+
+    // New Arrivals Data (Staggered height configurations)
+    const newArrivals = [
+        {
+            id: 801,
+            name: "Royal Bridal Ring Set",
+            category: "RINGS",
+            price: "₹1,10,000",
+            image: rings2,
+            date: "June 25, 2026",
+            size: "tall"
+        },
+        {
+            id: 802,
+            name: "Divine Temple Bangle",
+            category: "GOLD BANGLES",
+            price: "₹95,000",
+            image: bangles4,
+            date: "June 24, 2026",
+            size: "medium"
+        },
+        {
+            id: 803,
+            name: "Traditional Gold Set",
+            category: "NECKLACES & HARAALU",
+            price: "₹98,000",
+            image: haralu2,
+            date: "June 22, 2026",
+            size: "tall"
+        },
+        {
+            id: 804,
+            name: "Royal Chandbali Drops",
+            category: "EARRINGS",
+            price: "₹62,000",
+            image: earrings2,
+            date: "June 20, 2026",
+            size: "medium"
+        },
+        {
+            id: 805,
+            name: "Premium Gold Haram",
+            category: "NECKLACES & HARAALU",
+            price: "₹1,68,000",
+            image: haralu3,
+            date: "June 18, 2026",
+            size: "tall"
+        },
+        {
+            id: 806,
+            name: "Traditional Kada Bangle",
+            category: "GOLD BANGLES",
+            price: "₹82,000",
+            image: bangles1,
+            date: "June 15, 2026",
+            size: "medium"
+        },
+        {
+            id: 807,
+            name: "Navaratna Choker Set",
+            category: "NECKLACES & HARAALU",
+            price: "₹1,85,000",
+            image: navaratnas1,
+            date: "June 12, 2026",
+            size: "tall"
+        },
+        {
+            id: 808,
+            name: "Kundan Meenakari Ring",
+            category: "RINGS",
+            price: "₹65,000",
+            image: rings3,
+            date: "June 10, 2026",
+            size: "medium"
+        },
+        {
+            id: 809,
+            name: "Emerald Drop Earrings",
+            category: "EARRINGS",
+            price: "₹52,000",
+            image: earrings5,
+            date: "June 08, 2026",
+            size: "medium"
+        },
+        {
+            id: 810,
+            name: "Heritage Ruby Necklace",
+            category: "NECKLACES & HARAALU",
+            price: "₹2,45,000",
+            image: haralu4,
+            date: "June 05, 2026",
+            size: "tall"
+        }
+    ];
 
     // Why Choose Us Info
     const whyChooseList = [
@@ -353,12 +520,23 @@ const Home = () => {
         }
     ];
 
+    const [activeTestimonial, setActiveTestimonial] = useState(0);
+
     useEffect(() => {
         const timer = setInterval(() => {
             setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
         }, 6000);
         return () => clearInterval(timer);
     }, [testimonials.length]);
+
+    // Instagram pics list
+    const instagramPics = [
+        { id: 1, image: rings2, name: "Bridal Set", price: "₹2,15,000" },
+        { id: 2, image: haralu4, name: "Heritage Choker", price: "₹1,85,000" },
+        { id: 3, image: navaratnas1, name: "Emerald Haram", price: "₹2,45,000" },
+        { id: 4, image: bangles2, name: "Kada Bangles", price: "₹95,000" },
+        { id: 5, image: earrings2, name: "Chandbali Drops", price: "₹1,68,000" }
+    ];
 
     return (
         <>
