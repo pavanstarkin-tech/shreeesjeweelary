@@ -364,11 +364,11 @@ export default function AdminPanel() {
                       required
                     >
                       <option value="">Select Body Mapping</option>
-                      <option value="necklace">Necklace / Chain</option>
-                      <option value="ring">Ring</option>
-                      <option value="earring">Earring</option>
-                      <option value="bracelet">Bracelet / Bangle</option>
-                      <option value="watch">Watch</option>
+                      <option value="bangles">Bangles</option>
+                      <option value="rings">Rings</option>
+                      <option value="necklaces">Necklaces</option>
+                      <option value="earrings">Earrings</option>
+                      <option value="maang_tikka">Maang Tikka</option>
                     </select>
                     <small className="text-muted mt-1 d-block">Required to map the jewelry to the correct body part during virtual try-on.</small>
                   </div>
