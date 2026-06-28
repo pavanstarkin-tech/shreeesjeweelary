@@ -114,7 +114,7 @@ const Checkout = () => {
 
     return (
         <motion.div 
-            className="py-5 bg-luxury-dark min-vh-100"
+            className="py-5 bg-luxury-dark min-vh-100 page-padding-top"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
