@@ -28,7 +28,7 @@ const Cart = () => {
                 
                 /* Table Overrides */
                 .luxury-table { color: #212529; }
-                .luxury-table thead th { background-color: transparent !important; color: var(--clr-gold-theme) !important; border-bottom: 2px solid #dee2e6 !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
+                .luxury-table thead th { background-color: var(--clr-gold-theme) !important; color: #fff !important; border-bottom: none !important; font-family: var(--font-heading); text-transform: uppercase; font-weight: 500; letter-spacing: 1px; }
                 .luxury-table td { border-color: #dee2e6 !important; color: #6c757d; }
             `}</style>
             {/* == Page Content Wrapper Start == */}
