@@ -37,7 +37,16 @@ export default function AdminPanel() {
     if (snapshot.exists()) {
       setCategories(Object.values(snapshot.val()));
     } else {
-      setCategories([]);
+      const defaultCategories = [
+        "Necklaces & Haraalu", 
+        "Gold Bangles", 
+        "Earrings", 
+        "Rings", 
+        "Navarathnas", 
+        "Modal Jewelry"
+      ];
+      await set(catRef, defaultCategories);
+      setCategories(defaultCategories);
     }
   };
 
