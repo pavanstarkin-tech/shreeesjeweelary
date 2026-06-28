@@ -359,7 +359,7 @@ section {
 /* Floating Action Buttons */
 .fab-whatsapp {
     position: fixed;
-    bottom: 95px;
+    bottom: 30px;
     right: 35px;
     background-color: #25d366;
     color: var(--clr-white);
