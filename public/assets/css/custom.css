@@ -2765,3 +2765,11 @@ html {
     box-shadow: 0 0 25px rgba(204, 164, 80, 0.8), inset 0 0 10px rgba(0,0,0,0.1);
     transform: translateY(-5px);
 }
+
+/* ==========================================
+   BREADCRUMB FIX
+   ========================================== */
+.breadcrumb-item + .breadcrumb-item::before {
+    display: none !important;
+    content: none !important;
+}
