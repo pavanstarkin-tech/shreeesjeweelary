@@ -260,8 +260,6 @@ const Home = () => {
     // Collections Categories Data
     // (Category data fetched dynamically from Firebase)
 
-    const [activeTab, setActiveTab] = useState("Necklaces & Haraalu");
-
     // 3D Carousel Slide Details
     const collectionSlides = [
         {
