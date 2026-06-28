@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useSettings } from '../contexts/SettingsContext';
+import { useCart } from '../contexts/CartContext';
 import { auth } from '../firebase';
 import { signOut } from 'firebase/auth';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,7 +17,8 @@ import {
     ArrowUp,
     Send,
     Menu,
-    X
+    X,
+    ShoppingCart
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -24,6 +27,8 @@ const Layout = ({ children }) => {
     const currentPath = location.pathname;
     
     const { currentUser, userRole } = useAuth();
+    const { settings } = useSettings();
+    const { cartCount } = useCart();
 
     const [isScrolled, setIsScrolled] = useState(false);
     const [showScrollTop, setShowScrollTop] = useState(false);
@@ -161,20 +166,41 @@ const Layout = ({ children }) => {
                                         </li>
                                     )}
                                     <li>
+                                        <Link to="/account" onClick={() => setIsMobileMenuOpen(false)}>My Account</Link>
+                                    </li>
+                                    <li>
                                         <a href="#" onClick={(e) => { e.preventDefault(); handleLogout(); }}>Logout</a>
                                     </li>
                                 </>
                             )}
+                            <li className="d-flex align-items-center">
+                                <Link to="/cart" onClick={() => setIsMobileMenuOpen(false)} className="position-relative d-inline-flex align-items-center">
+                                    <ShoppingCart size={20} />
+                                    {cartCount > 0 && (
+                                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.65rem' }}>
+                                            {cartCount}
+                                        </span>
+                                    )}
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
 
                     <div className="d-flex align-items-center gap-3">
                         <div className="navbar-contact d-none d-sm-block">
-                            <a href="tel:+919861370022">
+                            <a href={`tel:${settings?.contact?.phone || '+919861370022'}`}>
                                 <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
-                                <span style={{ verticalAlign: 'middle' }}>+91 9861370022</span>
+                                <span style={{ verticalAlign: 'middle' }}>{settings?.contact?.phone || '+91 9861370022'}</span>
                             </a>
                         </div>
+                        
+                        {/* Live Gold Rate (Optional Header Badge) */}
+                        {settings?.goldRate22k && (
+                            <div className="d-none d-md-flex flex-column align-items-end text-end ms-3 me-3" style={{ fontSize: '0.8rem', lineHeight: '1.2' }}>
+                                <span className="text-muted">Live 22K:</span>
+                                <strong className="text-gold" style={{ color: 'var(--clr-gold-theme)' }}>₹{settings.goldRate22k}/g</strong>
+                            </div>
+                        )}
                         
                         {/* Mobile Menu Toggle */}
                         <button 
@@ -258,15 +284,15 @@ const Layout = ({ children }) => {
                             <ul className="footer-links-list">
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
                                     <MapPin size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
-                                    <span>Main Market, Sector 1, City Center, 560001</span>
+                                    <span>{settings?.contact?.address || 'Main Market, Sector 1, City Center, 560001'}</span>
                                 </li>
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
                                     <Phone size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
-                                    <span>+91 98613 70022</span>
+                                    <span>{settings?.contact?.phone || '+91 98613 70022'}</span>
                                 </li>
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px' }}>
                                     <Mail size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
-                                    <span>info@shreesatyanarayan.com</span>
+                                    <span>{settings?.contact?.email || 'info@shreesatyanarayan.com'}</span>
                                 </li>
                             </ul>
                         </div>
@@ -323,14 +349,16 @@ const Layout = ({ children }) => {
             {/* Luxury Footer End */}
 
             {/* Floating Action Buttons */}
-            <a 
-                href="https://wa.me/919861370022" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="fab-whatsapp"
-            >
-                <i className="fa fa-whatsapp"></i>
-            </a>
+            {settings?.whatsapp?.enabled && settings?.whatsapp?.number && (
+                <a 
+                    href={`https://wa.me/${settings.whatsapp.number}`} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="fab-whatsapp"
+                >
+                    <i className="fa fa-whatsapp"></i>
+                </a>
+            )}
             
 
     
