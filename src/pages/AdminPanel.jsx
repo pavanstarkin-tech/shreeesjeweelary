@@ -313,19 +313,18 @@ export default function AdminPanel() {
                   </div>
 
                   <div className="col-12 mt-3 mb-4">
-                    <div className="form-check form-switch p-0 d-flex align-items-center gap-3 bg-light p-3 rounded-3 border shadow-sm" style={{ cursor: 'pointer' }} onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}>
+                    <div className="form-check p-0 d-flex align-items-center bg-light p-3 rounded-3 border shadow-sm" style={{ cursor: 'pointer' }} onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}>
                       <input 
                         className="form-check-input m-0" 
                         type="checkbox" 
-                        role="switch"
-                        style={{ cursor: 'pointer', transform: 'scale(1.5)', marginLeft: '5px' }}
+                        style={{ cursor: 'pointer', transform: 'scale(1.5)', marginLeft: '10px', marginRight: '15px' }}
                         checked={productForm.isNewArrival}
                         onChange={(e) => {
                           e.stopPropagation();
                           setProductForm({...productForm, isNewArrival: e.target.checked});
                         }}
                       />
-                      <label className="form-check-label fw-bold m-0 text-dark ms-2" style={{ cursor: 'pointer' }}>Mark as "New Arrival"</label>
+                      <label className="form-check-label fw-bold m-0 text-dark" style={{ cursor: 'pointer' }}>Mark as "New Arrival"</label>
                     </div>
                   </div>
 
