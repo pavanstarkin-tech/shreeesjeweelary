@@ -299,9 +299,7 @@ const Layout = ({ children }) => {
                 <i className="fa fa-whatsapp"></i>
             </a>
             
-            <Link to="/try-on" className="fab-tryon">
-                TRY-ON Virtual Studio
-            </Link>
+
     
             {/* Scroll to Top Start */}
             <a 
