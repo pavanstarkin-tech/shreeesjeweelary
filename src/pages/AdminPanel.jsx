@@ -325,6 +325,7 @@ export default function AdminPanel() {
                     <h5 className="card-title text-truncate mb-1">{p.name}</h5>
                     <p className="card-text text-muted small mb-2">Stock: {p.stock || 0} | {p.category}</p>
                   </div>
+                </div>
               </motion.div>
             ))}
           </div>
