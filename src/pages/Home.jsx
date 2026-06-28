@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView, animate } from 'framer-motion';
+import { db } from '../firebase';
+import { ref, get } from 'firebase/database';
 import { 
     Award, 
     CheckCircle, 
@@ -111,9 +113,9 @@ export const ProductCard = ({ product, category, size = "" }) => {
         card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)`;
     };
 
-    const getOriginalPrice = (priceStr) => {
+    const getOriginalPrice = (priceVal) => {
         try {
-            const num = parseInt(priceStr.replace(/[^0-9]/g, ''));
+            const num = typeof priceVal === 'number' ? priceVal : parseInt(String(priceVal).replace(/[^0-9]/g, ''));
             const original = Math.round(num * 1.15 / 1000) * 1000;
             return "₹" + original.toLocaleString('en-IN');
         } catch (e) {
@@ -154,7 +156,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
                 </button>
                 
                 <img 
-                    src={product.image} 
+                    src={product.image || product.images?.showcase} 
                     alt={product.name} 
                     className="mockup-card-img" 
                 />
@@ -186,7 +188,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
                 <div className="mockup-card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
                     <div className="price-details-box" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
                         <div className="price-amount-row" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                            <span className="price-amount-gold" style={{ fontSize: '18px', fontWeight: 'bold', color: '#1c1a17' }}>{product.price}</span>
+                            <span className="price-amount-gold" style={{ fontSize: '18px', fontWeight: 'bold', color: '#1c1a17' }}>{typeof product.price === 'number' ? "₹" + product.price.toLocaleString('en-IN') : product.price}</span>
                             <span className="price-original-strike" style={{ fontSize: '12px', color: '#a0aec0', textDecoration: 'line-through' }}>{getOriginalPrice(product.price)}</span>
                         </div>
                     </div>
