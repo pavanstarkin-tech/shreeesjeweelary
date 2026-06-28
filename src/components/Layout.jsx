@@ -235,7 +235,7 @@ const Layout = ({ children }) => {
             {/* Children Elements */}
             <main 
                 style={{ minHeight: '80vh' }} 
-                className={['/cart', '/checkout', '/account', '/admin'].includes(currentPath) ? 'bg-luxury-dark' : ''}
+                className={['/checkout', '/admin'].includes(currentPath) ? 'bg-luxury-dark' : ''}
             >
                 {children}
             </main>
