@@ -2404,12 +2404,12 @@ html {
    MOBILE RESPONSIVENESS (Max Width: 991px)
    ========================================== */
 .page-padding-top {
-    padding-top: 190px;
+    padding-top: 190px !important;
 }
 
 @media (max-width: 991px) {
     .page-padding-top {
-        padding-top: 120px;
+        padding-top: 120px !important;
     }
 
     /* Mobile Navbar */

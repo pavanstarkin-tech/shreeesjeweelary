@@ -193,7 +193,7 @@ export default function AdminPanel() {
 
 
   return (
-    <div className="container-fluid p-0" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
+    <div className="container-fluid p-0 page-padding-top" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
       <style>{`
         .admin-sidebar-btn {
           transition: all 0.2s ease;
