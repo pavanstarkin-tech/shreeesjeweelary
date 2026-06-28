@@ -226,45 +226,45 @@ export default function AdminPanel() {
           
           <div className="list-group list-group-flush border-0 mt-3 rounded-0">
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'products' ? 'active' : ''}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'products' ? 'active' : ''}`}
                 onClick={() => setActiveTab('products')}
             >
-                <Package className="me-3" size={20} /> Products
+                <Package size={20} /> Products
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'orders' ? 'active' : ''}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'orders' ? 'active' : ''}`}
                 onClick={() => setActiveTab('orders')}
             >
-                <ShoppingBag className="me-3" size={20} /> Orders
+                <ShoppingBag size={20} /> Orders
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'users' ? 'active' : ''}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'users' ? 'active' : ''}`}
                 onClick={() => setActiveTab('users')}
             >
-                <Users className="me-3" size={20} /> Users
+                <Users size={20} /> Users
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'settings' ? 'active' : ''}`}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'settings' ? 'active' : ''}`}
                 onClick={() => setActiveTab('settings')}
             >
-                <SettingsIcon className="me-3" size={20} /> Settings
+                <SettingsIcon size={20} /> Settings
             </button>
             
             <a 
                 href="/"
-                className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 mt-2 admin-sidebar-btn"
+                className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 mt-2 admin-sidebar-btn"
             >
-                <i className="fa fa-home me-3" style={{ fontSize: '18px' }}></i> View Storefront
+                <i className="fa fa-home" style={{ fontSize: '18px' }}></i> View Storefront
             </a>
           </div>
 
           <div className="mt-auto p-4" style={{ position: 'absolute', bottom: 0, width: '100%', borderTop: '1px solid #2a2a2a' }}>
             <button 
                 onClick={handleLogout}
-                className="btn w-100 d-flex align-items-center justify-content-center admin-sidebar-btn"
+                className="btn w-100 d-flex gap-2 align-items-center justify-content-center admin-sidebar-btn"
                 style={{ border: '1px solid #2a2a2a', padding: '10px' }}
             >
-                <LogOut size={18} className="me-2" /> Logout
+                <LogOut size={18} /> Logout
             </button>
           </div>
         </div>
