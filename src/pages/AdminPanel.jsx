@@ -7,9 +7,7 @@ import { Plus, X, Image as ImageIcon } from 'lucide-react';
 export default function AdminPanel() {
   const { currentUser } = useAuth();
   
-  const [activeTab, setActiveTab] = useState('products');
   const [categories, setCategories] = useState([]);
-  const [newCategory, setNewCategory] = useState('');
   const [products, setProducts] = useState([]);
   
   // Floating Modal State
@@ -64,25 +62,6 @@ export default function AdminPanel() {
     } else {
       setProducts([]);
     }
-  };
-
-  const handleAddCategory = async (e) => {
-    e.preventDefault();
-    if (!newCategory) return;
-    const updatedCategories = [...categories, newCategory];
-    await set(ref(db, 'categories'), updatedCategories);
-    setCategories(updatedCategories);
-    setNewCategory('');
-    setMessage('Category added successfully.');
-    setTimeout(() => setMessage(''), 3000);
-  };
-
-  const handleDeleteCategory = async (catToDelete) => {
-    const updatedCategories = categories.filter(c => c !== catToDelete);
-    await set(ref(db, 'categories'), updatedCategories);
-    setCategories(updatedCategories);
-    setMessage('Category deleted.');
-    setTimeout(() => setMessage(''), 3000);
   };
 
   const uploadToCloudinary = async (file) => {
@@ -164,134 +143,65 @@ export default function AdminPanel() {
         </div>
       )}
 
-      {/* Tabs */}
-      <ul className="nav nav-tabs mb-4 border-0">
-        <li className="nav-item me-2">
-          <button 
-            className={`btn ${activeTab === 'products' ? 'btn-dark' : 'btn-outline-dark'}`}
-            onClick={() => setActiveTab('products')}
-            style={{ borderRadius: '20px', padding: '8px 24px' }}
-          >
-            Manage Products
-          </button>
-        </li>
-        <li className="nav-item">
-          <button 
-            className={`btn ${activeTab === 'categories' ? 'btn-dark' : 'btn-outline-dark'}`}
-            onClick={() => setActiveTab('categories')}
-            style={{ borderRadius: '20px', padding: '8px 24px' }}
-          >
-            Manage Categories
-          </button>
-        </li>
-      </ul>
-
-      {/* Categories View */}
-      {activeTab === 'categories' && (
-        <div className="row">
-          <div className="col-md-6 mb-4">
-            <div className="card border-0 shadow-sm rounded-4">
-              <div className="card-body p-4">
-                <h5 className="mb-4 font-weight-bold">Add Category</h5>
-                <form onSubmit={handleAddCategory} className="d-flex gap-3">
-                  <input 
-                    type="text" 
-                    className="form-control" 
-                    placeholder="New Category Name" 
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value)}
-                    required
-                    style={{ borderRadius: '12px' }}
-                  />
-                  <button type="submit" className="btn px-4" style={{ background: 'var(--grad-gold)', borderRadius: '12px', fontWeight: 'bold' }}>Add</button>
-                </form>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="card border-0 shadow-sm rounded-4">
-              <div className="card-body p-4">
-                <h5 className="mb-4 font-weight-bold">Current Categories</h5>
-                <ul className="list-group list-group-flush">
-                  {categories.length === 0 ? <li className="list-group-item text-muted border-0 px-0">No categories found.</li> : null}
-                  {categories.map((cat, index) => (
-                    <li key={index} className="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2 py-2" style={{ borderBottom: '1px solid #eee' }}>
-                      <span style={{ fontSize: '1.1rem' }}>{cat}</span>
-                      <button className="btn btn-sm btn-outline-danger rounded-pill px-3" onClick={() => handleDeleteCategory(cat)}>
-                        Delete
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Products View */}
-      {activeTab === 'products' && (
-        <>
-          <h4 className="mb-4">Product Catalog ({products.length})</h4>
-          
-          <div className="row g-4">
-            {products.length === 0 && (
-              <div className="col-12 text-center py-5 text-muted">
-                No products found. Click the + button to add one.
+      <h4 className="mb-4">Product Catalog ({products.length})</h4>
+      
+      <div className="row g-4">
+        {products.length === 0 && (
+          <div className="col-12 text-center py-5 text-muted">
+            No products found. Click the + button to add one.
+          </div>
+        )}
+        
+        {products.map((p) => (
+          <div key={p.id} className="col-md-4 col-lg-3">
+            <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style={{ transition: 'transform 0.2s' }} onMouseOver={e => e.currentTarget.style.transform='translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform='none'}>
+              <div style={{ position: 'relative', paddingTop: '100%', backgroundColor: '#f8f9fa' }}>
+                <img src={p.images.showcase} alt={p.name} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <span className="badge bg-dark position-absolute" style={{ top: '10px', right: '10px', borderRadius: '12px', padding: '6px 12px' }}>
+                  ₹{p.price}
+                </span>
               </div>
-            )}
-            
-            {products.map((p) => (
-              <div key={p.id} className="col-md-4 col-lg-3">
-                <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style={{ transition: 'transform 0.2s' }} onMouseOver={e => e.currentTarget.style.transform='translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform='none'}>
-                  <div style={{ position: 'relative', paddingTop: '100%', backgroundColor: '#f8f9fa' }}>
-                    <img src={p.images.showcase} alt={p.name} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-                    <span className="badge bg-dark position-absolute" style={{ top: '10px', right: '10px', borderRadius: '12px', padding: '6px 12px' }}>
-                      ₹{p.price}
-                    </span>
-                  </div>
-                  <div className="card-body p-4">
-                    <h5 className="card-title text-truncate mb-1">{p.name}</h5>
-                    <p className="card-text text-muted small mb-2">{p.category}</p>
-                    <div className="d-flex align-items-center gap-2 mt-3 pt-3 border-top">
-                      <span className="badge" style={{ background: 'rgba(204, 164, 80, 0.2)', color: 'var(--clr-gold-dark)', borderRadius: '6px' }}>
-                        Maps to: {p.tryOnType}
-                      </span>
-                    </div>
-                  </div>
+              <div className="card-body p-4">
+                <h5 className="card-title text-truncate mb-1">{p.name}</h5>
+                <p className="card-text text-muted small mb-2">{p.category}</p>
+                <div className="d-flex align-items-center gap-2 mt-3 pt-3 border-top">
+                  <span className="badge" style={{ background: 'rgba(204, 164, 80, 0.2)', color: 'var(--clr-gold-dark)', borderRadius: '6px' }}>
+                    Maps to: {p.tryOnType}
+                  </span>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
+        ))}
+      </div>
 
-          {/* Floating Action Button */}
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            style={{
-              position: 'fixed',
-              bottom: '40px',
-              right: '40px',
-              width: '65px',
-              height: '65px',
-              borderRadius: '50%',
-              background: 'var(--grad-gold)',
-              color: 'var(--clr-black)',
-              border: 'none',
-              boxShadow: '0 10px 30px rgba(204, 164, 80, 0.4)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              zIndex: 100,
-              transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
-            }}
-            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1) rotate(90deg)'}
-            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
-          >
-            <Plus size={32} />
-          </button>
-        </>
-      )}
+      {/* Floating Action Button */}
+      <button 
+        onClick={() => setIsModalOpen(true)}
+        style={{
+          position: 'fixed',
+          bottom: '40px',
+          right: '40px',
+          width: '65px',
+          height: '65px',
+          borderRadius: '50%',
+          background: 'var(--grad-gold)',
+          color: 'var(--clr-black)',
+          border: 'none',
+          boxShadow: '0 10px 30px rgba(204, 164, 80, 0.4)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          zIndex: 100,
+          transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+        }}
+        onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1) rotate(90deg)'}
+        onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
+      >
+        <Plus size={32} />
+      </button>
 
       {/* Floating Dialog (Modal) */}
       {isModalOpen && (
