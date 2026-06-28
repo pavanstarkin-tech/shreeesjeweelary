@@ -180,21 +180,47 @@ export default function AdminPanel() {
 
 
   return (
-    <div style={{ position: 'relative', minHeight: '100%', paddingBottom: '100px' }}>
+    <div className="container-fluid p-0" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
       {message && (
         <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 9999, background: 'var(--clr-gold-theme)', color: '#000', padding: '15px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-luxury)', fontWeight: 'bold' }}>
           {message}
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="d-flex flex-wrap gap-2 mb-4 border-bottom pb-3">
-        <button className={`btn rounded-pill px-4 fw-bold ${activeTab === 'products' ? 'btn-dark' : 'btn-light'}`} onClick={() => setActiveTab('products')}><Package size={18} className="me-2 mb-1"/> Products</button>
-        <button className={`btn rounded-pill px-4 fw-bold ${activeTab === 'orders' ? 'btn-dark' : 'btn-light'}`} onClick={() => setActiveTab('orders')}><ShoppingBag size={18} className="me-2 mb-1"/> Orders</button>
-        <button className={`btn rounded-pill px-4 fw-bold ${activeTab === 'users' ? 'btn-dark' : 'btn-light'}`} onClick={() => setActiveTab('users')}><Users size={18} className="me-2 mb-1"/> Users</button>
-        <button className={`btn rounded-pill px-4 fw-bold ${activeTab === 'settings' ? 'btn-dark' : 'btn-light'}`} onClick={() => setActiveTab('settings')}><SettingsIcon size={18} className="me-2 mb-1"/> Store Settings</button>
-      </div>
+      <div className="row g-0 h-100 min-vh-100">
+        {/* Sidebar Nav */}
+        <div className="col-lg-3 col-md-4 bg-white border-end shadow-sm py-5">
+          <h4 className="fw-bold px-4 mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Admin Dashboard</h4>
+          <div className="list-group list-group-flush border-0">
+            <button 
+                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'products' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                onClick={() => setActiveTab('products')}
+            >
+                <Package className="me-3" size={20} /> Products Catalog
+            </button>
+            <button 
+                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'orders' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                onClick={() => setActiveTab('orders')}
+            >
+                <ShoppingBag className="me-3" size={20} /> Orders Management
+            </button>
+            <button 
+                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'users' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                onClick={() => setActiveTab('users')}
+            >
+                <Users className="me-3" size={20} /> Users & Roles
+            </button>
+            <button 
+                className={`list-group-item list-group-item-action p-4 border-0 ${activeTab === 'settings' ? 'fw-bold bg-light text-dark' : 'text-muted'}`}
+                onClick={() => setActiveTab('settings')}
+            >
+                <SettingsIcon className="me-3" size={20} /> Store Settings
+            </button>
+          </div>
+        </div>
 
+        {/* Main Content Area */}
+        <div className="col-lg-9 col-md-8 py-5 px-4 px-md-5 pb-5 mb-5">
       {/* -----------------------------
           PRODUCTS TAB
       ------------------------------ */}
@@ -454,6 +480,9 @@ export default function AdminPanel() {
           </div>
         </div>
       )}
+
+        </div>
+      </div>
     </div>
   );
 }
