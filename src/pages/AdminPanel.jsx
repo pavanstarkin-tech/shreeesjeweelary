@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { ref, get, set } from 'firebase/database';
 import { useAuth } from '../contexts/AuthContext';
-import { Plus, X, Image as ImageIcon } from 'lucide-react';
+import { Plus, X, Image as ImageIcon, Edit2, Trash2 } from 'lucide-react';
 
 export default function AdminPanel() {
   const { currentUser } = useAuth();
@@ -12,6 +12,7 @@ export default function AdminPanel() {
   
   // Floating Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingProductId, setEditingProductId] = useState(null);
   const [productForm, setProductForm] = useState({
     name: '',
     category: '',
@@ -83,9 +84,9 @@ export default function AdminPanel() {
     return data.secure_url;
   };
 
-  const handleAddProduct = async (e) => {
+  const handleSaveProduct = async (e) => {
     e.preventDefault();
-    if (!showcaseImage || !tryonImage) {
+    if (!editingProductId && (!showcaseImage || !tryonImage)) {
       setMessage('Please select both Showcase and Try-On images.');
       return;
     }
@@ -95,39 +96,60 @@ export default function AdminPanel() {
     }
 
     setIsUploading(true);
-    setMessage('Uploading images and saving product...');
+    setMessage(editingProductId ? 'Updating product...' : 'Uploading images and saving product...');
 
     try {
-      const showcaseUrl = await uploadToCloudinary(showcaseImage);
-      const tryonUrl = await uploadToCloudinary(tryonImage);
+      let showcaseUrl = null;
+      let tryonUrl = null;
+      
+      if (showcaseImage) showcaseUrl = await uploadToCloudinary(showcaseImage);
+      if (tryonImage) tryonUrl = await uploadToCloudinary(tryonImage);
 
-      const newProduct = {
-        id: Date.now().toString(),
-        name: productForm.name,
-        category: productForm.category,
-        price: parseFloat(productForm.price),
-        description: productForm.description,
-        tryOnType: productForm.tryOnType, // e.g. necklace, ring
-        isNewArrival: productForm.isNewArrival,
-        images: {
-          showcase: showcaseUrl,
-          tryon: tryonUrl
-        },
-        createdAt: new Date().toISOString()
-      };
+      let updatedProducts;
 
-      const updatedProducts = [...products, newProduct];
+      if (editingProductId) {
+        updatedProducts = products.map(p => {
+          if (p.id === editingProductId) {
+            return {
+              ...p,
+              name: productForm.name,
+              category: productForm.category,
+              price: parseFloat(productForm.price),
+              description: productForm.description,
+              tryOnType: productForm.tryOnType,
+              isNewArrival: productForm.isNewArrival,
+              images: {
+                showcase: showcaseUrl || p.images.showcase,
+                tryon: tryonUrl || p.images.tryon
+              }
+            };
+          }
+          return p;
+        });
+      } else {
+        const newProduct = {
+          id: Date.now().toString(),
+          name: productForm.name,
+          category: productForm.category,
+          price: parseFloat(productForm.price),
+          description: productForm.description,
+          tryOnType: productForm.tryOnType,
+          isNewArrival: productForm.isNewArrival,
+          images: {
+            showcase: showcaseUrl,
+            tryon: tryonUrl
+          },
+          createdAt: new Date().toISOString()
+        };
+        updatedProducts = [...products, newProduct];
+      }
+
       await set(ref(db, 'catalog/data'), JSON.stringify(updatedProducts));
       
       setProducts(updatedProducts);
-      setMessage('Product added successfully!');
+      setMessage(editingProductId ? 'Product updated successfully!' : 'Product added successfully!');
       
-      // Reset & Close
-      setProductForm({ name: '', category: '', price: '', description: '', tryOnType: '', isNewArrival: false });
-      setShowcaseImage(null);
-      setTryonImage(null);
-      setIsModalOpen(false);
-
+      closeModal();
     } catch (err) {
       console.error(err);
       setMessage('Error saving product: ' + err.message);
@@ -135,6 +157,49 @@ export default function AdminPanel() {
       setIsUploading(false);
       setTimeout(() => setMessage(''), 5000);
     }
+  };
+
+  const handleEditClick = (product) => {
+    setEditingProductId(product.id);
+    setProductForm({
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      description: product.description,
+      tryOnType: product.tryOnType,
+      isNewArrival: product.isNewArrival || false
+    });
+    setShowcaseImage(null);
+    setTryonImage(null);
+    setIsModalOpen(true);
+  };
+
+  const handleDeleteProduct = async (id) => {
+    if (window.confirm("Are you sure you want to delete this product?")) {
+      try {
+        const updatedProducts = products.filter(p => p.id !== id);
+        await set(ref(db, 'catalog/data'), JSON.stringify(updatedProducts));
+        setProducts(updatedProducts);
+        setMessage('Product deleted successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } catch (err) {
+        console.error(err);
+        setMessage('Error deleting product: ' + err.message);
+      }
+    }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingProductId(null);
+    setProductForm({ name: '', category: '', price: '', description: '', tryOnType: '', isNewArrival: false });
+    setShowcaseImage(null);
+    setTryonImage(null);
+  };
+
+  const openAddModal = () => {
+    closeModal();
+    setIsModalOpen(true);
   };
 
   return (
@@ -160,9 +225,13 @@ export default function AdminPanel() {
             <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style={{ transition: 'transform 0.2s' }} onMouseOver={e => e.currentTarget.style.transform='translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform='none'}>
               <div style={{ position: 'relative', paddingTop: '100%', backgroundColor: '#f8f9fa' }}>
                 <img src={p.images.showcase} alt={p.name} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-                <span className="badge bg-dark position-absolute" style={{ top: '10px', right: '10px', borderRadius: '12px', padding: '6px 12px' }}>
+                <span className="badge bg-dark position-absolute" style={{ top: '10px', left: '10px', borderRadius: '12px', padding: '6px 12px' }}>
                   ₹{p.price}
                 </span>
+                <div className="position-absolute d-flex gap-2" style={{ top: '10px', right: '10px' }}>
+                  <button onClick={() => handleEditClick(p)} className="btn btn-sm btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', padding: 0 }} title="Edit"><Edit2 size={16} /></button>
+                  <button onClick={() => handleDeleteProduct(p.id)} className="btn btn-sm btn-danger rounded-circle shadow-sm d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', padding: 0 }} title="Delete"><Trash2 size={16} /></button>
+                </div>
               </div>
               <div className="card-body p-4">
                 <h5 className="card-title text-truncate mb-1">{p.name}</h5>
@@ -185,7 +254,7 @@ export default function AdminPanel() {
 
       {/* Floating Action Button */}
       <button 
-        onClick={() => setIsModalOpen(true)}
+        onClick={openAddModal}
         style={{
           position: 'fixed',
           bottom: '40px',
@@ -234,9 +303,9 @@ export default function AdminPanel() {
           }}>
             {/* Modal Header */}
             <div className="d-flex justify-content-between align-items-center p-4 border-bottom">
-              <h4 className="m-0 font-weight-bold" style={{ fontFamily: 'var(--font-heading)' }}>Add New Product</h4>
+              <h4 className="m-0 font-weight-bold" style={{ fontFamily: 'var(--font-heading)' }}>{editingProductId ? 'Edit Product' : 'Add New Product'}</h4>
               <button 
-                onClick={() => setIsModalOpen(false)}
+                onClick={closeModal}
                 className="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center"
               >
                 <X size={20} />
@@ -245,7 +314,7 @@ export default function AdminPanel() {
 
             {/* Modal Body */}
             <div className="p-4 p-md-5">
-              <form onSubmit={handleAddProduct}>
+              <form onSubmit={handleSaveProduct}>
                 <div className="row g-4">
                   
                   <div className="col-md-6">
@@ -338,7 +407,7 @@ export default function AdminPanel() {
                         className="form-control form-control-sm" 
                         accept="image/*"
                         onChange={(e) => setShowcaseImage(e.target.files[0])}
-                        required
+                        required={!editingProductId}
                       />
                     </div>
                   </div>
@@ -353,7 +422,7 @@ export default function AdminPanel() {
                         className="form-control form-control-sm" 
                         accept="image/*"
                         onChange={(e) => setTryonImage(e.target.files[0])}
-                        required
+                        required={!editingProductId}
                       />
                     </div>
                   </div>
@@ -363,7 +432,7 @@ export default function AdminPanel() {
                   <button 
                     type="button" 
                     className="btn btn-light px-4 py-2 me-2 rounded-pill fw-bold"
-                    onClick={() => setIsModalOpen(false)}
+                    onClick={closeModal}
                     disabled={isUploading}
                   >
                     Cancel
