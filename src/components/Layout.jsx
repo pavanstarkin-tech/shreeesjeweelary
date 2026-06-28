@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { auth } from '../firebase';
+import { signOut } from 'firebase/auth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     Phone, 
@@ -17,12 +20,25 @@ import {
 
 const Layout = ({ children }) => {
     const location = useLocation();
+    const navigate = useNavigate();
     const currentPath = location.pathname;
+    
+    const { currentUser, userRole } = useAuth();
 
     const [isScrolled, setIsScrolled] = useState(false);
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [newsletterEmail, setNewsletterEmail] = useState('');
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    const handleLogout = async () => {
+        try {
+            await signOut(auth);
+            navigate('/');
+            setIsMobileMenuOpen(false);
+        } catch (error) {
+            console.error("Error logging out", error);
+        }
+    };
 
     // Scroll listener for shrinking header and show scroll-to-top
     useEffect(() => {
@@ -132,6 +148,23 @@ const Layout = ({ children }) => {
                                     )}
                                 </li>
                             ))}
+
+                            {!currentUser ? (
+                                <li>
+                                    <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
+                                </li>
+                            ) : (
+                                <>
+                                    {userRole === 'admin' && (
+                                        <li>
+                                            <Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} style={{ color: 'var(--clr-gold-theme)' }}>Admin</Link>
+                                        </li>
+                                    )}
+                                    <li>
+                                        <a href="#" onClick={(e) => { e.preventDefault(); handleLogout(); }}>Logout</a>
+                                    </li>
+                                </>
+                            )}
                         </ul>
                     </nav>
 
