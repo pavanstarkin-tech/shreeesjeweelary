@@ -158,8 +158,8 @@ const Layout = ({ children }) => {
                         </ul>
                     </nav>
 
-                    <div className="d-flex align-items-center gap-4">
-                        <Link to={currentUser ? "/account" : "/login"} style={{ color: '#000', transition: 'color 0.3s' }} className="hover-gold me-3">
+                    <div className="d-flex align-items-center">
+                        <Link to={currentUser ? "/account" : "/login"} style={{ color: '#000', transition: 'color 0.3s', marginRight: '20px' }} className="hover-gold">
                             <User size={22} />
                         </Link>
                         
