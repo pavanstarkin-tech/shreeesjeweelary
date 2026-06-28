@@ -264,15 +264,15 @@ const Layout = ({ children }) => {
                             <h3 className="footer-col-title">Showroom Location</h3>
                             <ul className="footer-links-list">
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
-                                    <MapPin size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <MapPin size={18} style={{ flexShrink: 0, color: '#fff' }} />
                                     <span>{settings?.contact?.address || 'Main Market, Sector 1, City Center, 560001'}</span>
                                 </li>
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
-                                    <Phone size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <Phone size={18} style={{ flexShrink: 0, color: '#fff' }} />
                                     <span>{settings?.contact?.phone || '+91 98613 70022'}</span>
                                 </li>
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px' }}>
-                                    <Mail size={18} className="text-gold" style={{ flexShrink: 0, color: '#dfaa43' }} />
+                                    <Mail size={18} style={{ flexShrink: 0, color: '#fff' }} />
                                     <span>{settings?.contact?.email || 'info@shreesatyanarayan.com'}</span>
                                 </li>
                             </ul>
