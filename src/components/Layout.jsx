@@ -18,7 +18,8 @@ import {
     Send,
     Menu,
     X,
-    ShoppingCart
+    ShoppingCart,
+    User
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -154,45 +155,22 @@ const Layout = ({ children }) => {
                                 </li>
                             ))}
 
-                            {!currentUser ? (
-                                <li>
-                                    <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
-                                </li>
-                            ) : (
-                                <>
-                                    {userRole === 'admin' && (
-                                        <li>
-                                            <Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} style={{ color: 'var(--clr-gold-theme)' }}>Admin</Link>
-                                        </li>
-                                    )}
-                                    <li>
-                                        <Link to="/account" onClick={() => setIsMobileMenuOpen(false)}>My Account</Link>
-                                    </li>
-                                    <li>
-                                        <a href="#" onClick={(e) => { e.preventDefault(); handleLogout(); }}>Logout</a>
-                                    </li>
-                                </>
-                            )}
-                            <li className="d-flex align-items-center">
-                                <Link to="/cart" onClick={() => setIsMobileMenuOpen(false)} className="position-relative d-inline-flex align-items-center">
-                                    <ShoppingCart size={20} />
-                                    {cartCount > 0 && (
-                                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.65rem' }}>
-                                            {cartCount}
-                                        </span>
-                                    )}
-                                </Link>
-                            </li>
                         </ul>
                     </nav>
 
-                    <div className="d-flex align-items-center gap-3">
-                        <div className="navbar-contact d-none d-sm-block">
-                            <a href={`tel:${settings?.contact?.phone || '+919861370022'}`}>
-                                <Phone size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
-                                <span style={{ verticalAlign: 'middle' }}>{settings?.contact?.phone || '+91 9861370022'}</span>
-                            </a>
-                        </div>
+                    <div className="d-flex align-items-center gap-4">
+                        <Link to={currentUser ? "/account" : "/login"} style={{ color: '#000', transition: 'color 0.3s' }} className="hover-gold">
+                            <User size={22} />
+                        </Link>
+                        
+                        <Link to="/cart" className="position-relative d-inline-flex align-items-center hover-gold" style={{ color: '#000', transition: 'color 0.3s' }}>
+                            <ShoppingCart size={22} />
+                            {cartCount > 0 && (
+                                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.65rem' }}>
+                                    {cartCount}
+                                </span>
+                            )}
+                        </Link>
                         
                         {/* Live Gold Rate (Optional Header Badge) */}
                         {settings?.goldRate22k ? (
