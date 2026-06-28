@@ -193,6 +193,23 @@ export default function AdminPanel() {
 
   return (
     <div className="container-fluid p-0" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
+      <style>{`
+        .admin-sidebar-btn {
+          transition: all 0.2s ease;
+          background-color: transparent;
+          color: #8a8f99;
+        }
+        .admin-sidebar-btn:hover:not(.active) {
+          background-color: #1a1a1a !important;
+          color: #cfa85f !important;
+        }
+        .admin-sidebar-btn.active {
+          background-color: #cfa85f !important;
+          color: #000 !important;
+          font-weight: 600;
+        }
+      `}</style>
+
       {message && (
         <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 9999, background: 'var(--clr-gold-theme)', color: '#000', padding: '15px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-luxury)', fontWeight: 'bold' }}>
           {message}
@@ -209,49 +226,25 @@ export default function AdminPanel() {
           
           <div className="list-group list-group-flush border-0 mt-3 rounded-0">
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
-                style={{ 
-                    backgroundColor: activeTab === 'products' ? '#cfa85f' : 'transparent', 
-                    color: activeTab === 'products' ? '#000' : '#8a8f99',
-                    fontWeight: activeTab === 'products' ? '600' : '500',
-                    transition: 'all 0.2s'
-                }}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'products' ? 'active' : ''}`}
                 onClick={() => setActiveTab('products')}
             >
                 <Package className="me-3" size={20} /> Products
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
-                style={{ 
-                    backgroundColor: activeTab === 'orders' ? '#cfa85f' : 'transparent', 
-                    color: activeTab === 'orders' ? '#000' : '#8a8f99',
-                    fontWeight: activeTab === 'orders' ? '600' : '500',
-                    transition: 'all 0.2s'
-                }}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'orders' ? 'active' : ''}`}
                 onClick={() => setActiveTab('orders')}
             >
                 <ShoppingBag className="me-3" size={20} /> Orders
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
-                style={{ 
-                    backgroundColor: activeTab === 'users' ? '#cfa85f' : 'transparent', 
-                    color: activeTab === 'users' ? '#000' : '#8a8f99',
-                    fontWeight: activeTab === 'users' ? '600' : '500',
-                    transition: 'all 0.2s'
-                }}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'users' ? 'active' : ''}`}
                 onClick={() => setActiveTab('users')}
             >
                 <Users className="me-3" size={20} /> Users
             </button>
             <button 
-                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0`}
-                style={{ 
-                    backgroundColor: activeTab === 'settings' ? '#cfa85f' : 'transparent', 
-                    color: activeTab === 'settings' ? '#000' : '#8a8f99',
-                    fontWeight: activeTab === 'settings' ? '600' : '500',
-                    transition: 'all 0.2s'
-                }}
+                className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'settings' ? 'active' : ''}`}
                 onClick={() => setActiveTab('settings')}
             >
                 <SettingsIcon className="me-3" size={20} /> Settings
@@ -259,8 +252,7 @@ export default function AdminPanel() {
             
             <a 
                 href="/"
-                className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 mt-2"
-                style={{ backgroundColor: 'transparent', color: '#5b8bc0', fontWeight: '500' }}
+                className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex align-items-center rounded-0 mt-2 admin-sidebar-btn"
             >
                 <i className="fa fa-home me-3" style={{ fontSize: '18px' }}></i> View Storefront
             </a>
@@ -269,8 +261,8 @@ export default function AdminPanel() {
           <div className="mt-auto p-4" style={{ position: 'absolute', bottom: 0, width: '100%', borderTop: '1px solid #2a2a2a' }}>
             <button 
                 onClick={handleLogout}
-                className="btn w-100 d-flex align-items-center justify-content-center"
-                style={{ background: 'transparent', color: '#8a8f99', border: '1px solid #2a2a2a', padding: '10px' }}
+                className="btn w-100 d-flex align-items-center justify-content-center admin-sidebar-btn"
+                style={{ border: '1px solid #2a2a2a', padding: '10px' }}
             >
                 <LogOut size={18} className="me-2" /> Logout
             </button>
