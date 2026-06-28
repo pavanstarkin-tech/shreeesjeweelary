@@ -233,7 +233,10 @@ const Layout = ({ children }) => {
             {/* Search Box Area End */}
 
             {/* Children Elements */}
-            <main style={{ minHeight: '80vh' }}>
+            <main 
+                style={{ minHeight: '80vh' }} 
+                className={['/cart', '/checkout', '/account', '/admin'].includes(currentPath) ? 'bg-luxury-dark' : ''}
+            >
                 {children}
             </main>
 
