@@ -230,6 +230,7 @@ const Account = () => {
                                         </div>
                                     </div>
                                 </motion.div>
+                            )}
                             </AnimatePresence>
                         </div>
                     </motion.div>
