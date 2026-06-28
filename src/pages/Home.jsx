@@ -203,21 +203,48 @@ export const ProductCard = ({ product, category, size = "" }) => {
 
 const Home = () => {
     const [isLoading, setIsLoading] = useState(true);
+    const [categoryProducts, setCategoryProducts] = useState({});
+    const [newArrivals, setNewArrivals] = useState([]);
+    const [activeTab, setActiveTab] = useState("");
 
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setIsLoading(false);
-        }, 1000);
-        return () => clearTimeout(timer);
+        const fetchFirebaseData = async () => {
+            setIsLoading(true);
+            try {
+                const snapshot = await get(ref(db, 'catalog/data'));
+                if (snapshot.exists()) {
+                    const products = JSON.parse(snapshot.val());
+                    const grouped = {};
+                    const arrivals = [];
+                    
+                    products.forEach(p => {
+                        if (!grouped[p.category]) grouped[p.category] = [];
+                        grouped[p.category].push(p);
+                        
+                        if (p.isNewArrival) {
+                            arrivals.push({ ...p, size: ['tall', 'medium'][Math.floor(Math.random()*2)] });
+                        }
+                    });
+                    
+                    setCategoryProducts(grouped);
+                    setNewArrivals(arrivals);
+                    
+                    if (Object.keys(grouped).length > 0) {
+                        setActiveTab(Object.keys(grouped)[0]);
+                    }
+                }
+            } catch (err) {
+                console.error("Error fetching data:", err);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchFirebaseData();
     }, []);
 
     const handleTabChange = (tab) => {
         if (tab === activeTab) return;
-        setIsLoading(true);
         setActiveTab(tab);
-        setTimeout(() => {
-            setIsLoading(false);
-        }, 500);
     };
 
     // Global Cursor coordinates
