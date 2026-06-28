@@ -1,432 +1,175 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useCart } from '../contexts/CartContext';
+import { useAuth } from '../contexts/AuthContext';
+import { db } from '../firebase';
+import { ref, set, push } from 'firebase/database';
 
 const Checkout = () => {
+    const { cartItems, cartTotal, clearCart } = useCart();
+    const { currentUser } = useAuth();
+    const navigate = useNavigate();
+
+    const [loading, setLoading] = useState(false);
+    const [orderPlaced, setOrderPlaced] = useState(false);
+    const [billingDetails, setBillingDetails] = useState({
+        firstName: '', lastName: '', email: currentUser?.email || '',
+        phone: '', address: '', city: '', state: '', zip: ''
+    });
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate('/login?redirect=checkout');
+        }
+    }, [currentUser, navigate]);
+
+    if (orderPlaced) {
+        return (
+            <div className="py-5 text-center" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <div className="container">
+                    <div className="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle mb-4" style={{ width: '80px', height: '80px' }}>
+                        <svg width="40" height="40" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h2 className="fw-bold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>Order Placed Successfully!</h2>
+                    <p className="text-muted mb-5">Thank you for shopping with Shree Satyanarayan Jewellers. Your order is being processed.</p>
+                    <Link to="/account" className="btn px-5 py-3 rounded-pill fw-bold me-3" style={{ background: 'var(--grad-gold)', color: '#000' }}>View My Orders</Link>
+                    <Link to="/shop" className="btn btn-outline-dark px-5 py-3 rounded-pill fw-bold">Continue Shopping</Link>
+                </div>
+            </div>
+        );
+    }
+
+    if (cartItems.length === 0) {
+        return (
+            <div className="text-center py-5">
+                <h3 className="mb-4 text-muted">Your cart is empty.</h3>
+                <Link to="/shop" className="btn px-5 py-3 rounded-pill fw-bold" style={{ background: 'var(--grad-gold)', color: '#000' }}>Return to Shop</Link>
+            </div>
+        );
+    }
+
+    const handlePlaceOrder = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+
+        try {
+            const orderRef = push(ref(db, 'orders'));
+            const orderId = orderRef.key;
+
+            const orderData = {
+                userId: currentUser.uid,
+                customerEmail: currentUser.email,
+                billingDetails,
+                items: cartItems,
+                total: cartTotal,
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+
+            await set(orderRef, orderData);
+            
+            clearCart();
+            setOrderPlaced(true);
+        } catch (error) {
+            console.error("Error placing order:", error);
+            alert("Failed to place order. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
-        <>
-
-{/* == Page Title Area Start == */}
-<div id="page-title-area">
-    <div className="container">
-        <div className="row">
-            <div className="col-12 text-center">
-                <div className="page-title-content">
-                    <h1>Checkout</h1>
-                    <ul className="breadcrumb">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop-left-full-wide.html">Shop</a></li>
-                        <li><a href="#" className="active">Checkout</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{/* == Page Title Area End == */}
-
-{/* == Page Content Wrapper Start == */}
-<div id="page-content-wrapper" className="p-9">
-    <div className="container">
-        {/* == Checkout Page Content Area == */}
-        <div className="row">
-            <div className="col-12">
-                {/*  Checkout Login Coupon Accordion Start  */}
-                <div className="checkoutaccordion" id="checkOutAccordion">
-                    <div className="card">
-                        <h3>Returning Customer? <span data-toggle="collapse" data-target="#logInaccordion">Click Here To Login</span>
-                        </h3>
-
-                        <div id="logInaccordion" className="collapse" data-parent="#checkOutAccordion">
-                            <div className="card-body">
-                                <p>If you have shopped with us before, please enter your details in the boxes below. If
-                                    you are a new customer, please proceed to the Billing &amp; Shipping section.</p>
-                                <div className="login-reg-form-wrap">
-                                    <form action="#" method="post">
-                                        <div className="row">
-                                            <div className="col-md-6">
-                                                <div className="single-input-item">
-                                                    <input type="email" placeholder="Enter your Email" required/>
-                                                </div>
-                                            </div>
-
-                                            <div className="col-md-6">
-                                                <div className="single-input-item">
-                                                    <input type="password" placeholder="Enter your Password" required/>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="single-input-item">
-                                            <div className="login-reg-form-meta d-flex align-items-center justify-content-between">
-                                                <div className="remember-meta">
-                                                    <div className="custom-control custom-checkbox">
-                                                        <input type="checkbox" className="custom-control-input"
-                                                               id="rememberMe" />
-                                                        <label className="custom-control-label" htmlFor="rememberMe">Remember
-                                                            Me</label>
-                                                    </div>
-                                                </div>
-
-                                                <a href="#" className="forget-pwd">Forget Password?</a>
-                                            </div>
-                                        </div>
-
-                                        <div className="single-input-item">
-                                            <button className="btn-login">Login</button>
-                                        </div>
-                                    </form>
+        <div className="py-5 bg-light min-vh-100">
+            <div className="container">
+                <h2 className="fw-bold mb-5 text-center" style={{ fontFamily: 'var(--font-heading)' }}>Checkout</h2>
+                
+                <div className="row g-5">
+                    <div className="col-lg-7">
+                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5">
+                            <h4 className="fw-bold mb-4">Billing Details</h4>
+                            <form id="checkout-form" onSubmit={handlePlaceOrder}>
+                                <div className="row g-3">
+                                    <div className="col-md-6">
+                                        <label className="form-label">First Name *</label>
+                                        <input type="text" className="form-control" required value={billingDetails.firstName} onChange={e => setBillingDetails({...billingDetails, firstName: e.target.value})} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Last Name *</label>
+                                        <input type="text" className="form-control" required value={billingDetails.lastName} onChange={e => setBillingDetails({...billingDetails, lastName: e.target.value})} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Email Address *</label>
+                                        <input type="email" className="form-control" required value={billingDetails.email} readOnly />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Phone *</label>
+                                        <input type="tel" className="form-control" required value={billingDetails.phone} onChange={e => setBillingDetails({...billingDetails, phone: e.target.value})} />
+                                    </div>
+                                    <div className="col-12">
+                                        <label className="form-label">Street Address *</label>
+                                        <input type="text" className="form-control" placeholder="House number and street name" required value={billingDetails.address} onChange={e => setBillingDetails({...billingDetails, address: e.target.value})} />
+                                    </div>
+                                    <div className="col-md-4">
+                                        <label className="form-label">Town / City *</label>
+                                        <input type="text" className="form-control" required value={billingDetails.city} onChange={e => setBillingDetails({...billingDetails, city: e.target.value})} />
+                                    </div>
+                                    <div className="col-md-4">
+                                        <label className="form-label">State / County *</label>
+                                        <input type="text" className="form-control" required value={billingDetails.state} onChange={e => setBillingDetails({...billingDetails, state: e.target.value})} />
+                                    </div>
+                                    <div className="col-md-4">
+                                        <label className="form-label">Postcode / ZIP *</label>
+                                        <input type="text" className="form-control" required value={billingDetails.zip} onChange={e => setBillingDetails({...billingDetails, zip: e.target.value})} />
+                                    </div>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
 
-                    <div className="card">
-                        <h3>Have A Coupon? <span data-toggle="collapse" data-target="#couponaccordion">Click Here To Enter Your Code</span>
-                        </h3>
-                        <div id="couponaccordion" className="collapse" data-parent="#checkOutAccordion">
-                            <div className="card-body">
-                                <div className="cart-update-option">
-                                    <div className="apply-coupon-wrapper">
-                                        <form action="#" method="post" className=" d-block d-md-flex">
-                                            <input type="text" placeholder="Enter Your Coupon Code"/>
-                                            <button className="btn-add-to-cart">Apply Coupon</button>
-                                        </form>
+                    <div className="col-lg-5">
+                        <div className="bg-white rounded-4 shadow-sm p-4 p-md-5">
+                            <h4 className="fw-bold mb-4">Your Order</h4>
+                            <div className="bg-light rounded-3 p-4 mb-4">
+                                <div className="d-flex justify-content-between border-bottom pb-2 mb-3">
+                                    <span className="fw-bold">Product</span>
+                                    <span className="fw-bold">Total</span>
+                                </div>
+                                {cartItems.map((item) => (
+                                    <div key={item.id} className="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                                        <span className="text-muted">{item.name} <strong className="text-dark">× {item.quantity}</strong></span>
+                                        <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                                     </div>
+                                ))}
+                                <div className="d-flex justify-content-between mt-3 pt-2">
+                                    <span className="fw-bold text-dark fs-5">Order Total</span>
+                                    <span className="fw-bold text-dark fs-5" style={{ color: 'var(--clr-gold-theme)' }}>₹{cartTotal.toFixed(2)}</span>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                {/*  Checkout Login Coupon Accordion End  */}
-            </div>
-        </div>
-
-        <div className="row">
-            {/*  Checkout Billing Details  */}
-            <div className="col-lg-6">
-                <div className="checkout-billing-details-wrap">
-                    <h2>Billing Details</h2>
-                    <div className="billing-form-wrap">
-                        <form action="#">
-                            <div className="row">
-                                <div className="col-md-6">
-                                    <div className="single-input-item">
-                                        <label htmlFor="f_name" className="required">First Name</label>
-                                        <input type="text" id="f_name" placeholder="First Name"/>
-                                    </div>
+                            
+                            <div className="mb-4">
+                                <div className="form-check mb-2">
+                                    <input className="form-check-input" type="radio" name="paymentMethod" id="cod" defaultChecked />
+                                    <label className="form-check-label fw-bold" htmlFor="cod">
+                                        Cash on Delivery (Pay Later)
+                                    </label>
                                 </div>
-
-                                <div className="col-md-6">
-                                    <div className="single-input-item">
-                                        <label htmlFor="l_name" className="required">Last Name</label>
-                                        <input type="text" id="l_name" placeholder="Last Name"/>
-                                    </div>
-                                </div>
+                                <p className="small text-muted mb-0 ps-4">Pay securely when the jewelry arrives at your doorstep.</p>
                             </div>
 
-                            <div className="single-input-item">
-                                <label htmlFor="email" className="required">Email Address</label>
-                                <input type="email" id="email" placeholder="Email Address"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="com-name">Company Name</label>
-                                <input type="text" id="com-name" placeholder="Company Name"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="country" className="required">Country</label>
-                                <select name="country" id="country">
-                                    <option value="Bangladesh">Bangladesh</option>
-                                    <option value="India">India</option>
-                                    <option value="Pakistan">Pakistan</option>
-                                    <option value="England">England</option>
-                                    <option value="London">London</option>
-                                    <option value="London">London</option>
-                                    <option value="Chaina">Chaina</option>
-                                </select>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="street-address" className="required">Street address</label>
-                                <input type="text" id="street-address" placeholder="Street address Line 1"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <input type="text" placeholder="Street address Line 2 (Optional)"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="town" className="required">Town / City</label>
-                                <input type="text" id="town" placeholder="Town / City"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="state">State / Divition</label>
-                                <input type="text" id="state" placeholder="State / Divition"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="postcode" className="required">Postcode / ZIP</label>
-                                <input type="text" id="postcode" placeholder="Postcode / ZIP"/>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="phone">Phone</label>
-                                <input type="text" id="phone" placeholder="Phone"/>
-                            </div>
-
-                            <div className="checkout-box-wrap">
-                                <div className="single-input-item">
-                                    <div className="custom-control custom-checkbox">
-                                        <input type="checkbox" className="custom-control-input" id="create_pwd" />
-                                        <label className="custom-control-label" htmlFor="create_pwd">Create an account?</label>
-                                    </div>
-                                </div>
-                                <div className="account-create single-form-row">
-                                    <p>Create an account by entering the information below. If you are a returning
-                                        customer please login at the top of the page.</p>
-                                    <div className="single-input-item">
-                                        <label htmlFor="pwd" className="required">Account Password</label>
-                                        <input type="password" id="pwd" placeholder="Account Password"/>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="checkout-box-wrap">
-                                <div className="single-input-item">
-                                    <div className="custom-control custom-checkbox">
-                                        <input type="checkbox" className="custom-control-input" id="ship_to_different" />
-                                        <label className="custom-control-label" htmlFor="ship_to_different">Ship to a different
-                                            address?</label>
-                                    </div>
-                                </div>
-                                <div className="ship-to-different single-form-row">
-                                    <div className="row">
-                                        <div className="col-md-6">
-                                            <div className="single-input-item">
-                                                <label htmlFor="f_name_2" className="required">First Name</label>
-                                                <input type="text" id="f_name_2" placeholder="First Name"/>
-                                            </div>
-                                        </div>
-
-                                        <div className="col-md-6">
-                                            <div className="single-input-item">
-                                                <label htmlFor="l_name_2" className="required">Last Name</label>
-                                                <input type="text" id="l_name_2" placeholder="Last Name"/>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="email_2" className="required">Email Address</label>
-                                        <input type="email" id="email_2" placeholder="Email Address"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="com-name_2">Company Name</label>
-                                        <input type="text" id="com-name_2" placeholder="Company Name"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="country_2" className="required">Country</label>
-                                        <select name="country" id="country_2">
-                                            <option value="Bangladesh">Bangladesh</option>
-                                            <option value="India">India</option>
-                                            <option value="Pakistan">Pakistan</option>
-                                            <option value="England">England</option>
-                                            <option value="London">London</option>
-                                            <option value="London">London</option>
-                                            <option value="Chaina">Chaina</option>
-                                        </select>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="street-address_2" className="required">Street address</label>
-                                        <input type="text" id="street-address_2" placeholder="Street address Line 1"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <input type="text" placeholder="Street address Line 2 (Optional)"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="town_2" className="required">Town / City</label>
-                                        <input type="text" id="town_2" placeholder="Town / City"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="state_2">State / Divition</label>
-                                        <input type="text" id="state_2" placeholder="State / Divition"/>
-                                    </div>
-
-                                    <div className="single-input-item">
-                                        <label htmlFor="postcode_2" className="required">Postcode / ZIP</label>
-                                        <input type="text" id="postcode_2" placeholder="Postcode / ZIP"/>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="single-input-item">
-                                <label htmlFor="ordernote">Order Note</label>
-                                <textarea name="ordernote" id="ordernote" cols="30" rows="3"
-                                          placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            {/*  Order Summary Details  */}
-            <div className="col-lg-6 mt-5 mt-lg-0">
-                <div className="order-summary-details">
-                    <h2>Your Order Summary</h2>
-                    <div className="order-summary-content">
-                        {/*  Order Summary Table  */}
-                        <div className="order-summary-table table-responsive text-center">
-                            <table className="table table-bordered">
-                                <thead>
-                                <tr>
-                                    <th>Products</th>
-                                    <th>Total</th>
-                                </tr>
-                                </thead>
-
-                                <tbody>
-                                <tr>
-                                    <td><a href="single-product.html">Suscipit Vestibulum <strong> × 1</strong></a></td>
-                                    <td>$165.00</td>
-                                </tr>
-                                <tr>
-                                    <td><a href="single-product.html">Ami Vestibulum suscipit <strong> × 4</strong></a>
-                                    </td>
-                                    <td>$165.00</td>
-                                </tr>
-                                <tr>
-                                    <td><a href="single-product.html">Vestibulum suscipit <strong> × 2</strong></a></td>
-                                    <td>$165.00</td>
-                                </tr>
-                                </tbody>
-                                <tfoot>
-                                <tr>
-                                    <td>Sub Total</td>
-                                    <td><strong>$400</strong></td>
-                                </tr>
-
-                                <tr>
-                                    <td>Shipping</td>
-                                    <td className="d-flex justify-content-center">
-                                        <ul className="shipping-type">
-                                            <li>
-                                                <div className="custom-control custom-radio">
-                                                    <input type="radio" id="flatrate" name="shipping"
-                                                           className="custom-control-input" checked/>
-                                                    <label className="custom-control-label" htmlFor="flatrate">Flat Rate:
-                                                        $70.00</label>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div className="custom-control custom-radio">
-                                                    <input type="radio" id="freeshipping" name="shipping"
-                                                           className="custom-control-input"/>
-                                                    <label className="custom-control-label" htmlFor="freeshipping">Free
-                                                        Shipping</label>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Total Amount</td>
-                                    <td><strong>$470</strong></td>
-                                </tr>
-                                </tfoot>
-                            </table>
-                        </div>
-
-                        {/*  Order Payment Method  */}
-                        <div className="order-payment-method">
-                            <div className="single-payment-method show">
-                                <div className="payment-method-name">
-                                    <div className="custom-control custom-radio">
-                                        <input type="radio" id="cashon" name="paymentmethod" value="cash"
-                                               className="custom-control-input" checked/>
-                                        <label className="custom-control-label" htmlFor="cashon">Cash On Delivery</label>
-                                    </div>
-                                </div>
-                                <div className="payment-method-details" data-method="cash">
-                                    <p>Pay with cash upon delivery.</p>
-                                </div>
-                            </div>
-
-                            <div className="single-payment-method">
-                                <div className="payment-method-name">
-                                    <div className="custom-control custom-radio">
-                                        <input type="radio" id="directbank" name="paymentmethod" value="bank"
-                                               className="custom-control-input"/>
-                                        <label className="custom-control-label" htmlFor="directbank">Direct Bank
-                                            Transfer</label>
-                                    </div>
-                                </div>
-                                <div className="payment-method-details" data-method="bank">
-                                    <p>Make your payment directly into our bank account. Please use your Order ID as the
-                                        payment reference. Your order will not be shipped until the funds have cleared
-                                        in our account..</p>
-                                </div>
-                            </div>
-
-                            <div className="single-payment-method">
-                                <div className="payment-method-name">
-                                    <div className="custom-control custom-radio">
-                                        <input type="radio" id="checkpayment" name="paymentmethod" value="check"
-                                               className="custom-control-input"/>
-                                        <label className="custom-control-label" htmlFor="checkpayment">Pay with Check</label>
-                                    </div>
-                                </div>
-                                <div className="payment-method-details" data-method="check">
-                                    <p>Please send a check to Store Name, Store Street, Store Town, Store State /
-                                        County, Store Postcode.</p>
-                                </div>
-                            </div>
-
-                            <div className="single-payment-method">
-                                <div className="payment-method-name">
-                                    <div className="custom-control custom-radio">
-                                        <input type="radio" id="paypalpayment" name="paymentmethod" value="paypal"
-                                               className="custom-control-input"/>
-                                        <label className="custom-control-label" htmlFor="paypalpayment">Paypal <img
-                                                src="assets/img/paypal-card.jpg" className="img-fluid paypal-card"
-                                                alt="Paypal"/></label>
-                                    </div>
-                                </div>
-                                <div className="payment-method-details" data-method="paypal">
-                                    <p>Pay via PayPal; you can pay with your credit card if you don’t have a PayPal
-                                        account.</p>
-                                </div>
-                            </div>
-
-                            <div className="summary-footer-area">
-                                <div className="custom-control custom-checkbox">
-                                    <input type="checkbox" className="custom-control-input" id="terms" required/>
-                                    <label className="custom-control-label" htmlFor="terms">I have read and agree to the website
-                                        <a
-                                                href="index.html">terms and conditions.</a></label>
-                                </div>
-
-                                <a href="#" className="btn-add-to-cart"> Place Order</a>
-                            </div>
+                            <button 
+                                type="submit" 
+                                form="checkout-form"
+                                className="btn w-100 py-3 rounded-pill fw-bold"
+                                style={{ background: 'var(--grad-gold)', color: '#000' }}
+                                disabled={loading}
+                            >
+                                {loading ? 'Processing...' : 'Place Order Now'}
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        {/* == Checkout Page Content End == */}
-    </div>
-</div>
-{/* == Page Content Wrapper End == */}
-
-
-        </>
     );
 };
 
