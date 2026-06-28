@@ -195,12 +195,12 @@ const Layout = ({ children }) => {
                         </div>
                         
                         {/* Live Gold Rate (Optional Header Badge) */}
-                        {settings?.goldRate22k && (
+                        {settings?.goldRate22k ? (
                             <div className="d-none d-md-flex flex-column align-items-end text-end ms-3 me-3" style={{ fontSize: '0.8rem', lineHeight: '1.2' }}>
                                 <span className="text-muted">Live 22K:</span>
                                 <strong className="text-gold" style={{ color: 'var(--clr-gold-theme)' }}>₹{settings.goldRate22k}/g</strong>
                             </div>
-                        )}
+                        ) : null}
                         
                         {/* Mobile Menu Toggle */}
                         <button 
