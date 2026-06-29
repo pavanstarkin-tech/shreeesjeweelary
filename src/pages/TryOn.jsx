@@ -452,6 +452,12 @@ const TryOn = () => {
                 <Link to="/" className="snap-icon-btn">
                     <ArrowLeft size={24} />
                 </Link>
+                {processedAssets[activeCategory]?.[activeIndex] && (
+                    <div className="active-product-badge text-center">
+                        <span className="product-name">{processedAssets[activeCategory][activeIndex].product.name}</span>
+                        <span className="product-price">{typeof processedAssets[activeCategory][activeIndex].product.price === 'number' ? "₹" + processedAssets[activeCategory][activeIndex].product.price.toLocaleString('en-IN') : processedAssets[activeCategory][activeIndex].product.price}</span>
+                    </div>
+                )}
                 <button className="snap-icon-btn" onClick={() => setIsControlsExpanded(!isControlsExpanded)}>
                     <Settings size={24} />
                 </button>
@@ -517,6 +523,7 @@ const TryOn = () => {
                             className={`snap-category-pill ${activeCategory === cat ? 'active' : ''}`}
                             onClick={() => {
                                 setActiveCategory(cat);
+                                setActiveIndex(0);
                                 setIsControlsExpanded(false); // Close drawer on switch
                             }}
                         >
@@ -527,12 +534,12 @@ const TryOn = () => {
 
                 {/* Circular Lenses (Variations) */}
                 <div className="snap-lenses-scroll">
-                    {processedAssets[activeCategory]?.map((canvasObj, idx) => (
+                    {processedAssets[activeCategory]?.map((assetObj, idx) => (
                         <button 
                             key={idx}
                             onClick={() => setActiveIndex(idx)}
                             className={`snap-lens ${activeIndex === idx ? 'active' : ''}`}
-                            style={{ backgroundImage: `url("${canvasObj.thumbnailUrl}")` }}
+                            style={{ backgroundImage: `url("${assetObj.canvas.thumbnailUrl}")` }}
                             aria-label={`Select variation ${idx + 1}`}
                         />
                     ))}
