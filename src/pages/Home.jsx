@@ -92,6 +92,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
     const cardRef = useRef(null);
     const [wishlisted, setWishlisted] = useState(false);
     const { addToCart } = useCart();
+    const navigate = useNavigate();
 
     const handleMouseMove = (e) => {
         const card = cardRef.current;
@@ -137,6 +138,12 @@ export const ProductCard = ({ product, category, size = "" }) => {
         alert(`${action} triggered for: ${product.name}`);
     };
 
+    const handleTryOn = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigate('/try-on', { state: { productId: product.id } });
+    };
+
     const handleAddToCart = (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -174,7 +181,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
                     <button 
                         className="action-btn-circle" 
                         title="Virtual Try On" 
-                        onClick={(e) => handleActionClick(e, "Virtual Try On")}
+                        onClick={handleTryOn}
                         style={{ width: 'auto', padding: '0 20px', borderRadius: '20px', fontWeight: 'bold', fontSize: '12px', gap: '6px' }}
                     >
                         <i className="fa fa-camera"></i> Try On
