@@ -255,9 +255,10 @@ const TryOn = () => {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
         const currentAssetArray = processedAssetsRef.current[activeCategory];
-        const activeImage = currentAssetArray && currentAssetArray[activeIndex] ? currentAssetArray[activeIndex] : null;
+        const activeImageObj = currentAssetArray && currentAssetArray[activeIndex] ? currentAssetArray[activeIndex] : null;
 
-        if (activeImage) {
+        if (activeImageObj) {
+            const activeImage = activeImageObj.canvas;
             let startTimeMs = performance.now();
 
             // Helper to draw auto-rotated image with manual adjustments applied
