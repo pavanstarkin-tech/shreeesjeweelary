@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
 import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp, ArrowLeft, Settings, X } from 'lucide-react';
 import { db } from '../firebase';
@@ -17,6 +17,9 @@ const TryOn = () => {
     const handLandmarkerRef = useRef(null);
     const faceLandmarkerRef = useRef(null);
     const poseLandmarkerRef = useRef(null);
+
+    const location = useLocation();
+    const targetProductId = location.state?.productId;
 
     // ==========================================
     // UI State & Assets
@@ -47,11 +50,11 @@ const TryOn = () => {
                     if (!p.images || !p.images.tryon) return;
                     
                     const type = p.tryOnType;
-                    if (type === 'rings') grouped.ring.push(p.images.tryon);
-                    else if (type === 'bangles') grouped.bangle.push(p.images.tryon);
-                    else if (type === 'earrings') grouped.earring.push(p.images.tryon);
-                    else if (type === 'necklaces') grouped.necklace.push(p.images.tryon);
-                    else if (type === 'maang_tikka') grouped.forehead.push(p.images.tryon);
+                    if (type === 'rings') grouped.ring.push(p);
+                    else if (type === 'bangles') grouped.bangle.push(p);
+                    else if (type === 'earrings') grouped.earring.push(p);
+                    else if (type === 'necklaces') grouped.necklace.push(p);
+                    else if (type === 'maang_tikka') grouped.forehead.push(p);
                 });
 
                 const processImage = (src) => {
@@ -91,12 +94,12 @@ const TryOn = () => {
                 // Process all grouped assets
                 for (const key in grouped) {
                     const processed = [];
-                    for (const url of grouped[key]) {
+                    for (const product of grouped[key]) {
                         try {
-                            const canvas = await processImage(url);
-                            processed.push(canvas);
+                            const canvas = await processImage(product.images.tryon);
+                            processed.push({ product, canvas });
                         } catch (err) {
-                            console.error("Failed to load try-on image", url);
+                            console.error("Failed to load try-on image", product.images.tryon);
                         }
                     }
                     finalAssets[key] = processed;
@@ -105,6 +108,34 @@ const TryOn = () => {
 
                 setProcessedAssets(finalAssets); // Update state for UI Gallery
                 setAssetsReady(true);
+
+                // Auto-select target product if passed via routing state
+                if (targetProductId) {
+                    const categoryMap = {
+                        'rings': 'ring',
+                        'bangles': 'bangle',
+                        'earrings': 'earring',
+                        'necklaces': 'necklace',
+                        'maang_tikka': 'forehead'
+                    };
+                    
+                    let targetCat = '';
+                    let targetIdx = -1;
+                    
+                    for (const catKey in finalAssets) {
+                        const idx = finalAssets[catKey].findIndex(item => String(item.product.id) === String(targetProductId));
+                        if (idx !== -1) {
+                            targetCat = catKey;
+                            targetIdx = idx;
+                            break;
+                        }
+                    }
+                    
+                    if (targetCat && targetIdx !== -1) {
+                        setActiveCategory(targetCat);
+                        setActiveIndex(targetIdx);
+                    }
+                }
             } catch (err) {
                 console.error("Error loading assets from Firebase:", err);
                 setAssetsReady(true);
@@ -123,7 +154,6 @@ const TryOn = () => {
         } else {
             setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
         }
-        setActiveIndex(0);
     }, [activeCategory]);
 
 
