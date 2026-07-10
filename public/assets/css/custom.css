@@ -2871,3 +2871,260 @@ html {
     font-family: var(--font-body);
 }
 
+.marquee-item strong {
+    font-weight: 700;
+}
+
+/* ==========================================
+   NEW PREMIUM JEWELRY CARD UI
+   ========================================== */
+.luxury-product-card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.01);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    height: 100%;
+}
+
+.luxury-product-card:hover,
+.luxury-product-card.active {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Image Container */
+.card-image-container {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.15; /* Sizing to fit vertical portrait like screenshot */
+    background-color: #faf9f6;
+    margin-bottom: 15px;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-product-card:hover .card-image {
+    transform: scale(1.06);
+}
+
+/* Badges and Wishlist on Image */
+.card-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ffffff;
+    color: #dfaa43;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 20px;
+    z-index: 5;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-wishlist-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-wishlist-button:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+.card-wishlist-button svg {
+    transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+.card-wishlist-button:hover svg {
+    transform: scale(1.1);
+}
+
+/* Hover Action Buttons Overlay */
+.card-hover-actions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15); /* Very light dark overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 4;
+}
+
+.luxury-product-card:hover .card-hover-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hover-action-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0d0d0d;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.9);
+}
+
+.luxury-product-card:hover .hover-action-btn {
+    transform: scale(1);
+}
+
+.hover-action-btn:hover {
+    background: #dfaa43;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Info Area */
+.card-info-container {
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.stars-gold {
+    color: #dfaa43;
+    font-size: 11px;
+    display: inline-flex;
+    gap: 2px;
+}
+
+.rating-value {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.card-title-text {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin: 0 0 14px 0;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.luxury-product-card:hover .card-title-text,
+.luxury-product-card.active .card-title-text {
+    color: #dfaa43;
+}
+
+/* Bottom Row */
+.card-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+.card-price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.price-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #dfaa43;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+}
+
+.price-value-amount {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1a202c;
+    line-height: 1;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.price-value-amount::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    height: 3px;
+    background-color: #dfaa43;
+    border-radius: 2px;
+}
+
+.card-arrow-cta {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #f7fafc;
+    color: #4a5568;
+    border: 1px solid #edf2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.card-arrow-cta:hover,
+.luxury-product-card:hover .card-arrow-cta,
+.luxury-product-card.active .card-arrow-cta {
+    background-color: #dfaa43;
+    color: #ffffff;
+    border-color: #dfaa43;
+    box-shadow: 0 4px 12px rgba(223, 170, 67, 0.35);
+}
+
