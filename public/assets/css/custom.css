@@ -2321,7 +2321,7 @@ section {
 #premium-hero {
     position: relative;
     overflow: hidden;
-    background: #000 !important; /* Override any static image */
+    background: #dfaa43 !important; /* Override any static image */
 }
 
 .hero-video-wrapper {
