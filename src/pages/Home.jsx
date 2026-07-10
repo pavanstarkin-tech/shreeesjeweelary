@@ -469,7 +469,8 @@ const Home = () => {
 
 
             {/* == Cinematic Hero Section Start == */}
-            <section id="premium-hero">
+            <div style={{ backgroundColor: '#dfaa43' }}>
+                <section id="premium-hero">
                 <div className="hero-video-wrapper">
                     <iframe 
                         src="https://www.youtube.com/embed/BSK1CqgJNaU?autoplay=1&mute=1&loop=1&playlist=BSK1CqgJNaU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3&fs=0"
@@ -545,7 +546,8 @@ const Home = () => {
                     <span className="scroll-indicator-text">scroll</span>
                     <div className="scroll-indicator-line"></div>
                 </div>
-            </section>
+                </section>
+            </div>
             {/* == Premium Hero Section End == */}
 
             {/* == Live Rate Marquee Strip == */}
@@ -554,7 +556,6 @@ const Home = () => {
                     <div className="marquee-track">
                         {[...Array(8)].map((_, i) => (
                             <span key={i} className="marquee-item">
-                                <span style={{ marginRight: '8px' }}>📈</span>
                                 <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
                             </span>
                         ))}
@@ -562,7 +563,6 @@ const Home = () => {
                     <div className="marquee-track" aria-hidden="true">
                         {[...Array(8)].map((_, i) => (
                             <span key={`dup-${i}`} className="marquee-item">
-                                <span style={{ marginRight: '8px' }}>📈</span>
                                 <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
                             </span>
                         ))}
