@@ -3441,7 +3441,7 @@ html {
 
 .step-btn-item .step-text {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     font-weight: 600;
     color: #4a5568;
     transition: all 0.3s ease;
@@ -3520,13 +3520,16 @@ html {
 }
 
 .journey-step-desc {
-    font-size: 1.15rem;
+    font-family: var(--font-body);
+    font-size: 1.4rem;
     color: #4a5568;
-    line-height: 1.65;
+    line-height: 1.7;
     margin-bottom: 24px;
 }
 
 .journey-step-quote {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
     border-left: 3px solid #dfaa43;
     padding-left: 20px;
     margin: 0 0 28px 0;
