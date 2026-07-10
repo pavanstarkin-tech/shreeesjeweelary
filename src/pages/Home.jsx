@@ -1136,14 +1136,15 @@ const Home = () => {
                             <div className="contact-info-card">
                                 <h3 className="contact-card-title">Showroom Details</h3>
                                 
-                                <div className="info-item">
+                                <div className="info-item" style={{ cursor: 'pointer' }} onClick={() => window.open("https://maps.app.goo.gl/kLieX7FFsC7Z2rFT7", "_blank")}>
                                     <div className="info-icon">
                                         <MapPin size={18} />
                                     </div>
                                     <div className="info-text">
                                         <h4>Address</h4>
                                         <p>Shree Satyanarayan Jewellers</p>
-                                        <p>Main Market, Sector 1, City Center, 560001</p>
+                                        <p>Badabazar, Sambalpur, Odisha 768001</p>
+                                        <small style={{ color: '#dfaa43', fontWeight: 600 }}>Click to Open Google Maps ↗</small>
                                     </div>
                                 </div>
 
@@ -1183,14 +1184,13 @@ const Home = () => {
                                 </div>
 
                                 {/* Google Maps Iframe */}
-                                <div className="map-iframe-wrap">
+                                <div className="map-iframe-wrap" style={{ cursor: 'pointer' }} onClick={() => window.open("https://maps.app.goo.gl/kLieX7FFsC7Z2rFT7", "_blank")}>
                                     <iframe 
                                         title="Showroom Location"
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9264426574766!2d77.5920253!3d12.9764508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1672c1012c5f%3A0xf6c53d1000000000!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.012543852885!2d83.6156049!3d21.3329654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a213da05e46c509%3A0x72a0f8bfdf5aa43!2sShree%20Satyanarayan%20Jewellers!5e0!3m2!1sen!2sin!4v1783693396460!5m2!1sen!2sin" 
                                         width="100%" 
                                         height="220" 
-                                        style={{ border: 0 }} 
-                                        allowFullScreen="" 
+                                        style={{ border: 0, pointerEvents: 'none' }} 
                                         loading="lazy"
                                     ></iframe>
                                 </div>
