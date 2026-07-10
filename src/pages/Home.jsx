@@ -188,6 +188,80 @@ export const ProductCard = ({ product, category, size = "" }) => {
     );
 };
 
+// Reusable Bestseller Product Card Component
+export const BestsellerProductCard = ({ product }) => {
+    const [wishlisted, setWishlisted] = useState(false);
+    const { addToCart } = useCart();
+    const navigate = useNavigate();
+
+    const handleWishlistClick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setWishlisted(!wishlisted);
+    };
+
+    const handleTryOn = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigate('/try-on', { state: { productId: product.id } });
+    };
+
+    // Calculate a mock sold count based on product id or orderCount to look realistic
+    const soldCount = product.orderCount && product.orderCount > 0
+        ? `${product.orderCount * 5}+ SOLD` 
+        : `${((product.id % 5) + 2) * 100}+ SOLD`;
+
+    return (
+        <div className="bestseller-product-card">
+            <div className="bestseller-img-wrap">
+                <span className="bestseller-badge-hot">HOT</span>
+                
+                <button className="bestseller-wishlist-btn" onClick={handleWishlistClick}>
+                    <Heart size={14} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "rgba(255,255,255,0.6)" }} />
+                </button>
+                
+                <img 
+                    src={product.image || product.images?.showcase} 
+                    alt={product.name} 
+                    className="bestseller-img" 
+                />
+            </div>
+            
+            <div className="bestseller-info">
+                <div className="bestseller-rating-row">
+                    <span className="bestseller-stars">
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                    </span>
+                    <span className="bestseller-sold-text">{soldCount}</span>
+                </div>
+                
+                <h3 className="bestseller-title" title={product.name}>{product.name}</h3>
+                <span className="bestseller-category">{product.category}</span>
+                
+                <div className="bestseller-bottom">
+                    <div className="bestseller-price-section">
+                        <span className="bestseller-price-label">STARTING FROM</span>
+                        <span className="bestseller-price-val">
+                            {typeof product.price === 'number' ? "₹" + product.price.toLocaleString('en-IN') : product.price}
+                        </span>
+                    </div>
+                    
+                    <button 
+                        onClick={handleTryOn}
+                        className="bestseller-cta-btn"
+                    >
+                        <ArrowUpRight size={14} />
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 const Home = () => {
     const { settings } = useSettings();
     const [isLoading, setIsLoading] = useState(true);
