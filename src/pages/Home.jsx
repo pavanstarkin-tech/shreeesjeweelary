@@ -1100,7 +1100,7 @@ const Home = () => {
                                 <iframe 
                                     src="https://www.google.com/maps/embed?pb=!4v1783693396460!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzIyYTY5OEFF!2m2!1d21.33296538528859!2d83.61560490438532!3f56.14!4f-15.39!5f0.4000000000000002" 
                                     width="100%" 
-                                    height="600" 
+                                    height="100%" 
                                     style={{ border: 0 }} 
                                     allowFullScreen="" 
                                     loading="lazy" 
