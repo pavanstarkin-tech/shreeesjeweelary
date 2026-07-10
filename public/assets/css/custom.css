@@ -3688,8 +3688,120 @@ html {
 .tryon-guide-tips li:last-child {
     border-bottom: none;
 }
-/ *  
- M O B I L E  
- R E S P O N S I V E N E S S  
- * /  
- 
+
+/* ==========================================
+   ULTIMATE MOBILE RESPONSIVENESS (INTERACTIVE)
+   ========================================== */
+@media (max-width: 991px) {
+    /* Navbar */
+    .premium-navbar {
+        width: 96%;
+        padding: 12px 20px;
+    }
+    .premium-navbar .navbar-logo img {
+        height: 38px;
+    }
+    .premium-navbar .navbar-links, .premium-navbar .navbar-contact {
+        display: none; /* Can be replaced with a hamburger menu later if needed */
+    }
+
+    /* Hero Section */
+    #premium-hero {
+        min-height: 100vh; /* Allow dynamic viewport height */
+        padding-top: 100px; /* Space for navbar */
+    }
+    #premium-hero .hero-logo {
+        height: 100px;
+    }
+    #premium-hero .hero-title {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        white-space: normal; /* Let it wrap on smaller screens */
+    }
+    #premium-hero .hero-subtitle {
+        font-size: 1.2rem;
+        padding: 0 15px;
+    }
+
+    /* Stats Row */
+    .hero-stats-row .row {
+        flex-wrap: wrap;
+    }
+    .stat-card {
+        padding: 10px 5px;
+    }
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    /* Category Grid & Tabs */
+    .category-tabs-wrapper {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        justify-content: flex-start;
+        padding: 10px 15px 15px 15px;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        scroll-snap-type: x mandatory;
+    }
+    .category-tabs-wrapper::-webkit-scrollbar {
+        height: 4px;
+        display: none; /* Hide scrollbar for cleaner look, but keep functionality */
+    }
+    .category-tab-btn {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        padding: 10px 22px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    
+    .section-title-mockup h2 {
+        font-size: 2.2rem;
+    }
+    
+    /* Product Cards */
+    .mockup-product-card {
+        height: 340px; /* Shorter cards on mobile */
+    }
+
+    /* Footer */
+    .footer-col {
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    .footer-col-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .footer-links-list li {
+        justify-content: center;
+    }
+    .footer-social-links {
+        justify-content: center;
+    }
+    
+    /* Live Rate Marquee */
+    .live-rate-marquee-strip {
+        padding: 8px 0;
+    }
+    .marquee-item span {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Further scaling for very small screens */
+    #premium-hero .hero-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+    .mockup-product-card {
+        height: 380px; /* Give a bit more height on very narrow screens so image doesn't squish */
+    }
+    .fab-whatsapp, .fab-tryon, .scrolltotop {
+        transform: scale(0.85); /* Smaller FABs */
+    }
+    .fab-whatsapp { right: 20px; bottom: 20px; }
+    .fab-tryon { right: 20px; bottom: 85px; padding: 10px 20px; }
+    .scrolltotop { left: 20px; bottom: 20px; }
+}
