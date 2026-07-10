@@ -613,42 +613,50 @@ section {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 15px;
     margin-bottom: var(--space-lg);
-    background: rgba(0,0,0,0.02);
-    padding: 8px;
-    border-radius: var(--radius-xl);
+    background: transparent;
+    padding: 0;
     width: fit-content;
     margin-left: auto;
     margin-right: auto;
 }
 .bg-luxury-dark .category-tabs-wrapper {
-    background: rgba(255,255,255,0.02);
+    background: transparent;
 }
 
 .category-tab-btn {
-    background-color: transparent;
-    color: var(--clr-gray-text);
-    border: none;
-    border-radius: var(--radius-xl);
-    padding: 10px 24px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    background-color: #ffffff;
+    color: #4a5568;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: var(--transition-fast);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
 }
 .category-tab-btn:hover {
-    color: var(--clr-black);
+    border-color: #dfaa43;
+    color: #dfaa43;
+}
+.bg-luxury-dark .category-tab-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .bg-luxury-dark .category-tab-btn:hover {
-    color: var(--clr-white);
+    border-color: #dfaa43;
+    color: #dfaa43;
 }
 
 .category-tab-btn.active {
-    background-color: var(--clr-gold-theme);
+    background-color: #dfaa43 !important;
     color: var(--clr-white) !important;
-    box-shadow: var(--shadow-gold);
+    border-color: #dfaa43 !important;
+    box-shadow: 0 4px 12px rgba(223, 170, 67, 0.3);
 }
 
 /* Luxury Product Card */
