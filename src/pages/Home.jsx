@@ -206,6 +206,13 @@ export const BestsellerProductCard = ({ product }) => {
         navigate('/try-on', { state: { productId: product.id } });
     };
 
+    const handleAddToCart = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addToCart(product, 1);
+        alert(`Added ${product.name} to cart!`);
+    };
+
     // Calculate a mock sold count based on product id or orderCount to look realistic
     const soldCount = product.orderCount && product.orderCount > 0
         ? `${product.orderCount * 5}+ SOLD` 
@@ -225,6 +232,23 @@ export const BestsellerProductCard = ({ product }) => {
                     alt={product.name} 
                     className="bestseller-img" 
                 />
+
+                <div className="bestseller-hover-actions">
+                    <button 
+                        className="bestseller-hover-action-btn" 
+                        title="Add to Cart" 
+                        onClick={handleAddToCart}
+                    >
+                        <i className="fa fa-shopping-bag"></i>
+                    </button>
+                    <button 
+                        className="bestseller-hover-action-btn" 
+                        title="Virtual Try On" 
+                        onClick={handleTryOn}
+                    >
+                        <i className="fa fa-eye"></i>
+                    </button>
+                </div>
             </div>
             
             <div className="bestseller-info">
