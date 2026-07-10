@@ -27,6 +27,16 @@ const TryOn = () => {
     const [activeCategory, setActiveCategory] = useState('bangle');
     const [activeIndex, setActiveIndex] = useState(0);
     const [adjustments, setAdjustments] = useState({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
+    const [showGuide, setShowGuide] = useState(true);
+    const guideTimerRef = useRef(null);
+
+    const categoryGuides = {
+        bangle:   { img: '/assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
+        ring:     { img: '/assets/img/tryon-guides/guide_ring.png',     title: 'Ring Try-On',        tips: ['Hold your hand open toward camera', 'Spread fingers gently', 'Keep hand still & steady'] },
+        necklace: { img: '/assets/img/tryon-guides/guide_necklace.png', title: 'Necklace Try-On',    tips: ['Stand slightly back from camera', 'Show full neck & collarbone', 'Face camera straight on'] },
+        earring:  { img: '/assets/img/tryon-guides/guide_earring.png',  title: 'Earrings Try-On',    tips: ['Face camera directly', 'Keep both ears visible', 'Tilt head slightly for best fit'] },
+        forehead: { img: '/assets/img/tryon-guides/guide_forehead.png', title: 'Maang Tikka Try-On', tips: ['Face camera directly', 'Part hair to reveal forehead', 'Keep head straight & still'] },
+    };
 
     const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
     const [assetsReady, setAssetsReady] = useState(false);
