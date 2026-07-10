@@ -2406,6 +2406,11 @@ html {
     scroll-behavior: smooth;
 }
 
+.custom-fluid-container {
+    width: 85%;
+    margin: 0 auto;
+}
+
 /* ==========================================
    MOBILE RESPONSIVENESS (Max Width: 991px)
    ========================================== */
