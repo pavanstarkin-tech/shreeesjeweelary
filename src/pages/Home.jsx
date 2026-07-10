@@ -502,6 +502,42 @@ const Home = () => {
         }
     ];
 
+    // Customization Services Stepper Data
+    const customizationSteps = [
+        {
+            id: 1,
+            title: "Share Your Vision",
+            desc: "Tell us about your dream jewelry piece - style, occasion, and preferences. We love hearing your stories and inspirations.",
+            highlight: "Your journey begins with a conversation. Whether you have a detailed sketch or just a vague idea, our designers will work with you to capture the essence of what you want to create.",
+            icon: <Sparkles size={22} style={{ color: '#dfaa43' }} />,
+            badge: "Expert Guidance Throughout"
+        },
+        {
+            id: 2,
+            title: "Design Consultation",
+            desc: "Collaborate with our master artisans who will create 3D CAD renders or hand-drawn sketches to visualize your dream piece.",
+            highlight: "See your ideas take shape with advanced digital previews. Adjust dimensions, gem configurations, and weight to perfection.",
+            icon: <Compass size={22} style={{ color: '#dfaa43' }} />,
+            badge: "Interactive 3D Preview Models"
+        },
+        {
+            id: 3,
+            title: "Crafting Process",
+            desc: "Our highly skilled veteran goldsmiths hand-set every diamond and polish the metal with timeless heritage techniques.",
+            highlight: "Every step is undertaken with high-precision craftsmanship. We select ethically sourced gems of optimal cut, color, and clarity.",
+            icon: <Wrench size={22} style={{ color: '#dfaa43' }} />,
+            badge: "BIS 916 Hallmarked Excellence"
+        },
+        {
+            id: 4,
+            title: "Final Delivery",
+            desc: "Receive your bespoke jewelry masterpiece in our signature luxury gift packaging, complete with grading certificates.",
+            highlight: "A timeless creation delivered securely to your doorstep with insured transport and a lifetime warranty certificate.",
+            icon: <Award size={22} style={{ color: '#dfaa43' }} />,
+            badge: "Secure Insured Free Delivery"
+        }
+    ];
+
     // Testimonial Data
     const testimonials = [
         {
