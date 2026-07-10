@@ -1183,12 +1183,13 @@ const Home = () => {
                                 <div className="map-iframe-wrap">
                                     <iframe 
                                         title="Showroom Location"
-                                        src="https://maps.app.goo.gl/kLieX7FFsC7Z2rFT7" 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3716.4448035005958!2d83.61302221118977!3d21.332943477179082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a214a950f4986a7%3A0x303d1394f1210369!2sShree%20Satyanarayan%20Jewellers!5e0!3m2!1sen!2sin!4v1783693819011!5m2!1sen!2sin" 
                                         width="100%" 
                                         height="220" 
                                         style={{ border: 0 }} 
                                         allowFullScreen="" 
                                         loading="lazy"
+                                        referrerPolicy="strict-origin-when-cross-origin"
                                     ></iframe>
                                 </div>
                             </div>
