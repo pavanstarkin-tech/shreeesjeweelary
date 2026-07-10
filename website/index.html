@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shree Satyanarayan Jewellers - Exquisite Gold Jewelry | Traditional &amp; Contemporary Designs</title>
+    <meta name="description" content="Discover luxurious gold jewelry at Shree Satyanarayan Jewellers. Premium bangles, traditional designs, and contemporary pieces with live gold rates. Expert craftsmanship for life's precious moments.">
+    <meta name="keywords" content="gold jewelry, bangles, traditional jewelry, contemporary designs, Shree Satyanarayan Jewellers, luxury jewelry, gold bangles, Indian jewelry">
+    <meta name="author" content="Shree Satyanarayan Jewellers" />
+    <link rel="canonical" href="https://swarna-alankar.lovable.app" />
+
+    <!-- Anti-caching tags -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta property="og:title" content="Shree Satyanarayan Jewellers - Exquisite Gold Jewelry | Traditional & Contemporary Designs" />
+    <meta property="og:description" content="Discover luxurious gold jewelry at Shree Satyanarayan Jewellers. Premium bangles, traditional designs, and contemporary pieces with live gold rates." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swarna-alankar.lovable.app" />
+    <meta property="og:image" content="https://i.ibb.co/SXQPyCJC/banner.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shree Satyanarayan Jewellers - Exquisite Gold Jewelry" />
+    <meta name="twitter:description" content="Luxury gold jewelry with traditional and contemporary designs" />
+    <meta name="twitter:image" content="https://i.ibb.co/SXQPyCJC/banner.jpg" />
+    <link rel="icon" type="image/png" href="https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png">
+  <script type="module" crossorigin src="/assets/index-C53E8eTT.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CGb06pH8.css">
+</head>
+
+  <body>
+    <div id="root"></div>
+  
+
+<script>
+  window.__uploadToCloudinary = async (file, setter) => {
+    if (!file) return setter(null);
+    
+    // Temporarily set the file so it shows locally via createObjectURL while uploading
+    setter(file);
+    
+    // Create an overlay to show uploading status
+    const toast = document.createElement('div');
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.background = '#d4af37';
+    toast.style.color = 'black';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '9999999';
+    toast.style.fontWeight = 'bold';
+    toast.innerText = 'Uploading to Cloudinary...';
+    document.body.appendChild(toast);
+
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("upload_preset", "ml_default");
+      fd.append("cloud_name", "dtaqlfxzx");
+
+      const res = await fetch("https://api.cloudinary.com/v1_1/dtaqlfxzx/image/upload", {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json();
+      
+      if (data.secure_url) {
+        // Update the state with the live URL!
+        setter(data.secure_url);
+        toast.innerText = 'Upload Complete! ✅';
+        toast.style.background = '#4CAF50';
+        toast.style.color = 'white';
+      } else {
+        throw new Error('Upload failed');
+      }
+    } catch (e) {
+      console.error(e);
+      toast.innerText = 'Upload Failed ❌';
+      toast.style.background = '#f44336';
+      toast.style.color = 'white';
+    }
+
+    setTimeout(() => {
+      if(toast.parentNode) document.body.removeChild(toast);
+    }, 3000);
+  };
+</script>
