@@ -1166,18 +1166,6 @@ const Home = () => {
                                     </div>
                                 </div>
 
-                                {/* Store Hours Box */}
-                                <div className="store-hours-box">
-                                    <h4>Showroom Hours</h4>
-                                    <div className="hours-row">
-                                        <span>Monday - Saturday</span>
-                                        <span>10:30 AM - 8:30 PM</span>
-                                    </div>
-                                    <div className="hours-row">
-                                        <span>Sunday</span>
-                                        <span>11:00 AM - 6:00 PM</span>
-                                    </div>
-                                </div>
 
                                 {/* Google Maps Iframe */}
                                 <div className="map-iframe-wrap">
@@ -1253,6 +1241,19 @@ const Home = () => {
                                         <Send size={14} /> Submit Inquiry
                                     </button>
                                 </form>
+
+                                {/* Store Hours Box */}
+                                <div className="store-hours-box">
+                                    <h4>Showroom Hours</h4>
+                                    <div className="hours-row">
+                                        <span>Monday - Saturday</span>
+                                        <span>10:30 AM - 8:30 PM</span>
+                                    </div>
+                                    <div className="hours-row">
+                                        <span>Sunday</span>
+                                        <span>11:00 AM - 6:00 PM</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
