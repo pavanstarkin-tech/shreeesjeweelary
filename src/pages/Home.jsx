@@ -717,7 +717,7 @@ const Home = () => {
 
             {/* Redesigned 1: Our Collections Category Grid */}
             <section id="category-grid-section" className="bg-cream-gradient">
-                <div className="container-fluid" style={{ width: '80%', margin: '0 auto' }}>
+                <div className="container-fluid custom-fluid-container">
                     {/* Section Header */}
                     <div className="row">
                         <div className="col-lg-12 text-center">
@@ -1029,7 +1029,7 @@ const Home = () => {
 
             {/* Redesigned 4: New Arrivals (5 Per Row Layout) */}
             <section id="new-arrivals-section" className="bg-cream-gradient">
-                <div className="container-fluid" style={{ width: '90%', margin: '0 auto' }}>
+                <div className="container-fluid custom-fluid-container">
                     <div className="row">
                         <div className="col-lg-12 text-center">
                             <div className="section-title-mockup">
