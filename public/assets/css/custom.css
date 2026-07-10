@@ -3597,7 +3597,7 @@ html {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -44%) scale(0.95);
+    transform: translate(-50%, calc(-44% - 40px)) scale(0.95);
     width: 500px;
     max-width: 92vw;
     background: rgba(8, 8, 12, 0.93);
@@ -3615,7 +3615,7 @@ html {
 
 .tryon-guide-popup.visible {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, calc(-50% - 40px)) scale(1);
     pointer-events: all;
 }
 
@@ -3633,9 +3633,9 @@ html {
     position: absolute;
     top: 14px;
     right: 16px;
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.9);
     border: none;
-    color: #fff;
+    color: #000;
     width: 34px;
     height: 34px;
     border-radius: 50%;
