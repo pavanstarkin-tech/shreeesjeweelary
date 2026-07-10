@@ -22,6 +22,7 @@ import {
     Eye
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
+import { useSettings } from '../contexts/SettingsContext';
 
 import ringsImg from '../assets/chetogerys/rings.png';
 import necklessImg from '../assets/chetogerys/neckless.png';
@@ -222,6 +223,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
 };
 
 const Home = () => {
+    const { settings } = useSettings();
     const [isLoading, setIsLoading] = useState(true);
     const [categoryProducts, setCategoryProducts] = useState({});
     const [newArrivals, setNewArrivals] = useState([]);
@@ -545,6 +547,28 @@ const Home = () => {
                 </div>
             </section>
             {/* == Premium Hero Section End == */}
+
+            {/* == Live Rate Marquee Strip == */}
+            <div className="live-rate-marquee-strip">
+                <div className="marquee-content">
+                    <div className="marquee-track">
+                        {[...Array(8)].map((_, i) => (
+                            <span key={i} className="marquee-item">
+                                <span style={{ marginRight: '8px' }}>📈</span>
+                                <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
+                            </span>
+                        ))}
+                    </div>
+                    <div className="marquee-track" aria-hidden="true">
+                        {[...Array(8)].map((_, i) => (
+                            <span key={`dup-${i}`} className="marquee-item">
+                                <span style={{ marginRight: '8px' }}>📈</span>
+                                <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </div>
 
 
 
