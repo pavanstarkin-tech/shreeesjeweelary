@@ -970,14 +970,11 @@ const Home = () => {
                                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                                     className="journey-detail-card"
                                 >
-                                    <div className="journey-icon-wrap">
-                                        {customizationSteps[activeStep].icon}
-                                    </div>
                                     <h3 className="journey-step-title">{customizationSteps[activeStep].title}</h3>
                                     <p className="journey-step-desc">{customizationSteps[activeStep].desc}</p>
-                                    <blockquote className="journey-step-quote">
+                                    <p className="journey-step-quote">
                                         {customizationSteps[activeStep].highlight}
-                                    </blockquote>
+                                    </p>
                                     
                                     <div className="journey-step-badge-row">
                                         <CheckCircle className="journey-badge-icon" size={14} />
@@ -1186,7 +1183,7 @@ const Home = () => {
                                 <div className="map-iframe-wrap">
                                     <iframe 
                                         title="Showroom Location"
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9264426574766!2d77.5920253!3d12.9764508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1672c1012c5f%3A0xf6c53d1000000000!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                                        src="https://maps.app.goo.gl/kLieX7FFsC7Z2rFT7" 
                                         width="100%" 
                                         height="220" 
                                         style={{ border: 0 }} 
