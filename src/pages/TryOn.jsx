@@ -29,13 +29,15 @@ const TryOn = () => {
     const [adjustments, setAdjustments] = useState({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
     const [showGuide, setShowGuide] = useState(true);
     const guideTimerRef = useRef(null);
+    const guideIntervalRef = useRef(null);
+    const [guideProgress, setGuideProgress] = useState(100);
 
     const categoryGuides = {
-        bangle:   { img: '/assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
-        ring:     { img: '/assets/img/tryon-guides/guide_ring.png',     title: 'Ring Try-On',        tips: ['Hold your hand open toward camera', 'Spread fingers gently', 'Keep hand still & steady'] },
-        necklace: { img: '/assets/img/tryon-guides/guide_necklace.png', title: 'Necklace Try-On',    tips: ['Stand slightly back from camera', 'Show full neck & collarbone', 'Face camera straight on'] },
-        earring:  { img: '/assets/img/tryon-guides/guide_earring.png',  title: 'Earrings Try-On',    tips: ['Face camera directly', 'Keep both ears visible', 'Tilt head slightly for best fit'] },
-        forehead: { img: '/assets/img/tryon-guides/guide_forehead.png', title: 'Maang Tikka Try-On', tips: ['Face camera directly', 'Part hair to reveal forehead', 'Keep head straight & still'] },
+        bangle:   { img: '/assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      emoji: '💛', tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
+        ring:     { img: '/assets/img/tryon-guides/guide_ring.png',     title: 'Ring Try-On',        emoji: '💍', tips: ['Hold your hand open toward camera', 'Spread fingers gently', 'Keep hand still & steady'] },
+        necklace: { img: '/assets/img/tryon-guides/guide_necklace.png', title: 'Necklace Try-On',    emoji: '✨', tips: ['Stand slightly back from camera', 'Show full neck & collarbone', 'Face camera straight on'] },
+        earring:  { img: '/assets/img/tryon-guides/guide_earring.png',  title: 'Earrings Try-On',    emoji: '👂', tips: ['Face camera directly', 'Keep both ears visible', 'Tilt head slightly for best fit'] },
+        forehead: { img: '/assets/img/tryon-guides/guide_forehead.png', title: 'Maang Tikka Try-On', emoji: '🌟', tips: ['Face camera directly', 'Part hair to reveal forehead', 'Keep head straight & still'] },
     };
 
     const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
@@ -166,13 +168,37 @@ const TryOn = () => {
         }
     }, [activeCategory]);
 
-    // Show guide popup on category change, auto-dismiss after 5s
+    // Show guide popup on category change, auto-dismiss after 5s with countdown
     useEffect(() => {
         setShowGuide(true);
+        setGuideProgress(100);
         if (guideTimerRef.current) clearTimeout(guideTimerRef.current);
-        guideTimerRef.current = setTimeout(() => setShowGuide(false), 5000);
-        return () => clearTimeout(guideTimerRef.current);
+        if (guideIntervalRef.current) clearInterval(guideIntervalRef.current);
+
+        const DURATION = 6000;
+        const TICK = 60;
+        let elapsed = 0;
+        guideIntervalRef.current = setInterval(() => {
+            elapsed += TICK;
+            setGuideProgress(Math.max(0, 100 - (elapsed / DURATION) * 100));
+        }, TICK);
+
+        guideTimerRef.current = setTimeout(() => {
+            setShowGuide(false);
+            clearInterval(guideIntervalRef.current);
+        }, DURATION);
+
+        return () => {
+            clearTimeout(guideTimerRef.current);
+            clearInterval(guideIntervalRef.current);
+        };
     }, [activeCategory]);
+
+    const dismissGuide = () => {
+        setShowGuide(false);
+        clearTimeout(guideTimerRef.current);
+        clearInterval(guideIntervalRef.current);
+    };
 
 
     // ==========================================
@@ -582,26 +608,46 @@ const TryOn = () => {
                 </div>
             </div>
 
-            {/* Category Pose Guide Popup */}
+            {/* Category Pose Guide Popup — Interactive */}
             {categoryGuides[activeCategory] && (
                 <div className={`tryon-guide-popup ${showGuide ? 'visible' : ''}`}>
-                    <button
-                        className="tryon-guide-close"
-                        onClick={() => { setShowGuide(false); clearTimeout(guideTimerRef.current); }}
-                        aria-label="Close guide"
-                    >✕</button>
-                    <img
-                        src={categoryGuides[activeCategory].img}
-                        alt={categoryGuides[activeCategory].title}
-                        className="tryon-guide-img"
-                    />
+
+                    {/* Countdown Progress Bar */}
+                    <div className="tryon-guide-progress-track">
+                        <div className="tryon-guide-progress-bar" style={{ width: `${guideProgress}%` }} />
+                    </div>
+
+                    {/* Close Button */}
+                    <button className="tryon-guide-close" onClick={dismissGuide} aria-label="Close guide">✕</button>
+
+                    {/* Image with Emoji Badge */}
+                    <div className="tryon-guide-img-wrap">
+                        <img
+                            src={categoryGuides[activeCategory].img}
+                            alt={categoryGuides[activeCategory].title}
+                            className="tryon-guide-img"
+                        />
+                        <div className="tryon-guide-emoji-badge">
+                            {categoryGuides[activeCategory].emoji}
+                        </div>
+                    </div>
+
+                    {/* Body */}
                     <div className="tryon-guide-body">
                         <h5 className="tryon-guide-title">{categoryGuides[activeCategory].title}</h5>
+                        <p className="tryon-guide-subtitle">Position yourself correctly for best results</p>
                         <ul className="tryon-guide-tips">
                             {categoryGuides[activeCategory].tips.map((tip, i) => (
-                                <li key={i}>✦ {tip}</li>
+                                <li key={i} className="tryon-guide-tip-item" style={{ animationDelay: `${i * 0.15}s` }}>
+                                    <span className="tip-check">✓</span> {tip}
+                                </li>
                             ))}
                         </ul>
+
+                        {/* Got It CTA */}
+                        <button className="tryon-guide-cta" onClick={dismissGuide}>
+                            Got it — Start Try-On 🚀
+                        </button>
                     </div>
                 </div>
             )}
