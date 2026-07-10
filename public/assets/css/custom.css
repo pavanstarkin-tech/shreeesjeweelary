@@ -3093,16 +3093,7 @@ html {
     padding-bottom: 4px;
 }
 
-.price-value-amount::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60%;
-    height: 3px;
-    background-color: #dfaa43;
-    border-radius: 2px;
-}
+
 
 .card-arrow-cta {
     width: 44px;
