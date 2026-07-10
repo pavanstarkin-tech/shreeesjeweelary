@@ -3781,6 +3781,13 @@ html {
     }
     
     /* Product Cards */
+    .w-45-mobile {
+        width: 45% !important;
+        flex: 0 0 45% !important;
+        margin-left: 2.5%;
+        margin-right: 2.5%;
+    }
+    
     .mockup-product-card {
         height: 380px; /* Taller cards on mobile */
     }
