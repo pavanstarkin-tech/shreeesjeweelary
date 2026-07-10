@@ -3390,3 +3390,167 @@ html {
     transform: scale(1.08);
 }
 
+/* ==========================================
+   CUSTOMIZATION SERVICES SECTION
+   ========================================== */
+.customization-section {
+    background-color: #faf9f6; /* Ivory cream background */
+    padding: 90px 0;
+}
+
+.customization-container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.journey-left-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.step-buttons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step-btn-item {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 16px 24px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+}
+
+.step-btn-item .step-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #718096;
+    transition: all 0.3s ease;
+}
+
+.step-btn-item .step-text {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #4a5568;
+    transition: all 0.3s ease;
+}
+
+/* Active Step Button State */
+.step-btn-item.active {
+    background: #ffffff;
+    border-color: #dfaa43;
+    box-shadow: 0 10px 25px rgba(223, 170, 67, 0.08);
+}
+
+.step-btn-item.active .step-num {
+    background: #dfaa43;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.step-btn-item.active .step-text {
+    color: #dfaa43;
+}
+
+/* Detail Card (Right Side) */
+.journey-detail-card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 50px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+/* Necklace Silhouette Pattern in Card Background */
+.journey-detail-card::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 220px;
+    height: 220px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="%23dfaa43" stroke-width="0.3" stroke-dasharray="1,1" opacity="0.12"><path d="M10,10 C40,40 60,40 90,10 M20,20 C45,45 55,45 80,20 M30,30 C48,48 52,48 70,30 M50,45 L50,65 M47,60 L50,65 L53,60 M50,65 L50,80"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.journey-icon-wrap {
+    background: #fdfaf2;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.journey-step-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 16px 0;
+}
+
+.journey-step-desc {
+    font-size: 1.15rem;
+    color: #4a5568;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+.journey-step-quote {
+    border-left: 3px solid #dfaa43;
+    padding-left: 20px;
+    margin: 0 0 28px 0;
+    font-style: italic;
+    color: #718096;
+    line-height: 1.6;
+}
+
+.journey-step-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.journey-badge-icon {
+    color: #dfaa43;
+}
+
+.journey-badge-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: #dfaa43;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
