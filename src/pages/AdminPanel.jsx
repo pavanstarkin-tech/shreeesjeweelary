@@ -639,11 +639,8 @@ export default function AdminPanel() {
                             <input type="file" accept="image/*" style={{ display: 'none' }} id="showcase-file" onChange={(e) => handleFileChange(e.target.files[0], 'showcase')} required={!editingProductId} />
                             <label htmlFor="showcase-file" style={{ background: '#1a1a1a', color: '#dfaa43', border: 'none', borderRadius: '8px', padding: '9px 20px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', display: 'inline-block' }}>{showcasePreview ? 'Change Image' : '+ Choose File'}</label>
                           </div>
-                          {/* Live Prompt Box */}
-                          <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
-                            <p style={{ fontSize: '2.1rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Showcase Prompt</p>
-                            <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.85)', margin: '0 0 14px', lineHeight: 1.7 }}>{showcasePrompt}</p>
-                            <button type="button" onClick={() => copyPrompt(showcasePrompt, 'showcase')} style={{ background: copiedShowcase ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '9px 14px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedShowcase ? 'Copied!' : 'Copy Prompt'}</button>
+                          <div style={{ marginTop: '12px' }}>
+                            <button type="button" onClick={() => copyPrompt(showcasePrompt, 'showcase')} style={{ background: copiedShowcase ? '#22c55e' : '#1a1a1a', border: 'none', borderRadius: '8px', padding: '9px 14px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', color: copiedShowcase ? '#1a1a1a' : '#dfaa43', transition: 'background 0.3s, color 0.3s', width: '100%' }}>{copiedShowcase ? 'Copied!' : 'Copy Showcase AI Prompt'}</button>
                           </div>
                         </div>
 
@@ -658,11 +655,8 @@ export default function AdminPanel() {
                             <input type="file" accept="image/*" style={{ display: 'none' }} id="tryon-file" onChange={(e) => handleFileChange(e.target.files[0], 'tryon')} required={!editingProductId} />
                             <label htmlFor="tryon-file" style={{ background: '#1a1a1a', color: '#dfaa43', border: 'none', borderRadius: '8px', padding: '9px 20px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', display: 'inline-block' }}>{tryonPreview ? 'Change Image' : '+ Choose File'}</label>
                           </div>
-                          {/* Live Prompt Box */}
-                          <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
-                            <p style={{ fontSize: '2.1rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Try-On Prompt</p>
-                            <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.85)', margin: '0 0 14px', lineHeight: 1.7 }}>{tryonPrompt}</p>
-                            <button type="button" onClick={() => copyPrompt(tryonPrompt, 'tryon')} style={{ background: copiedTryon ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '9px 14px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedTryon ? 'Copied!' : 'Copy Prompt'}</button>
+                          <div style={{ marginTop: '12px' }}>
+                            <button type="button" onClick={() => copyPrompt(tryonPrompt, 'tryon')} style={{ background: copiedTryon ? '#22c55e' : '#1a1a1a', border: 'none', borderRadius: '8px', padding: '9px 14px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', color: copiedTryon ? '#1a1a1a' : '#dfaa43', transition: 'background 0.3s, color 0.3s', width: '100%' }}>{copiedTryon ? 'Copied!' : 'Copy Try-On AI Prompt'}</button>
                           </div>
                         </div>
 
