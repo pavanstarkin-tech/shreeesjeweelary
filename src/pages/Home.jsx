@@ -1113,7 +1113,129 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* ===== CUSTOMER TESTIMONIALS SECTION ===== */}
+            <section className="testimonials-section">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-lg-12 text-center mb-5">
+                            <div className="section-title-mockup">
+                                <h2>What Our Customers Say</h2>
+                                <div className="diamond-divider">
+                                    <span className="divider-line"></span>
+                                    <Sparkles className="divider-icon" size={12} />
+                                    <span className="divider-line"></span>
+                                </div>
+                                <p className="subtitle-gray">Thousands of families have trusted us with their most precious moments. Here's what they have to say.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row g-4">
+                        {[
+                            {
+                                name: "Priya Mahapatra",
+                                location: "Sambalpur, Odisha",
+                                rating: 5,
+                                avatar: "P",
+                                color: "#dfaa43",
+                                review: "I purchased my wedding necklace set from Shree Satyanarayan Jewellers and it was beyond beautiful. The craftsmanship is exceptional and the staff made the whole experience so special. Highly recommend for any occasion!",
+                                occasion: "Wedding Collection",
+                                date: "March 2025"
+                            },
+                            {
+                                name: "Ramesh Sahu",
+                                location: "Rourkela, Odisha",
+                                rating: 5,
+                                avatar: "R",
+                                color: "#b8860b",
+                                review: "Got my wife's anniversary gift — a gorgeous diamond bangle — from here. The quality is top-notch and the BIS hallmarking gives complete peace of mind. The virtual try-on feature is brilliant!",
+                                occasion: "Anniversary Gift",
+                                date: "January 2025"
+                            },
+                            {
+                                name: "Sujata Devi",
+                                location: "Bhubaneswar, Odisha",
+                                rating: 5,
+                                avatar: "S",
+                                color: "#cd853f",
+                                review: "The custom design consultation was a phenomenal experience. They understood exactly what I had in mind and delivered a necklace that looks like it came out of a royal treasury. Pure artistry!",
+                                occasion: "Custom Design",
+                                date: "February 2025"
+                            },
+                            {
+                                name: "Anil Kumar Patel",
+                                location: "Jharsuguda, Odisha",
+                                rating: 5,
+                                avatar: "A",
+                                color: "#8B7355",
+                                review: "Been a customer for over 10 years now. Every piece I've bought here has stood the test of time. This is our family's go-to jeweller — trusted, transparent, and absolutely premium.",
+                                occasion: "Loyal Customer",
+                                date: "December 2024"
+                            },
+                        ].map((t, i) => (
+                            <div key={i} className="col-lg-6 col-xl-3">
+                                <motion.div
+                                    className="testimonial-card"
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                                    whileHover={{ y: -6 }}
+                                >
+                                    <div className="testimonial-quote-icon">"</div>
+                                    <p className="testimonial-review-text">{t.review}</p>
+                                    <div className="testimonial-stars">
+                                        {Array.from({ length: t.rating }).map((_, si) => (
+                                            <Star key={si} size={14} fill="#dfaa43" color="#dfaa43" />
+                                        ))}
+                                    </div>
+                                    <div className="testimonial-divider" />
+                                    <div className="testimonial-author-row">
+                                        <div className="testimonial-avatar" style={{ background: t.color }}>
+                                            {t.avatar}
+                                        </div>
+                                        <div className="testimonial-author-info">
+                                            <span className="testimonial-name">{t.name}</span>
+                                            <span className="testimonial-location">{t.location}</span>
+                                        </div>
+                                    </div>
+                                    <div className="testimonial-badge-row">
+                                        <span className="testimonial-occasion-badge">{t.occasion}</span>
+                                        <span className="testimonial-date">{t.date}</span>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Stats Row */}
+                    <div className="row g-4 mt-4">
+                        {[
+                            { value: "15,000+", label: "Happy Families" },
+                            { value: "25+", label: "Years of Trust" },
+                            { value: "4.9★", label: "Average Rating" },
+                            { value: "100%", label: "BIS Hallmarked" },
+                        ].map((stat, i) => (
+                            <div key={i} className="col-6 col-md-3">
+                                <motion.div
+                                    className="testimonial-stat-card"
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                                >
+                                    <span className="stat-value">{stat.value}</span>
+                                    <span className="stat-label">{stat.label}</span>
+                                </motion.div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+            {/* ===== END TESTIMONIALS SECTION ===== */}
+
             {/* Redesigned 8: Get In Touch (Contact Split Layout) */}
+
             <section id="get-in-touch-section" className="bg-ivory">
                 <div className="container">
                     <div className="row">
