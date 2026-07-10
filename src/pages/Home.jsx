@@ -293,6 +293,7 @@ const Home = () => {
     const [newArrivals, setNewArrivals] = useState([]);
     const [bestSellers, setBestSellers] = useState([]);
     const [activeTab, setActiveTab] = useState("");
+    const [activeStep, setActiveStep] = useState(0);
 
     useEffect(() => {
         const fetchFirebaseData = async () => {
