@@ -1078,10 +1078,10 @@ const Home = () => {
             </section>
 
             {/* Redesigned 9: Experience Our Store (3D Virtual Tour) */}
-            <section id="virtual-tour-section" className="virtual-tour-section bg-cream-gradient">
-                <div className="container" style={{ width: '80%', margin: '0 auto' }}>
-                    <div className="row">
-                        <div className="col-lg-12 text-center mb-5">
+            <section id="virtual-tour-section" className="virtual-tour-section bg-cream-gradient p-0">
+                <div className="container-fluid p-0">
+                    <div className="row g-0">
+                        <div className="col-lg-12 text-center my-5">
                             <div className="section-title-mockup">
                                 <h2>Experience Our Store</h2>
                                 <div className="diamond-divider">
@@ -1094,13 +1094,13 @@ const Home = () => {
                         </div>
                     </div>
 
-                    <div className="row justify-content-center">
+                    <div className="row g-0 justify-content-center">
                         <div className="col-lg-12">
                             <div className="virtual-tour-iframe-wrapper">
                                 <iframe 
                                     src="https://www.google.com/maps/embed?pb=!4v1783693396460!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzIyYTY5OEFF!2m2!1d21.33296538528859!2d83.61560490438532!3f56.14!4f-15.39!5f0.4000000000000002" 
                                     width="100%" 
-                                    height="550" 
+                                    height="600" 
                                     style={{ border: 0 }} 
                                     allowFullScreen="" 
                                     loading="lazy" 
