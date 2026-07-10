@@ -308,7 +308,8 @@ const Home = () => {
                 }
 
                 // Grouped categories and new arrivals
-                const grouped = {};
+                const latest8 = [...allProducts].sort((a, b) => b.id - a.id).slice(0, 8);
+                const grouped = { "All": latest8 };
                 const arrivals = [];
                 allProducts.forEach(p => {
                     if (!grouped[p.category]) grouped[p.category] = [];
