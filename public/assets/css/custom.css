@@ -3724,27 +3724,56 @@ html {
         font-size: 1.8rem;
     }
 
-    /* Category Grid & Tabs */
-    .category-tabs-wrapper {
+    /* Category Stories (Mobile Only) */
+    .category-stories-mobile {
         flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
         justify-content: flex-start;
         padding: 10px 15px 15px 15px;
         -webkit-overflow-scrolling: touch;
-        gap: 12px;
+        gap: 20px;
         scroll-snap-type: x mandatory;
     }
-    .category-tabs-wrapper::-webkit-scrollbar {
-        height: 4px;
-        display: none; /* Hide scrollbar for cleaner look, but keep functionality */
+    .category-stories-mobile::-webkit-scrollbar {
+        display: none;
     }
-    .category-tab-btn {
+    .category-story-item {
         flex: 0 0 auto;
         scroll-snap-align: start;
-        padding: 10px 22px;
-        font-size: 13px;
-        white-space: nowrap;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+    .story-img-ring {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        padding: 3px;
+        background: transparent;
+        transition: all 0.3s ease;
+    }
+    .story-img-ring.active {
+        background: linear-gradient(45deg, #dfaa43, #f5d061);
+    }
+    .story-img-ring img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #fff; /* Inner white border like IG */
+    }
+    .story-title {
+        font-size: 11px;
+        color: #4a5568;
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+    .story-title.active {
+        font-weight: 700;
+        color: #dfaa43;
     }
     
     .section-title-mockup h2 {
