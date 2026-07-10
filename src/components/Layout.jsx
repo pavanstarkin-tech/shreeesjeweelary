@@ -249,7 +249,7 @@ const Layout = ({ children }) => {
                         </div>
 
                         {/* Column 2: Quick Links */}
-                        <div className="col-lg-2 col-md-6 col-6 footer-col">
+                        <div className="col-lg-2 col-md-6 col-12 footer-col mt-4 mt-md-0">
                             <h3 className="footer-col-title">Exquisite Links</h3>
                             <ul className="footer-links-list">
                                 <li><Link to="/">Home</Link></li>
@@ -260,7 +260,7 @@ const Layout = ({ children }) => {
                         </div>
 
                         {/* Column 3: Contact details */}
-                        <div className="col-lg-4 col-md-6 col-6 footer-col">
+                        <div className="col-lg-4 col-md-6 col-12 footer-col mt-4 mt-md-0">
                             <h3 className="footer-col-title">Showroom Location</h3>
                             <ul className="footer-links-list">
                                 <li className="d-flex text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
