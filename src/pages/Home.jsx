@@ -440,38 +440,6 @@ const Home = () => {
         return "";
     };
 
-    // Best Sellers Data
-    const bestSellers = [
-        {
-            id: 701,
-            name: "Royal Heritage Choker",
-            category: "NECKLACES & HARAALU",
-            price: "₹1,85,000",
-            image: haralu4,
-            rating: "4.9",
-            soldCount: 124
-        },
-        {
-            id: 702,
-            name: "Sleek Filigree Kada",
-            category: "GOLD BANGLES",
-            price: "₹95,000",
-            image: bangles2,
-            rating: "4.8",
-            soldCount: 86
-        },
-        {
-            id: 703,
-            name: "Diamond Floral Studs",
-            category: "EARRINGS",
-            price: "₹58,000",
-            image: earrings4,
-            rating: "4.9",
-            soldCount: 95
-        }
-    ];
-
-
 
     // New Arrivals Data (dynamically fetched from Firebase)
 
