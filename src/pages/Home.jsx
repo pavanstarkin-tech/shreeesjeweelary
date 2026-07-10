@@ -267,34 +267,72 @@ const Home = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [categoryProducts, setCategoryProducts] = useState({});
     const [newArrivals, setNewArrivals] = useState([]);
+    const [bestSellers, setBestSellers] = useState([]);
     const [activeTab, setActiveTab] = useState("");
 
     useEffect(() => {
         const fetchFirebaseData = async () => {
             setIsLoading(true);
             try {
-                const snapshot = await get(ref(db, 'catalog/data'));
-                if (snapshot.exists()) {
-                    const products = JSON.parse(snapshot.val());
-                    const grouped = {};
-                    const arrivals = [];
+                const catalogSnap = await get(ref(db, 'catalog/data'));
+                const ordersSnap = await get(ref(db, 'orders'));
+
+                let allProducts = [];
+                if (catalogSnap.exists()) {
+                    allProducts = JSON.parse(catalogSnap.val());
+                }
+
+                // Grouped categories and new arrivals
+                const grouped = {};
+                const arrivals = [];
+                allProducts.forEach(p => {
+                    if (!grouped[p.category]) grouped[p.category] = [];
+                    grouped[p.category].push(p);
                     
-                    products.forEach(p => {
-                        if (!grouped[p.category]) grouped[p.category] = [];
-                        grouped[p.category].push(p);
-                        
-                        if (p.isNewArrival) {
-                            arrivals.push({ ...p, size: ['tall', 'medium'][Math.floor(Math.random()*2)] });
+                    if (p.isNewArrival) {
+                        arrivals.push({ ...p, size: ['tall', 'medium'][Math.floor(Math.random()*2)] });
+                    }
+                });
+                
+                setCategoryProducts(grouped);
+                setNewArrivals(arrivals);
+                
+                if (Object.keys(grouped).length > 0) {
+                    setActiveTab(Object.keys(grouped)[0]);
+                }
+
+                // Determine Best Sellers
+                let bestSellersList = [];
+                if (ordersSnap.exists()) {
+                    const ordersData = ordersSnap.val();
+                    const frequency = {};
+                    Object.values(ordersData).forEach(order => {
+                        if (order.items && Array.isArray(order.items)) {
+                            order.items.forEach(item => {
+                                const pid = item.id;
+                                frequency[pid] = (frequency[pid] || 0) + (item.quantity || 1);
+                            });
                         }
                     });
-                    
-                    setCategoryProducts(grouped);
-                    setNewArrivals(arrivals);
-                    
-                    if (Object.keys(grouped).length > 0) {
-                        setActiveTab(Object.keys(grouped)[0]);
-                    }
+
+                    // Map frequency to products
+                    const sortedProducts = allProducts
+                        .map(p => ({ ...p, orderCount: frequency[p.id] || 0 }))
+                        .filter(p => p.orderCount > 0)
+                        .sort((a, b) => b.orderCount - a.orderCount);
+
+                    bestSellersList = sortedProducts;
                 }
+
+                // Fallback to latest added if no orders yet
+                if (bestSellersList.length === 0) {
+                    // Sort by ID descending (newer additions have higher IDs)
+                    const sortedByLatest = [...allProducts].sort((a, b) => b.id - a.id);
+                    bestSellersList = sortedByLatest;
+                }
+
+                setBestSellers(bestSellersList);
+
             } catch (err) {
                 console.error("Error fetching data:", err);
             } finally {
