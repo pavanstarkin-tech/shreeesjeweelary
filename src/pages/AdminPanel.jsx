@@ -230,7 +230,7 @@ export default function AdminPanel() {
             <h6 className="fw-bold m-0" style={{ color: 'var(--clr-gold-theme)', letterSpacing: '1px', textTransform: 'uppercase' }}>Admin Portal</h6>
           </div>
           
-          <div className="list-group list-group-flush border-0 mt-3 rounded-0">
+          <div className="list-group list-group-flush border-0 mt-3 rounded-0" style={{ paddingLeft: '30px' }}>
             <button 
                 className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'products' ? 'active' : ''}`}
                 onClick={() => setActiveTab('products')}
