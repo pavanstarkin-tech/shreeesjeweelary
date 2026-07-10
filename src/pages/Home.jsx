@@ -92,51 +92,14 @@ const SkeletonCard = () => {
 export const ProductCard = ({ product, category, size = "" }) => {
     const cardRef = useRef(null);
     const [wishlisted, setWishlisted] = useState(false);
+    const [isHovered, setIsHovered] = useState(false);
     const { addToCart } = useCart();
     const navigate = useNavigate();
-
-    const handleMouseMove = (e) => {
-        const card = cardRef.current;
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const xc = rect.width / 2;
-        const yc = rect.height / 2;
-        const rotateX = (yc - y) / 18; // Max ~6 degrees
-        const rotateY = (x - xc) / 18;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px) scale(1.03)`;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    };
-
-    const handleMouseLeave = () => {
-        const card = cardRef.current;
-        if (!card) return;
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)`;
-    };
-
-    const getOriginalPrice = (priceVal) => {
-        try {
-            const num = typeof priceVal === 'number' ? priceVal : parseInt(String(priceVal).replace(/[^0-9]/g, ''));
-            const original = Math.round(num * 1.15 / 1000) * 1000;
-            return "₹" + original.toLocaleString('en-IN');
-        } catch (e) {
-            return "";
-        }
-    };
 
     const handleWishlistClick = (e) => {
         e.preventDefault();
         e.stopPropagation();
         setWishlisted(!wishlisted);
-    };
-
-    const handleActionClick = (e, action) => {
-        e.preventDefault();
-        e.stopPropagation();
-        alert(`${action} triggered for: ${product.name}`);
     };
 
     const handleTryOn = (e) => {
@@ -152,73 +115,77 @@ export const ProductCard = ({ product, category, size = "" }) => {
         alert(`Added ${product.name} to cart!`);
     };
 
-    const badgeText = product.id % 3 === 0 ? "NEW" : (product.id % 3 === 1 ? "BESTSELLER" : "LIMITED");
-
     return (
         <div 
             ref={cardRef}
-            className="mockup-product-card"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+            className={`luxury-product-card ${isHovered ? 'active' : ''}`}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
         >
-            <div className="card-shimmer-glow" />
-            
-            <div className="mockup-card-img-wrap">
-                <div className="card-shine-sweep" />
+            <div className="card-image-container">
+                <span className="card-badge">NEW ARRIVAL</span>
                 
-                <span className="glass-badge-gold">{badgeText}</span>
-                
-                <button className="card-wishlist-btn-glass" onClick={handleWishlistClick}>
-                    <Heart size={16} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#fff" }} />
+                <button className="card-wishlist-button" onClick={handleWishlistClick}>
+                    <Heart size={18} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
                 </button>
                 
                 <img 
                     src={product.image || product.images?.showcase} 
                     alt={product.name} 
-                    className="mockup-card-img" 
+                    className="card-image" 
                 />
                 
-                <div className="quick-actions-overlay">
+                <div className="card-hover-actions">
                     <button 
-                        className="action-btn-circle" 
+                        className="hover-action-btn" 
+                        title="Add to Cart" 
+                        onClick={handleAddToCart}
+                    >
+                        <i className="fa fa-shopping-bag"></i>
+                    </button>
+                    <button 
+                        className="hover-action-btn" 
                         title="Virtual Try On" 
                         onClick={handleTryOn}
-                        style={{ width: 'auto', padding: '0 20px', borderRadius: '20px', fontWeight: 'bold', fontSize: '12px', gap: '6px' }}
                     >
-                        <i className="fa fa-camera"></i> Try On
+                        <i className="fa fa-eye"></i>
                     </button>
-                </div>
-                
-                <div className="mockup-card-rating-overlay" style={{ position: 'absolute', bottom: '10px', right: '15px', zIndex: 10, display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.6)', padding: '4px 8px', borderRadius: '12px' }}>
-                    <span className="rating-stars" style={{ color: '#dfaa43', fontSize: '12px', display: 'flex', alignItems: 'center' }}>
-                        <i className="fa fa-star" />
-                    </span>
-                    <span className="rating-val" style={{ color: '#fff', fontSize: '11px', fontWeight: 'bold' }}>{product.rating || "4.9"}</span>
                 </div>
             </div>
             
-            <div className="mockup-card-info" style={{ height: '25%', padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#fff' }}>
-                <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', marginBottom: '8px' }}>
-                    <h3 className="mockup-card-name" style={{ margin: 0, fontSize: '12px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%', textAlign: 'left' }}>{product.name}</h3>
+            <div className="card-info-container">
+                <div className="card-rating">
+                    <span className="stars-gold">
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                        <i className="fa fa-star" />
+                    </span>
+                    <span className="rating-value">({product.rating || "4.9"})</span>
                 </div>
                 
-                <div className="mockup-card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
-                    <div className="price-details-box" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                        <div className="price-amount-row" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                            <span className="price-amount-gold" style={{ fontSize: '18px', fontWeight: 'bold', color: '#1c1a17' }}>{typeof product.price === 'number' ? "₹" + product.price.toLocaleString('en-IN') : product.price}</span>
-                            <span className="price-original-strike" style={{ fontSize: '12px', color: '#a0aec0', textDecoration: 'line-through' }}>{getOriginalPrice(product.price)}</span>
-                        </div>
+                <h3 className="card-title-text" title={product.name}>{product.name}</h3>
+                
+                <div className="card-bottom-row">
+                    <div className="card-price-section">
+                        <span className="price-label">STARTING FROM</span>
+                        <span className="price-value-amount">
+                            {typeof product.price === 'number' ? "₹" + product.price.toLocaleString('en-IN') : product.price}
+                        </span>
                     </div>
+                    
                     <button 
-                        onClick={handleAddToCart}
-                        className="card-cta-btn-circle" 
-                        style={{ width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#cca450', borderRadius: '50%', color: '#0d0d0d', border: 'none', cursor: 'pointer' }}
+                        onClick={handleTryOn}
+                        className="card-arrow-cta"
                     >
-                        <i className="fa fa-shopping-bag"></i>
+                        <i className="fa fa-chevron-right"></i>
                     </button>
                 </div>
             </div>
         </div>
+    );
+};
     );
 };
 
