@@ -245,6 +245,21 @@ const TryOn = () => {
         }
     };
 
+    // Auto-start camera if permission was already granted (no repeated prompt)
+    useEffect(() => {
+        const checkAndAutoStart = async () => {
+            try {
+                const permissionStatus = await navigator.permissions.query({ name: 'camera' });
+                if (permissionStatus.state === 'granted') {
+                    startCamera();
+                }
+            } catch (e) {
+                // permissions API not supported in some browsers — do nothing, show button
+            }
+        };
+        checkAndAutoStart();
+    }, []);
+
 
     // ==========================================
     // Render Loop & Trigonometry
