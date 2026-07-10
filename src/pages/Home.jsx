@@ -1077,6 +1077,42 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* Redesigned 9: Experience Our Store (3D Virtual Tour) */}
+            <section id="virtual-tour-section" className="virtual-tour-section bg-cream-gradient">
+                <div className="container" style={{ width: '80%', margin: '0 auto' }}>
+                    <div className="row">
+                        <div className="col-lg-12 text-center mb-5">
+                            <div className="section-title-mockup">
+                                <h2>Experience Our Store</h2>
+                                <div className="diamond-divider">
+                                    <span className="divider-line"></span>
+                                    <Sparkles className="divider-icon" size={12} />
+                                    <span className="divider-line"></span>
+                                </div>
+                                <p className="subtitle-gray">Immerse yourself in the luxury of Shree Satyanarayan Jewellers with our interactive 3D virtual tour.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row justify-content-center">
+                        <div className="col-lg-12">
+                            <div className="virtual-tour-iframe-wrapper">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!4v1783693396460!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzIyYTY5OEFF!2m2!1d21.33296538528859!2d83.61560490438532!3f56.14!4f-15.39!5f0.4000000000000002" 
+                                    width="100%" 
+                                    height="550" 
+                                    style={{ border: 0 }} 
+                                    allowFullScreen="" 
+                                    loading="lazy" 
+                                    referrerPolicy="strict-origin-when-cross-origin"
+                                    title="Shree Satyanarayan Jewellers 3D Virtual Tour"
+                                ></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Redesigned 8: Get In Touch (Contact Split Layout) */}
             <section id="get-in-touch-section" className="bg-ivory">
                 <div className="container">
