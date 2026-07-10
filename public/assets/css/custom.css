@@ -3150,3 +3150,193 @@ html {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.carousel-dot:hover {
+    background-color: #dfaa43;
+    transform: scale(1.2);
+}
+
+.carousel-dot.active {
+    width: 28px; /* Elegant pill indicator */
+    border-radius: 5px;
+    background-color: #dfaa43; /* Theme gold-yellow */
+    box-shadow: 0 2px 8px rgba(223, 170, 67, 0.4);
+}
+
+/* Bestsellers Section and Cards */
+.bestsellers-section {
+    background-color: #ffffff; /* White background for the section as requested */
+    padding: 80px 0;
+}
+
+.bestseller-product-card {
+    background: #18110f; /* Dark chocolate brown background */
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.bestseller-product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(24, 17, 15, 0.25);
+}
+
+.bestseller-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background-color: #251c19;
+    margin-bottom: 15px;
+}
+
+.bestseller-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bestseller-product-card:hover .bestseller-img {
+    transform: scale(1.05);
+}
+
+.bestseller-badge-hot {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #dfaa43;
+    color: #18110f;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.bestseller-wishlist-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.bestseller-wishlist-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.bestseller-info {
+    display: flex;
+    flex-direction: column;
+    text-align: center; /* Centered text layout like screenshot */
+    padding: 0 5px;
+}
+
+.bestseller-rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.bestseller-stars {
+    color: #dfaa43;
+    font-size: 10px;
+    display: inline-flex;
+    gap: 2px;
+}
+
+.bestseller-sold-text {
+    color: #a0aec0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.bestseller-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bestseller-category {
+    font-size: 9px;
+    font-weight: 700;
+    color: #dfaa43;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.bestseller-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    width: 100%;
+}
+
+.bestseller-price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.bestseller-price-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #718096;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.bestseller-price-val {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.bestseller-cta-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #dfaa43;
+    color: #18110f;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.bestseller-cta-btn:hover {
+    background-color: #ffffff;
+    color: #18110f;
+    transform: scale(1.08);
+}
+
