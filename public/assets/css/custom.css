@@ -3118,3 +3118,46 @@ html {
     font-size: 14px;
     transition: all 0.3s ease;
 }
+
+.card-arrow-cta:hover,
+.luxury-product-card:hover .card-arrow-cta,
+.luxury-product-card.active .card-arrow-cta {
+    background-color: #dfaa43;
+    color: #ffffff;
+    border-color: #dfaa43;
+    box-shadow: 0 4px 12px rgba(223, 170, 67, 0.35);
+}
+
+/* Carousel Dots Navigation */
+.carousel-dots-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #cbd5e1; /* Inactive grey */
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel-dot:hover {
+    background-color: #dfaa43;
+    transform: scale(1.2);
+}
+
+.carousel-dot.active {
+    width: 28px; /* Elegant pill indicator */
+    border-radius: 5px;
+    background-color: #dfaa43; /* Theme gold-yellow */
+    box-shadow: 0 2px 8px rgba(223, 170, 67, 0.4);
+}
