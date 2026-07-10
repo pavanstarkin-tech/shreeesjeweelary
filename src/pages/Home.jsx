@@ -124,7 +124,7 @@ export const ProductCard = ({ product, category, size = "" }) => {
             onMouseLeave={() => setIsHovered(false)}
         >
             <div className="card-image-container">
-                <span className="card-badge">NEW ARRIVAL</span>
+                <span className="card-badge">{product.isNewArrival ? "NEW" : "NEW ARRIVAL"}</span>
                 
                 <button className="card-wishlist-button" onClick={handleWishlistClick}>
                     <Heart size={18} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
