@@ -265,7 +265,7 @@ const Layout = ({ children }) => {
                             <ul className="footer-links-list">
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
                                     <MapPin size={18} style={{ flexShrink: 0, color: '#fff' }} />
-                                    <span>{settings?.contact?.address || 'Main Market, Sector 1, City Center, 560001'}</span>
+                                    <span>{settings?.contact?.address || 'Infront of UCO BANK, Main Road, Bargarh, Odisha 768028'}</span>
                                 </li>
                                 <li className="d-flex gap-2 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
                                     <Phone size={18} style={{ flexShrink: 0, color: '#fff' }} />
