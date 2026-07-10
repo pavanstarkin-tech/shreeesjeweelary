@@ -3567,8 +3567,8 @@ html {
 }
 
 .virtual-tour-iframe-wrapper {
-    width: calc(100% - 40px);
-    margin: 0 20px;
+    width: calc(100% - 100px);
+    margin: 0 50px;
     height: 850px;
     border-radius: 35px;
     overflow: hidden;
