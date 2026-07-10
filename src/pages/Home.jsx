@@ -579,13 +579,13 @@ const Home = () => {
                     <div className="row">
                         <div className="col-lg-12 text-center">
                             <div className="section-title-mockup">
-                                <h2>Our Collections</h2>
+                                <h2>Our Jewelry Collections</h2>
                                 <div className="diamond-divider">
                                     <span className="divider-line"></span>
                                     <Sparkles className="divider-icon" size={12} />
                                     <span className="divider-line"></span>
                                 </div>
-                                <p className="subtitle-gray">Explore our curated collections of fine gold jewelry designed for every occasion.</p>
+                                <p className="subtitle-gray">Timeless elegance meets modern craftsmanship. Explore our curated collections of handcrafted masterpieces.</p>
                             </div>
                         </div>
                     </div>
@@ -599,7 +599,11 @@ const Home = () => {
                                         key={tab}
                                         className={`category-tab-btn ${activeTab === tab ? 'active' : ''}`}
                                         onClick={() => handleTabChange(tab)}
-                                        style={{ position: 'relative' }}
+                                        style={{ 
+                                            position: 'relative',
+                                            backgroundColor: activeTab === tab ? 'transparent' : '#ffffff',
+                                            borderColor: activeTab === tab ? '#dfaa43' : '#e2e8f0'
+                                        }}
                                     >
                                         {activeTab === tab && (
                                             <motion.div 
