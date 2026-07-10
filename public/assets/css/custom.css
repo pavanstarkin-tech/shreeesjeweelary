@@ -136,10 +136,10 @@ section {
 }
 .subtitle-gray {
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 1.52rem;
     letter-spacing: 0.05em;
     color: var(--clr-gray-text);
-    max-width: 650px;
+    max-width: 850px;
     margin: 0 auto;
 }
 .bg-luxury-dark .subtitle-gray {
