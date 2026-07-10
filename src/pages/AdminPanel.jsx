@@ -534,7 +534,7 @@ export default function AdminPanel() {
           case 'bangles': angleInstruction = 'Viewed perfectly from the side edge, NOT top-down. The bangle must look like a flat, horizontal curved line or a very thin horizontal ellipse, exactly as it appears when a wrist is held flat facing the camera.'; break;
           case 'necklaces': angleInstruction = 'Viewed perfectly straight-on from the front, resting in a natural, symmetrical U-shape curve, ready to overlay perfectly on a chest/collarbone.'; break;
           case 'earrings': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward. Include exactly TWO earrings (a matching pair) in the same image, with one occupying the left half and one occupying the right half, perfectly symmetrical.'; break;
-          case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward, perfectly symmetrical, ready to overlay on a forehead.'; break;
+          case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward. The piece must be positioned at the top center of the image, perfectly symmetrical, ready to overlay on a forehead.'; break;
           default: angleInstruction = 'Viewed straight-on from the front.';
         }
 
