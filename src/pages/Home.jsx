@@ -921,6 +921,75 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* Redesigned 5: Customization Services Stepper Section */}
+            <section id="customization-services-section" className="customization-section">
+                <div className="container" style={{ width: '80%', margin: '0 auto' }}>
+                    {/* Section Title */}
+                    <div className="row">
+                        <div className="col-lg-12 text-center mb-5">
+                            <div className="section-title-mockup">
+                                <h2>Customization Services</h2>
+                                <div className="diamond-divider">
+                                    <span className="divider-line"></span>
+                                    <Sparkles className="divider-icon" size={12} />
+                                    <span className="divider-line"></span>
+                                </div>
+                                <p className="subtitle-gray">Create personalized jewelry that reflects your unique style and celebrates your special moments</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row align-items-center g-5">
+                        {/* Left Side: Stepper Buttons */}
+                        <div className="col-lg-5">
+                            <h3 className="journey-left-title">The Journey to Your Masterpiece</h3>
+                            <div className="step-buttons-list">
+                                {customizationSteps.map((step, idx) => (
+                                    <button
+                                        key={step.id}
+                                        onClick={() => setActiveStep(idx)}
+                                        className={`step-btn-item ${activeStep === idx ? 'active' : ''}`}
+                                    >
+                                        <div className="step-num">
+                                            {step.id}
+                                        </div>
+                                        <div className="step-text">{step.title}</div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Right Side: Step Details Card */}
+                        <div className="col-lg-7">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={activeStep}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -20 }}
+                                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                    className="journey-detail-card"
+                                >
+                                    <div className="journey-icon-wrap">
+                                        {customizationSteps[activeStep].icon}
+                                    </div>
+                                    <h3 className="journey-step-title">{customizationSteps[activeStep].title}</h3>
+                                    <p className="journey-step-desc">{customizationSteps[activeStep].desc}</p>
+                                    <blockquote className="journey-step-quote">
+                                        {customizationSteps[activeStep].highlight}
+                                    </blockquote>
+                                    
+                                    <div className="journey-step-badge-row">
+                                        <CheckCircle className="journey-badge-icon" size={14} />
+                                        <span className="journey-badge-text">{customizationSteps[activeStep].badge}</span>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Redesigned 4: New Arrivals (5 Per Row Layout) */}
             <section id="new-arrivals-section" className="bg-cream-gradient">
                 <div className="container-fluid" style={{ width: '90%', margin: '0 auto' }}>
