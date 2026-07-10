@@ -477,11 +477,16 @@ export default function AdminPanel() {
             <div className="row g-3 mb-4">
               <div className="col-md-6">
                 <label className="form-label">22K Gold Rate</label>
-                <input type="number" className="form-control" value={settings.goldRate22k} onChange={e => setSettings({...settings, goldRate22k: e.target.value})} />
+                <input type="number" className="form-control" value={settings.goldRate22k || ''} onChange={e => setSettings({...settings, goldRate22k: e.target.value})} />
               </div>
               <div className="col-md-6">
                 <label className="form-label">24K Gold Rate</label>
-                <input type="number" className="form-control" value={settings.goldRate24k} onChange={e => setSettings({...settings, goldRate24k: e.target.value})} />
+                <input type="number" className="form-control" value={settings.goldRate24k || ''} onChange={e => setSettings({...settings, goldRate24k: e.target.value})} />
+              </div>
+              <div className="col-12">
+                <label className="form-label">Hero Section Marquee Text (Bottom Strip)</label>
+                <input type="text" className="form-control" placeholder="e.g. Live Gold Rate: ₹14550/gm - Silver: ₹90/gm" value={settings.marqueeText || ''} onChange={e => setSettings({...settings, marqueeText: e.target.value})} />
+                <small className="text-muted mt-1 d-block">This text will scroll infinitely at the bottom of the hero section.</small>
               </div>
             </div>
 
