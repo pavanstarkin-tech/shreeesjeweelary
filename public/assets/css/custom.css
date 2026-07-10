@@ -3775,18 +3775,13 @@ html {
         font-weight: 700;
         color: #dfaa43;
     }
-    
     .section-title-mockup h2 {
-    /* Global Container Override */
-    .custom-fluid-container {
-        width: 85%;
-        margin: 0 auto;
+        font-size: 2.2rem;
     }
-
-    @media (max-width: 991px) {
-        .custom-fluid-container {
-            width: 96%;
-        }
+    
+    .custom-fluid-container {
+        width: 96%;
+    }
         
     /* Product Cards Mobile Refinement */
     .w-45-mobile {
