@@ -528,8 +528,18 @@ export default function AdminPanel() {
       {/* ===== PREMIUM 2-STEP PRODUCT MODAL ===== */}
       {isModalOpen && (() => {
         const bodyPart = productForm.tryOnType === 'rings' ? 'finger' : productForm.tryOnType === 'bangles' ? 'wrist' : productForm.tryOnType === 'necklaces' ? 'neck/collarbone area' : productForm.tryOnType === 'earrings' ? 'ear lobe' : productForm.tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
+        let angleInstruction = '';
+        switch(productForm.tryOnType) {
+          case 'rings': angleInstruction = 'Viewed from a top-down angle, perfectly flat, showing the main face of the ring facing the camera directly, ready to be placed on a finger.'; break;
+          case 'bangles': angleInstruction = 'Viewed from a slight angle from above so the full circular shape is visible, resting flat, ready to be placed over a wrist.'; break;
+          case 'necklaces': angleInstruction = 'Viewed perfectly straight-on from the front, resting in a natural U-shape curve, perfectly symmetrical.'; break;
+          case 'earrings': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward.'; break;
+          case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward, perfectly symmetrical.'; break;
+          default: angleInstruction = 'Viewed straight-on from the front.';
+        }
+
         const showcasePrompt = `[ATTACH RAW MOBILE PHOTO WITH THIS PROMPT] Using the attached raw mobile photo of the "${productForm.name || 'jewelry piece'}", extract the exact design, metal type, and gemstones. Recreate this exact ${productForm.category || 'jewelry'} piece as a professional, high-end luxury product photograph. Place it on a pure white background. Ultra sharp, studio lighting, 8K resolution, no shadows, no reflections, centered composition. Maintain the exact intricate details of the original piece.`;
-        const tryonPrompt = `[ATTACH RAW MOBILE PHOTO WITH THIS PROMPT] Using the attached raw mobile photo of the "${productForm.name || 'jewelry piece'}", extract the exact design, metal type, and gemstones. Recreate this exact ${productForm.category || 'jewelry'} piece on a pure transparent background (PNG). The ${(productForm.tryOnType || 'jewelry').replace('_', ' ')} must be centered, cropped precisely, and positioned at the correct angle as it would appear worn on a ${bodyPart}. No model, no shadow, clean edges, AR virtual try-on ready.`;
+        const tryonPrompt = `[ATTACH RAW MOBILE PHOTO WITH THIS PROMPT] Using the attached raw mobile photo of the "${productForm.name || 'jewelry piece'}", extract the exact design, metal type, and gemstones. Recreate this exact ${productForm.category || 'jewelry'} piece on a pure transparent background (PNG). The ${(productForm.tryOnType || 'jewelry').replace('_', ' ')} must be centered and cropped precisely. CRITICAL CAMERA ANGLE: ${angleInstruction} No model, no shadow, clean edges, AR virtual try-on ready.`;
 
         const handleFileChange = (file, type) => {
           if (!file) return;
