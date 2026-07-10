@@ -531,7 +531,7 @@ export default function AdminPanel() {
         let angleInstruction = '';
         switch(productForm.tryOnType) {
           case 'rings': angleInstruction = 'Viewed straight-on from the front (NOT top-down). The ring band should be visible as a horizontal C-curve with the main gemstone facing directly at the camera, exactly as it looks when worn on a finger facing the viewer.'; break;
-          case 'bangles': angleInstruction = 'Viewed directly from the side edge (NOT top-down). It should look like a horizontal oval/curve, exactly as it appears when worn on a wrist facing the camera.'; break;
+          case 'bangles': angleInstruction = 'Viewed perfectly from the side edge, NOT top-down. The bangle must look like a flat, horizontal curved line or a very thin horizontal ellipse, exactly as it appears when a wrist is held flat facing the camera.'; break;
           case 'necklaces': angleInstruction = 'Viewed perfectly straight-on from the front, resting in a natural, symmetrical U-shape curve, ready to overlay perfectly on a chest/collarbone.'; break;
           case 'earrings': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward. Include exactly TWO earrings (a matching pair) in the same image, with one occupying the left half and one occupying the right half, perfectly symmetrical.'; break;
           case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward, perfectly symmetrical, ready to overlay on a forehead.'; break;
