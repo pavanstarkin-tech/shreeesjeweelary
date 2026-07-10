@@ -638,7 +638,7 @@ const Home = () => {
             <section 
                 id="collections-slider-section" 
                 style={{ 
-                    backgroundColor: collectionSlides[activeSlide]?.color || '#faf8f5',
+                    backgroundColor: '#ffffff',
                     transition: 'background-color 1s ease'
                 }}
             >
@@ -652,7 +652,7 @@ const Home = () => {
                                     <Sparkles className="divider-icon" size={12} style={{ color: '#dfaa43' }} />
                                     <span className="divider-line" style={{ backgroundColor: '#dfaa43', opacity: 0.3 }}></span>
                                 </div>
-                                <p className="subtitle-gray" style={{ color: '#cbd5e1' }}>Immerse yourself in our premium selections featuring artistic heritage craftsmanship.</p>
+                                <p className="subtitle-gray">Immerse yourself in our premium selections featuring artistic heritage craftsmanship.</p>
                             </div>
                         </div>
                     </div>
