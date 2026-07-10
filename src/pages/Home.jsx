@@ -1233,7 +1233,7 @@ const Home = () => {
                                 </form>
 
                                 {/* Store Hours Box */}
-                                <div className="store-hours-box">
+                                <div className="store-hours-box" style={{ marginTop: '28px' }}>
                                     <h4>Showroom Hours</h4>
                                     <div className="hours-row">
                                         <span>Monday - Saturday</span>
