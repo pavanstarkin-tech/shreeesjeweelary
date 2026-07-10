@@ -182,10 +182,10 @@ const Layout = ({ children }) => {
                         
                         {/* Mobile Menu Toggle */}
                         <button 
-                            className="mobile-menu-toggle d-lg-none"
+                            className="mobile-menu-toggle d-lg-none ms-3"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             aria-label="Toggle navigation"
-                            style={{ background: 'transparent', border: 'none', color: '#cca450', cursor: 'pointer', padding: '0' }}
+                            style={{ background: 'transparent', border: 'none', color: '#cca450', cursor: 'pointer', padding: '0', marginLeft: '16px' }}
                         >
                             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
                         </button>
