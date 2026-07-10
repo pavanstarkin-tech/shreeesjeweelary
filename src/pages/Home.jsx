@@ -857,6 +857,40 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* Redesigned 3: Our Best Sellers Section */}
+            <section id="best-sellers-section" className="bestsellers-section">
+                <div className="container" style={{ width: '80%', margin: '0 auto' }}>
+                    <div className="row">
+                        <div className="col-lg-12 text-center mb-5">
+                            <div className="section-title-mockup">
+                                <h2>Our Best Sellers</h2>
+                                <div className="diamond-divider">
+                                    <span className="divider-line"></span>
+                                    <Sparkles className="divider-icon" size={12} />
+                                    <span className="divider-line"></span>
+                                </div>
+                                <p className="subtitle-gray">Curated masterpieces that have captured the hearts of our most discerning collectors.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row justify-content-center">
+                        {isLoading ? (
+                            [...Array(3)].map((_, index) => (
+                                <div key={`skel-bs-${index}`} className="col-lg-4 col-md-6 mb-4">
+                                    <SkeletonCard />
+                                </div>
+                            ))
+                        ) : (
+                            bestSellers.slice(0, 3).map((product) => (
+                                <div key={product.id} className="col-lg-4 col-md-6 mb-4">
+                                    <BestsellerProductCard product={product} />
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </div>
+            </section>
 
             {/* Redesigned 4: New Arrivals (5 Per Row Layout) */}
             <section id="new-arrivals-section" className="bg-cream-gradient">
