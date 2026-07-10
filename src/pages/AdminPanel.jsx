@@ -604,7 +604,7 @@ export default function AdminPanel() {
                           <label style={{ fontWeight: 700, fontSize: '1rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Description</label>
                           <textarea className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '1.1rem', resize: 'none' }} rows="2" value={productForm.description} onChange={(e) => setProductForm({...productForm, description: e.target.value})} placeholder="Brief description of this product..." />
                         </div>
-                        <div className="col-12">
+                        <div className="col-12 mt-2">
                           <div
                             onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}
                             style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 18px', borderRadius: '14px', border: `2px solid ${productForm.isNewArrival ? '#dfaa43' : '#e8e8e8'}`, background: productForm.isNewArrival ? '#fffbf0' : '#fafafa', cursor: 'pointer', transition: 'all 0.25s' }}
