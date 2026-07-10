@@ -3536,6 +3536,13 @@ html {
     font-style: italic;
     color: #718096;
     line-height: 1.6;
+    quotes: none;
+}
+
+.journey-step-quote::before,
+.journey-step-quote::after {
+    content: '';
+    content: none;
 }
 
 .journey-step-badge-row {
