@@ -566,6 +566,30 @@ const TryOn = () => {
                     )}
                 </div>
             </div>
+
+            {/* Category Pose Guide Popup */}
+            {categoryGuides[activeCategory] && (
+                <div className={`tryon-guide-popup ${showGuide ? 'visible' : ''}`}>
+                    <button
+                        className="tryon-guide-close"
+                        onClick={() => { setShowGuide(false); clearTimeout(guideTimerRef.current); }}
+                        aria-label="Close guide"
+                    >✕</button>
+                    <img
+                        src={categoryGuides[activeCategory].img}
+                        alt={categoryGuides[activeCategory].title}
+                        className="tryon-guide-img"
+                    />
+                    <div className="tryon-guide-body">
+                        <h5 className="tryon-guide-title">{categoryGuides[activeCategory].title}</h5>
+                        <ul className="tryon-guide-tips">
+                            {categoryGuides[activeCategory].tips.map((tip, i) => (
+                                <li key={i}>✦ {tip}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
