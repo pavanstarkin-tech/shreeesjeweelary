@@ -263,16 +263,16 @@ const Layout = ({ children }) => {
                         <div className="col-lg-4 col-md-6 col-6 footer-col">
                             <h3 className="footer-col-title">Showroom Location</h3>
                             <ul className="footer-links-list">
-                                <li className="d-flex gap-3 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
-                                    <MapPin size={18} style={{ flexShrink: 0, color: '#fff', marginTop: '2px' }} />
+                                <li className="d-flex text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px' }}>
+                                    <MapPin size={18} style={{ flexShrink: 0, color: '#fff', marginTop: '2px', marginRight: '14px' }} />
                                     <span>{settings?.contact?.address || 'Infront of UCO BANK, Main Road, Bargarh, Odisha 768028'}</span>
                                 </li>
-                                <li className="d-flex gap-3 text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px', alignItems: 'center' }}>
-                                    <Phone size={18} style={{ flexShrink: 0, color: '#fff' }} />
+                                <li className="d-flex text-white-50" style={{ fontSize: '13.5px', marginBottom: '15px', alignItems: 'center' }}>
+                                    <Phone size={18} style={{ flexShrink: 0, color: '#fff', marginRight: '14px' }} />
                                     <span>{settings?.contact?.phone || '+91 98613 70022'}</span>
                                 </li>
-                                <li className="d-flex gap-3 text-white-50" style={{ fontSize: '13.5px', alignItems: 'center' }}>
-                                    <Mail size={18} style={{ flexShrink: 0, color: '#fff' }} />
+                                <li className="d-flex text-white-50" style={{ fontSize: '13.5px', alignItems: 'center' }}>
+                                    <Mail size={18} style={{ flexShrink: 0, color: '#fff', marginRight: '14px' }} />
                                     <span>{settings?.contact?.email || 'info@shreesatyanarayan.com'}</span>
                                 </li>
                             </ul>
