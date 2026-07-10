@@ -90,7 +90,7 @@ const SkeletonCard = () => {
 };
 
 // Reusable Luxury Product Card Component
-export const ProductCard = ({ product, category, size = "" }) => {
+export const ProductCard = ({ product, category, size = "", hideBadge = false }) => {
     const cardRef = useRef(null);
     const [wishlisted, setWishlisted] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
@@ -124,7 +124,9 @@ export const ProductCard = ({ product, category, size = "" }) => {
             onMouseLeave={() => setIsHovered(false)}
         >
             <div className="card-image-container">
-                <span className="card-badge">{product.isNewArrival ? "NEW" : "NEW ARRIVAL"}</span>
+                {!hideBadge && (
+                    <span className="card-badge">{product.isNewArrival ? "NEW" : "NEW ARRIVAL"}</span>
+                )}
                 
                 <button className="card-wishlist-button" onClick={handleWishlistClick}>
                     <Heart size={18} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
@@ -780,7 +782,7 @@ const Home = () => {
                                         transition={{ duration: 0.6, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
                                         className="col-lg-3 col-md-6 col-6 mb-4"
                                     >
-                                        <ProductCard product={product} category={activeTab} />
+                                        <ProductCard product={product} category={activeTab} hideBadge={true} />
                                     </motion.div>
                                 ))
                             )}
