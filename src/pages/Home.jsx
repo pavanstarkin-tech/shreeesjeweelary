@@ -736,7 +736,8 @@ const Home = () => {
                     {/* Category Tabs Switcher with sliding background */}
                     <div className="row mb-5">
                         <div className="col-lg-12">
-                            <div className="category-tabs-wrapper">
+                            {/* Desktop Category Tabs */}
+                            <div className="category-tabs-wrapper d-none d-lg-flex">
                                 {Object.keys(categoryProducts).map((tab) => (
                                     <button
                                         key={tab}
@@ -770,6 +771,30 @@ const Home = () => {
                                         </span>
                                     </button>
                                 ))}
+                            </div>
+
+                            {/* Mobile Category Stories (Circular) */}
+                            <div className="category-stories-mobile d-flex d-lg-none">
+                                {Object.keys(categoryProducts).map((tab) => {
+                                    const firstProduct = categoryProducts[tab][0];
+                                    const imgUrl = firstProduct?.image || firstProduct?.images?.showcase || 'https://via.placeholder.com/100';
+                                    const isActive = activeTab === tab;
+                                    
+                                    return (
+                                        <div 
+                                            key={`mob-${tab}`} 
+                                            className="category-story-item"
+                                            onClick={() => handleTabChange(tab)}
+                                        >
+                                            <div className={`story-img-ring ${isActive ? 'active' : ''}`}>
+                                                <img src={imgUrl} alt={tab} />
+                                            </div>
+                                            <span className={`story-title ${isActive ? 'active' : ''}`}>
+                                                {tab}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
