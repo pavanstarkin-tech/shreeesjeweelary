@@ -3777,15 +3777,23 @@ html {
     }
     
     .section-title-mockup h2 {
-        font-size: 2.2rem;
+    /* Global Container Override */
+    .custom-fluid-container {
+        width: 85%;
+        margin: 0 auto;
     }
-    
+
+    @media (max-width: 991px) {
+        .custom-fluid-container {
+            width: 96%;
+        }
+        
     /* Product Cards Mobile Refinement */
     .w-45-mobile {
-        width: calc(50% - 8px) !important;
-        flex: 0 0 calc(50% - 8px) !important;
-        margin-left: 4px;
-        margin-right: 4px;
+        width: calc(50% - 6px) !important;
+        flex: 0 0 calc(50% - 6px) !important;
+        margin-left: 3px;
+        margin-right: 3px;
         margin-bottom: 12px !important;
     }
     
