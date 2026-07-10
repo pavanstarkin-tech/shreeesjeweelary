@@ -525,8 +525,6 @@ export default function AdminPanel() {
       )}
       </AnimatePresence>
 
-      )}
-
       {/* ===== PREMIUM 2-STEP PRODUCT MODAL ===== */}
       {isModalOpen && (() => {
         const bodyPart = productForm.tryOnType === 'rings' ? 'finger' : productForm.tryOnType === 'bangles' ? 'wrist' : productForm.tryOnType === 'necklaces' ? 'neck/collarbone area' : productForm.tryOnType === 'earrings' ? 'ear lobe' : productForm.tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
