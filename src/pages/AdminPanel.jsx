@@ -569,7 +569,7 @@ export default function AdminPanel() {
                   {modalStep === 1 && (
                     <div style={{ animation: 'fadeSlideIn 0.35s ease' }}>
                       <style>{`@keyframes fadeSlideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }`}</style>
-                      <div className="row g-3">
+                      <div className="row g-5">
                         <div className="col-md-6">
                           <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Product Name</label>
                           <input type="text" className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem', transition: 'border 0.2s' }} value={productForm.name} onChange={(e) => setProductForm({...productForm, name: e.target.value})} placeholder="e.g. Royal Kundan Necklace" required />
@@ -641,8 +641,8 @@ export default function AdminPanel() {
                           </div>
                           {/* Live Prompt Box */}
                           <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
-                            <p style={{ fontSize: '0.7rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Showcase Prompt</p>
-                            <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px', lineHeight: 1.6 }}>{showcasePrompt}</p>
+                            <p style={{ fontSize: '2.1rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Showcase Prompt</p>
+                            <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.85)', margin: '0 0 14px', lineHeight: 1.7 }}>{showcasePrompt}</p>
                             <button type="button" onClick={() => copyPrompt(showcasePrompt, 'showcase')} style={{ background: copiedShowcase ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '6px 14px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedShowcase ? '✓ Copied!' : '📋 Copy Prompt'}</button>
                           </div>
                         </div>
@@ -660,8 +660,8 @@ export default function AdminPanel() {
                           </div>
                           {/* Live Prompt Box */}
                           <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
-                            <p style={{ fontSize: '0.7rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Try-On Prompt</p>
-                            <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px', lineHeight: 1.6 }}>{tryonPrompt}</p>
+                            <p style={{ fontSize: '2.1rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Try-On Prompt</p>
+                            <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.85)', margin: '0 0 14px', lineHeight: 1.7 }}>{tryonPrompt}</p>
                             <button type="button" onClick={() => copyPrompt(tryonPrompt, 'tryon')} style={{ background: copiedTryon ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '6px 14px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedTryon ? '✓ Copied!' : '📋 Copy Prompt'}</button>
                           </div>
                         </div>
