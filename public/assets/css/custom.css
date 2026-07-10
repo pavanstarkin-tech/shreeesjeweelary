@@ -3155,9 +3155,4 @@ html {
     transform: scale(1.2);
 }
 
-.carousel-dot.active {
-    width: 28px; /* Elegant pill indicator */
-    border-radius: 5px;
-    background-color: #dfaa43; /* Theme gold-yellow */
-    box-shadow: 0 2px 8px rgba(223, 170, 67, 0.4);
-}
+
