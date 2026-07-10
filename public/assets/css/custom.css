@@ -3595,27 +3595,37 @@ html {
    ========================================== */
 .tryon-guide-popup {
     position: fixed;
-    top: 80px;
-    left: 20px;
-    width: 260px;
-    background: rgba(10, 10, 15, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(223, 170, 67, 0.35);
-    border-radius: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%) scale(0.95);
+    width: 340px;
+    background: rgba(10, 10, 15, 0.90);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(223, 170, 67, 0.4);
+    border-radius: 24px;
     overflow: hidden;
     z-index: 9999;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(223,170,67,0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(223,170,67,0.12);
     opacity: 0;
-    transform: translateX(-30px);
     pointer-events: none;
     transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tryon-guide-popup.visible {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate(-50%, -50%) scale(1);
     pointer-events: all;
+}
+
+/* Backdrop */
+.tryon-guide-popup.visible::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .tryon-guide-close {
