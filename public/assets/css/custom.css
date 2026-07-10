@@ -3334,3 +3334,59 @@ html {
     transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
+.bestseller-cta-btn:hover {
+    background-color: #ffffff;
+    color: #18110f;
+    transform: scale(1.08);
+}
+
+/* Bestseller Hover Action Buttons Overlay */
+.bestseller-hover-actions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Semi-transparent overlay on hover */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 4;
+}
+
+.bestseller-product-card:hover .bestseller-hover-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bestseller-hover-action-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #18110f;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.9);
+}
+
+.bestseller-product-card:hover .bestseller-hover-action-btn {
+    transform: scale(1);
+}
+
+.bestseller-hover-action-btn:hover {
+    background: #dfaa43;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
