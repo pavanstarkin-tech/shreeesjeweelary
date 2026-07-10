@@ -283,6 +283,27 @@ const Home = () => {
             subtitle: "Royal",
             image: navaratnas3,
             color: "#070c08" // Deep forest green
+        },
+        {
+            id: 6,
+            title: "Classic Engagement Rings",
+            subtitle: "Rings",
+            image: rings2,
+            color: "#0a0907"
+        },
+        {
+            id: 7,
+            title: "Antique Chandbali Drops",
+            subtitle: "Earrings",
+            image: earrings2,
+            color: "#0b090a"
+        },
+        {
+            id: 8,
+            title: "Navaratna Heritage Haram",
+            subtitle: "Navaratna",
+            image: navaratnas1,
+            color: "#090a08"
         }
     ];
 
