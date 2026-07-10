@@ -3797,6 +3797,26 @@ html {
         margin-bottom: 12px !important;
     }
     
+    /* Instagram Grid Mobile Horizontal Scroll */
+    .instagram-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 16px;
+        padding-bottom: 15px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+    }
+    .instagram-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .instagram-item {
+        flex: 0 0 75%;
+        scroll-snap-align: center;
+        aspect-ratio: 1;
+    }
+    
     .mockup-product-card {
         height: auto;
         min-height: 320px;
