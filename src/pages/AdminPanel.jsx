@@ -530,11 +530,11 @@ export default function AdminPanel() {
         const bodyPart = productForm.tryOnType === 'rings' ? 'finger' : productForm.tryOnType === 'bangles' ? 'wrist' : productForm.tryOnType === 'necklaces' ? 'neck/collarbone area' : productForm.tryOnType === 'earrings' ? 'ear lobe' : productForm.tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
         let angleInstruction = '';
         switch(productForm.tryOnType) {
-          case 'rings': angleInstruction = 'Viewed from a top-down angle, perfectly flat, showing the main face of the ring facing the camera directly, ready to be placed on a finger.'; break;
-          case 'bangles': angleInstruction = 'Viewed from a slight angle from above so the full circular shape is visible, resting flat, ready to be placed over a wrist.'; break;
-          case 'necklaces': angleInstruction = 'Viewed perfectly straight-on from the front, resting in a natural U-shape curve, perfectly symmetrical.'; break;
-          case 'earrings': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward.'; break;
-          case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward, perfectly symmetrical.'; break;
+          case 'rings': angleInstruction = 'Viewed straight-on from the front (NOT top-down). The ring band should be visible as a horizontal C-curve with the main gemstone facing directly at the camera, exactly as it looks when worn on a finger facing the viewer.'; break;
+          case 'bangles': angleInstruction = 'Viewed directly from the side edge (NOT top-down). It should look like a horizontal oval/curve, exactly as it appears when worn on a wrist facing the camera.'; break;
+          case 'necklaces': angleInstruction = 'Viewed perfectly straight-on from the front, resting in a natural, symmetrical U-shape curve, ready to overlay perfectly on a chest/collarbone.'; break;
+          case 'earrings': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward. Include only ONE earring in the image, perfectly centered.'; break;
+          case 'maang_tikka': angleInstruction = 'Viewed perfectly straight-on from the front, hanging vertically downward, perfectly symmetrical, ready to overlay on a forehead.'; break;
           default: angleInstruction = 'Viewed straight-on from the front.';
         }
 
