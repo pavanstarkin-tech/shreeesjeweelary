@@ -685,14 +685,14 @@ const Home = () => {
                     <div className="marquee-track">
                         {[...Array(8)].map((_, i) => (
                             <span key={i} className="marquee-item">
-                                <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
+                                <span>{settings?.marqueeText || `Live Gold Rate: ₹${settings?.goldRate22k || '14550'}/gm ✦ - Silver: ₹${settings?.goldRate24k || '90'}/gm - Updated Live - `}</span>
                             </span>
                         ))}
                     </div>
                     <div className="marquee-track" aria-hidden="true">
                         {[...Array(8)].map((_, i) => (
                             <span key={`dup-${i}`} className="marquee-item">
-                                <span>Live Gold Rate: ₹{settings?.goldRate22k || '14550'}/gm <span style={{ color: '#0d0d0d', margin: '0 4px' }}>✦</span> - Silver: ₹{settings?.goldRate24k || '90'}/gm - Updated Live - </span>
+                                <span>{settings?.marqueeText || `Live Gold Rate: ₹${settings?.goldRate22k || '14550'}/gm ✦ - Silver: ₹${settings?.goldRate24k || '90'}/gm - Updated Live - `}</span>
                             </span>
                         ))}
                     </div>
