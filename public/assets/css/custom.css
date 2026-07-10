@@ -3768,14 +3768,14 @@ html {
     /* Footer */
     .footer-col {
         margin-bottom: 40px;
-        text-align: center;
+        text-align: left;
     }
     .footer-col-title::after {
-        left: 50%;
-        transform: translateX(-50%);
+        left: 0;
+        transform: none;
     }
     .footer-links-list li {
-        justify-content: center;
+        justify-content: flex-start;
     }
     .footer-social-links {
         justify-content: center;
