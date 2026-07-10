@@ -1226,16 +1226,6 @@ const Home = () => {
                                         <label className="form-label-custom" htmlFor="contact-email">EMAIL ADDRESS</label>
                                     </div>
 
-                                    <div className="form-group-custom">
-                                        <textarea 
-                                            id="contact-message" 
-                                            className="form-input-custom textarea-custom" 
-                                            rows="4" 
-                                            placeholder=" "
-                                            required
-                                        ></textarea>
-                                        <label className="form-label-custom" htmlFor="contact-message">YOUR ENQUIRY</label>
-                                    </div>
 
                                     <button type="submit" className="form-submit-btn-mockup shimmer-btn-container">
                                         <Send size={14} /> Submit Inquiry
