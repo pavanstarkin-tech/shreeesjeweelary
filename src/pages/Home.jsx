@@ -19,7 +19,8 @@ import {
     Send, 
     ArrowDown,
     Heart,
-    Eye
+    Eye,
+    ArrowUpRight
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useSettings } from '../contexts/SettingsContext';
