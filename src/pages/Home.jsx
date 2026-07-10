@@ -128,7 +128,7 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                     <span className="card-badge">{product.isNewArrival ? "NEW" : "NEW ARRIVAL"}</span>
                 )}
                 
-                <button className="card-wishlist-button" onClick={handleWishlistClick}>
+                <button className="card-wishlist-button d-none d-lg-block" onClick={handleWishlistClick}>
                     <Heart size={14} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
                 </button>
                 
@@ -225,7 +225,7 @@ export const BestsellerProductCard = ({ product }) => {
             <div className="bestseller-img-wrap">
                 <span className="bestseller-badge-hot">HOT</span>
                 
-                <button className="bestseller-wishlist-btn" onClick={handleWishlistClick}>
+                <button className="bestseller-wishlist-btn d-none d-lg-block" onClick={handleWishlistClick}>
                     <Heart size={14} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "rgba(255,255,255,0.6)" }} />
                 </button>
                 
