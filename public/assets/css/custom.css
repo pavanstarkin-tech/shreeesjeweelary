@@ -3812,7 +3812,7 @@ html {
         display: none;
     }
     .instagram-item {
-        flex: 0 0 75%;
+        flex: 0 0 45%;
         scroll-snap-align: center;
         aspect-ratio: 1;
     }
