@@ -129,7 +129,7 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                 )}
                 
                 <button className="card-wishlist-button" onClick={handleWishlistClick}>
-                    <Heart size={18} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
+                    <Heart size={14} fill={wishlisted ? "#e53e3e" : "none"} style={{ color: wishlisted ? "#e53e3e" : "#888" }} />
                 </button>
                 
                 <img 
