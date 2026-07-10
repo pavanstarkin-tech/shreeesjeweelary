@@ -253,21 +253,21 @@ const Home = () => {
             id: 1,
             title: "Bridal Sets Necklaces",
             subtitle: "Bridal",
-            image: model1,
+            image: haralu1,
             color: "#0f0c08" // Dark bronze
         },
         {
             id: 2,
             title: "Gold Chains & Chokers",
             subtitle: "Chains",
-            image: model2,
+            image: haralu3,
             color: "#080b0f" // Dark blue-grey
         },
         {
             id: 3,
             title: "Heritage Necklaces",
             subtitle: "Heritage",
-            image: model3,
+            image: haralu4,
             color: "#0a0a0a" // Charcoal black
         },
         {
