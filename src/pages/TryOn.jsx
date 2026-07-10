@@ -166,6 +166,14 @@ const TryOn = () => {
         }
     }, [activeCategory]);
 
+    // Show guide popup on category change, auto-dismiss after 5s
+    useEffect(() => {
+        setShowGuide(true);
+        if (guideTimerRef.current) clearTimeout(guideTimerRef.current);
+        guideTimerRef.current = setTimeout(() => setShowGuide(false), 5000);
+        return () => clearTimeout(guideTimerRef.current);
+    }, [activeCategory]);
+
 
     // ==========================================
     // MediaPipe Initialization
