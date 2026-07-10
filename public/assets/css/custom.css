@@ -3334,9 +3334,3 @@ html {
     transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.bestseller-cta-btn:hover {
-    background-color: #ffffff;
-    color: #18110f;
-    transform: scale(1.08);
-}
-
