@@ -186,8 +186,6 @@ export const ProductCard = ({ product, category, size = "" }) => {
         </div>
     );
 };
-    );
-};
 
 const Home = () => {
     const { settings } = useSettings();
