@@ -3780,16 +3780,56 @@ html {
         font-size: 2.2rem;
     }
     
-    /* Product Cards */
+    /* Product Cards Mobile Refinement */
     .w-45-mobile {
-        width: 48% !important;
-        flex: 0 0 48% !important;
-        margin-left: 1%;
-        margin-right: 1%;
+        width: calc(50% - 8px) !important;
+        flex: 0 0 calc(50% - 8px) !important;
+        margin-left: 4px;
+        margin-right: 4px;
+        margin-bottom: 12px !important;
     }
     
     .mockup-product-card {
-        height: 380px; /* Taller cards on mobile */
+        height: auto;
+        min-height: 320px;
+    }
+    
+    .luxury-product-card {
+        padding: 12px;
+        border-radius: 20px;
+    }
+    
+    .card-image-container {
+        aspect-ratio: 1 / 1;
+        margin-bottom: 8px;
+        border-radius: 16px;
+    }
+    
+    .card-rating {
+        margin-bottom: 4px;
+    }
+    
+    .card-title-text {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+    }
+    
+    .price-value-amount {
+        font-size: 1.15rem;
+    }
+    
+    .price-label {
+        font-size: 8px;
+        margin-bottom: 2px;
+    }
+    
+    .mobile-action-buttons {
+        gap: 8px !important;
+        margin-top: 10px !important;
+    }
+    .mobile-action-buttons .btn {
+        padding: 8px 0 !important;
+        font-size: 11px !important;
     }
 
     /* Footer */
