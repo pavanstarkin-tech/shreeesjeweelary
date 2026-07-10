@@ -34,6 +34,11 @@ export default function AdminPanel() {
   const [showcaseImage, setShowcaseImage] = useState(null);
   const [tryonImage, setTryonImage] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [modalStep, setModalStep] = useState(1);
+  const [showcasePreview, setShowcasePreview] = useState(null);
+  const [tryonPreview, setTryonPreview] = useState(null);
+  const [copiedShowcase, setCopiedShowcase] = useState(false);
+  const [copiedTryon, setCopiedTryon] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -134,6 +139,8 @@ export default function AdminPanel() {
     setEditingProductId(null);
     setProductForm({ name: '', category: '', price: '', stock: 10, description: '', tryOnType: '', isNewArrival: false });
     setShowcaseImage(null); setTryonImage(null);
+    setShowcasePreview(null); setTryonPreview(null);
+    setModalStep(1);
     setIsModalOpen(true);
   };
 
@@ -141,6 +148,8 @@ export default function AdminPanel() {
     setEditingProductId(p.id);
     setProductForm({ name: p.name, category: p.category, price: p.price, stock: p.stock || 10, description: p.description, tryOnType: p.tryOnType, isNewArrival: p.isNewArrival || false });
     setShowcaseImage(null); setTryonImage(null);
+    setShowcasePreview(null); setTryonPreview(null);
+    setModalStep(1);
     setIsModalOpen(true);
   };
 
@@ -516,104 +525,163 @@ export default function AdminPanel() {
       )}
       </AnimatePresence>
 
-      {/* Modal for Products (Unchanged essentially) */}
-      {isModalOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(5px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: 'var(--clr-white)', width: '100%', maxWidth: '700px', borderRadius: '24px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', maxHeight: '90vh', overflowY: 'auto', position: 'relative' }}>
-            <div className="d-flex justify-content-between align-items-center p-4 border-bottom">
-              <h4 className="m-0 font-weight-bold">{editingProductId ? 'Edit Product' : 'Add New Product'}</h4>
-              <button onClick={closeModal} className="btn btn-light rounded-circle p-2"><X size={20} /></button>
-            </div>
-            <div className="p-4 p-md-5">
-              <form onSubmit={handleSaveProduct}>
-                <div className="row g-4">
-                  <div className="col-md-6">
-                    <label className="form-label fw-bold">Product Name</label>
-                    <input type="text" className="form-control p-3 border rounded-3 shadow-sm" value={productForm.name} onChange={(e) => setProductForm({...productForm, name: e.target.value})} required />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-bold">Category</label>
-                    <select className="form-select p-3 border rounded-3 shadow-sm" value={productForm.category} onChange={(e) => setProductForm({...productForm, category: e.target.value})} required>
-                      <option value="">Select Category</option>
-                      {categories.map((cat, i) => <option key={i} value={cat}>{cat}</option>)}
-                    </select>
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-bold">Price (₹)</label>
-                    <input type="number" step="0.01" className="form-control p-3 border rounded-3 shadow-sm" value={productForm.price} onChange={(e) => setProductForm({...productForm, price: e.target.value})} required />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-bold">Stock Quantity</label>
-                    <input type="number" className="form-control p-3 border rounded-3 shadow-sm" value={productForm.stock} onChange={(e) => setProductForm({...productForm, stock: e.target.value})} required />
-                  </div>
-                  <div className="col-12">
-                    <label className="form-label fw-bold">Try-On Mapping Type</label>
-                    <select className="form-select p-3 border rounded-3 shadow-sm" value={productForm.tryOnType} onChange={(e) => setProductForm({...productForm, tryOnType: e.target.value})} required>
-                      <option value="">Select Body Mapping</option><option value="bangles">Bangles</option><option value="rings">Rings</option><option value="necklaces">Necklaces</option><option value="earrings">Earrings</option><option value="maang_tikka">Maang Tikka</option>
-                    </select>
-                  </div>
-                  <div className="col-12">
-                    <label className="form-label fw-bold">Description</label>
-                    <textarea className="form-control p-3 border rounded-3 shadow-sm" rows="2" value={productForm.description} onChange={(e) => setProductForm({...productForm, description: e.target.value})}></textarea>
-                  </div>
-                  <div className="col-12 mt-3 mb-4">
-                    <div className="form-check p-0 d-flex align-items-center bg-light p-3 rounded-3 border shadow-sm" style={{ cursor: 'pointer' }} onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}>
-                      <input className="form-check-input m-0" type="checkbox" style={{ cursor: 'pointer', transform: 'scale(1.5)', marginLeft: '10px', marginRight: '15px' }} checked={productForm.isNewArrival} onChange={(e) => { e.stopPropagation(); setProductForm({...productForm, isNewArrival: e.target.checked}); }} />
-                      <label className="form-check-label fw-bold m-0 text-dark" style={{ cursor: 'pointer' }}>Mark as "New Arrival"</label>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="p-4 bg-light rounded-4 border text-center h-100">
-                      <ImageIcon size={32} className="text-muted mb-2" />
-                      <h6 className="fw-bold">Showcase Image</h6>
-                      <input type="file" className="form-control form-control-sm" accept="image/*" onChange={(e) => setShowcaseImage(e.target.files[0])} required={!editingProductId} />
-                      {/* Showcase Prompt Copy Button */}
-                      <button
-                        type="button"
-                        className="btn btn-sm mt-3 w-100 fw-bold"
-                        style={{ background: '#1a1a1a', color: '#dfaa43', borderRadius: '8px', fontSize: '0.78rem' }}
-                        onClick={() => {
-                          const name = productForm.name || 'jewelry piece';
-                          const cat = productForm.category || 'jewelry';
-                          const prompt = `Professional product photography of a ${cat} called "${name}". Isolated on a pure white background. High-end luxury jewelry store photo. Ultra sharp, studio lighting, 8K resolution, no shadows, no reflections, centered composition. The jewelry should be the sole subject, clean minimal aesthetic.`;
-                          navigator.clipboard.writeText(prompt);
-                          showMsg('📋 Showcase prompt copied!');
-                        }}
-                      >📋 Copy Showcase Image Prompt</button>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="p-4 bg-light rounded-4 border text-center h-100">
-                      <ImageIcon size={32} className="text-muted mb-2" />
-                      <h6 className="fw-bold">Try-On Transparent PNG</h6>
-                      <input type="file" className="form-control form-control-sm" accept="image/*" onChange={(e) => setTryonImage(e.target.files[0])} required={!editingProductId} />
-                      {/* Try-On Prompt Copy Button */}
-                      <button
-                        type="button"
-                        className="btn btn-sm mt-3 w-100 fw-bold"
-                        style={{ background: '#1a1a1a', color: '#dfaa43', borderRadius: '8px', fontSize: '0.78rem' }}
-                        onClick={() => {
-                          const name = productForm.name || 'jewelry piece';
-                          const cat = productForm.category || 'jewelry';
-                          const tryOnType = productForm.tryOnType || 'jewelry';
-                          const bodyPart = tryOnType === 'rings' ? 'finger' : tryOnType === 'bangles' ? 'wrist' : tryOnType === 'necklaces' ? 'neck/collarbone area' : tryOnType === 'earrings' ? 'ear lobe' : tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
-                          const prompt = `Isolated ${cat} called "${name}" on transparent background (PNG). The ${tryOnType.replace('_', ' ')} jewelry is centered and positioned as it would appear worn on a ${bodyPart}. Pure transparent background, no model, no shadow, no reflection. High-resolution render, clean edges, ready for AR virtual try-on overlay.`;
-                          navigator.clipboard.writeText(prompt);
-                          showMsg('📋 Try-On prompt copied!');
-                        }}
-                      >📋 Copy Try-On Image Prompt</button>
-                    </div>
-                  </div>
+      )}
+
+      {/* ===== PREMIUM 2-STEP PRODUCT MODAL ===== */}
+      {isModalOpen && (() => {
+        const bodyPart = productForm.tryOnType === 'rings' ? 'finger' : productForm.tryOnType === 'bangles' ? 'wrist' : productForm.tryOnType === 'necklaces' ? 'neck/collarbone area' : productForm.tryOnType === 'earrings' ? 'ear lobe' : productForm.tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
+        const showcasePrompt = `Professional product photography of a ${productForm.category || 'jewelry'} called "${productForm.name || 'jewelry piece'}". Isolated on a pure white background. High-end luxury jewelry store photo. Ultra sharp, studio lighting, 8K resolution, no shadows, no reflections, centered composition. Clean minimal aesthetic.`;
+        const tryonPrompt = `Isolated ${productForm.category || 'jewelry'} called "${productForm.name || 'jewelry piece'}" on transparent background (PNG). The ${(productForm.tryOnType || 'jewelry').replace('_', ' ')} is centered and positioned as worn on a ${bodyPart}. Pure transparent background, no model, no shadow, clean edges, AR virtual try-on ready.`;
+
+        const handleFileChange = (file, type) => {
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          if (type === 'showcase') { setShowcaseImage(file); setShowcasePreview(url); }
+          else { setTryonImage(file); setTryonPreview(url); }
+        };
+
+        const copyPrompt = (text, type) => {
+          navigator.clipboard.writeText(text);
+          if (type === 'showcase') { setCopiedShowcase(true); setTimeout(() => setCopiedShowcase(false), 2000); }
+          else { setCopiedTryon(true); setTimeout(() => setCopiedTryon(false), 2000); }
+        };
+
+        return (
+          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+            <div style={{ background: '#fff', width: '100%', maxWidth: '780px', borderRadius: '28px', boxShadow: '0 30px 70px rgba(0,0,0,0.3)', maxHeight: '94vh', overflowY: 'auto', position: 'relative', fontFamily: 'Inter, sans-serif' }}>
+              
+              {/* ── Header ── */}
+              <div style={{ background: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)', borderRadius: '28px 28px 0 0', padding: '24px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div>
+                  <h4 style={{ margin: 0, color: '#dfaa43', fontFamily: 'Playfair Display, serif', fontSize: '1.4rem' }}>{editingProductId ? '✏️ Edit Product' : '✨ Add New Product'}</h4>
+                  <p style={{ margin: '4px 0 0', color: 'rgba(255,255,255,0.5)', fontSize: '0.82rem' }}>Step {modalStep} of 2 — {modalStep === 1 ? 'Product Details' : 'Images & AI Prompts'}</p>
                 </div>
-                <div className="mt-5 pt-4 border-top text-end">
-                  <button type="button" className="btn btn-light px-4 py-2 me-2 rounded-pill fw-bold" onClick={closeModal} disabled={isUploading}>Cancel</button>
-                  <button type="submit" className="btn px-5 py-2 rounded-pill fw-bold" style={{ background: 'var(--grad-gold)', color: 'var(--clr-black)' }} disabled={isUploading}>{isUploading ? 'Saving...' : 'Save Product'}</button>
-                </div>
-              </form>
+                <button onClick={closeModal} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: '38px', height: '38px', borderRadius: '50%', cursor: 'pointer', fontSize: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+              </div>
+
+              {/* ── Step Progress Bar ── */}
+              <div style={{ height: '4px', background: '#f0f0f0' }}>
+                <div style={{ height: '100%', width: modalStep === 1 ? '50%' : '100%', background: 'linear-gradient(90deg, #dfaa43, #f0c060)', transition: 'width 0.5s ease', borderRadius: '0 4px 4px 0' }} />
+              </div>
+
+              <div style={{ padding: '28px 32px 32px' }}>
+                <form onSubmit={handleSaveProduct}>
+
+                  {/* ──────────── STEP 1: Details ──────────── */}
+                  {modalStep === 1 && (
+                    <div style={{ animation: 'fadeSlideIn 0.35s ease' }}>
+                      <style>{`@keyframes fadeSlideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }`}</style>
+                      <div className="row g-3">
+                        <div className="col-md-6">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Product Name</label>
+                          <input type="text" className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem', transition: 'border 0.2s' }} value={productForm.name} onChange={(e) => setProductForm({...productForm, name: e.target.value})} placeholder="e.g. Royal Kundan Necklace" required />
+                        </div>
+                        <div className="col-md-6">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Category</label>
+                          <select className="form-select" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem' }} value={productForm.category} onChange={(e) => setProductForm({...productForm, category: e.target.value})} required>
+                            <option value="">Select Category</option>
+                            {categories.map((cat, i) => <option key={i} value={cat}>{cat}</option>)}
+                          </select>
+                        </div>
+                        <div className="col-md-4">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Price (₹)</label>
+                          <input type="number" step="0.01" className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem' }} value={productForm.price} onChange={(e) => setProductForm({...productForm, price: e.target.value})} placeholder="0.00" required />
+                        </div>
+                        <div className="col-md-4">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Stock</label>
+                          <input type="number" className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem' }} value={productForm.stock} onChange={(e) => setProductForm({...productForm, stock: e.target.value})} required />
+                        </div>
+                        <div className="col-md-4">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Try-On Type</label>
+                          <select className="form-select" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem' }} value={productForm.tryOnType} onChange={(e) => setProductForm({...productForm, tryOnType: e.target.value})} required>
+                            <option value="">Body Map</option>
+                            <option value="bangles">💍 Bangles</option>
+                            <option value="rings">💎 Rings</option>
+                            <option value="necklaces">📿 Necklaces</option>
+                            <option value="earrings">✨ Earrings</option>
+                            <option value="maang_tikka">🌟 Maang Tikka</option>
+                          </select>
+                        </div>
+                        <div className="col-12">
+                          <label style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px', display: 'block' }}>Description</label>
+                          <textarea className="form-control" style={{ borderRadius: '12px', padding: '12px 16px', border: '2px solid #e8e8e8', fontSize: '0.95rem', resize: 'none' }} rows="2" value={productForm.description} onChange={(e) => setProductForm({...productForm, description: e.target.value})} placeholder="Brief description of this product..." />
+                        </div>
+                        <div className="col-12">
+                          <div
+                            onClick={() => setProductForm({...productForm, isNewArrival: !productForm.isNewArrival})}
+                            style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 18px', borderRadius: '14px', border: `2px solid ${productForm.isNewArrival ? '#dfaa43' : '#e8e8e8'}`, background: productForm.isNewArrival ? '#fffbf0' : '#fafafa', cursor: 'pointer', transition: 'all 0.25s' }}
+                          >
+                            <div style={{ width: '22px', height: '22px', borderRadius: '6px', border: `2px solid ${productForm.isNewArrival ? '#dfaa43' : '#ccc'}`, background: productForm.isNewArrival ? '#dfaa43' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.25s', flexShrink: 0 }}>
+                              {productForm.isNewArrival && <span style={{ color: '#fff', fontSize: '14px', fontWeight: 'bold' }}>✓</span>}
+                            </div>
+                            <span style={{ fontWeight: 600, color: productForm.isNewArrival ? '#dfaa43' : '#333' }}>🆕 Mark as "New Arrival" — shows golden NEW badge on product card</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '28px' }}>
+                        <button type="button" onClick={closeModal} style={{ background: 'transparent', border: '2px solid #e8e8e8', borderRadius: '50px', padding: '10px 24px', fontWeight: 700, marginRight: '12px', cursor: 'pointer', color: '#666' }}>Cancel</button>
+                        <button type="button" onClick={() => setModalStep(2)} style={{ background: 'linear-gradient(135deg, #dfaa43, #f0c060)', border: 'none', borderRadius: '50px', padding: '10px 30px', fontWeight: 700, color: '#1a1a1a', cursor: 'pointer', boxShadow: '0 4px 15px rgba(223,170,67,0.4)' }}>Next: Images & Prompts →</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ──────────── STEP 2: Images & Prompts ──────────── */}
+                  {modalStep === 2 && (
+                    <div style={{ animation: 'fadeSlideIn 0.35s ease' }}>
+                      <div className="row g-4">
+
+                        {/* Showcase Image Card */}
+                        <div className="col-md-6">
+                          <div style={{ border: `2px dashed ${showcasePreview ? '#dfaa43' : '#ddd'}`, borderRadius: '16px', padding: '16px', background: showcasePreview ? '#fffbf0' : '#fafafa', transition: 'all 0.3s', position: 'relative', minHeight: '260px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+                            <p style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '12px' }}>📸 Showcase Image</p>
+                            {showcasePreview
+                              ? <img src={showcasePreview} alt="preview" style={{ width: '100%', height: '160px', objectFit: 'contain', borderRadius: '10px', marginBottom: '10px' }} />
+                              : <div style={{ fontSize: '3rem', marginBottom: '8px' }}>🖼️</div>
+                            }
+                            <input type="file" accept="image/*" style={{ display: 'none' }} id="showcase-file" onChange={(e) => handleFileChange(e.target.files[0], 'showcase')} required={!editingProductId} />
+                            <label htmlFor="showcase-file" style={{ background: '#1a1a1a', color: '#dfaa43', border: 'none', borderRadius: '8px', padding: '7px 16px', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'inline-block' }}>{showcasePreview ? '🔄 Change Image' : '+ Choose File'}</label>
+                          </div>
+                          {/* Live Prompt Box */}
+                          <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
+                            <p style={{ fontSize: '0.7rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Showcase Prompt</p>
+                            <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px', lineHeight: 1.6 }}>{showcasePrompt}</p>
+                            <button type="button" onClick={() => copyPrompt(showcasePrompt, 'showcase')} style={{ background: copiedShowcase ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '6px 14px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedShowcase ? '✓ Copied!' : '📋 Copy Prompt'}</button>
+                          </div>
+                        </div>
+
+                        {/* Try-On Image Card */}
+                        <div className="col-md-6">
+                          <div style={{ border: `2px dashed ${tryonPreview ? '#dfaa43' : '#ddd'}`, borderRadius: '16px', padding: '16px', background: tryonPreview ? '#fffbf0' : '#fafafa', transition: 'all 0.3s', position: 'relative', minHeight: '260px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+                            <p style={{ fontWeight: 700, fontSize: '0.82rem', color: '#555', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '12px' }}>🪄 Try-On Transparent PNG</p>
+                            {tryonPreview
+                              ? <img src={tryonPreview} alt="preview" style={{ width: '100%', height: '160px', objectFit: 'contain', borderRadius: '10px', marginBottom: '10px' }} />
+                              : <div style={{ fontSize: '3rem', marginBottom: '8px' }}>✨</div>
+                            }
+                            <input type="file" accept="image/*" style={{ display: 'none' }} id="tryon-file" onChange={(e) => handleFileChange(e.target.files[0], 'tryon')} required={!editingProductId} />
+                            <label htmlFor="tryon-file" style={{ background: '#1a1a1a', color: '#dfaa43', border: 'none', borderRadius: '8px', padding: '7px 16px', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'inline-block' }}>{tryonPreview ? '🔄 Change Image' : '+ Choose File'}</label>
+                          </div>
+                          {/* Live Prompt Box */}
+                          <div style={{ marginTop: '12px', background: '#1a1a1a', borderRadius: '12px', padding: '14px 16px', position: 'relative' }}>
+                            <p style={{ fontSize: '0.7rem', color: '#dfaa43', fontWeight: 700, margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI Try-On Prompt</p>
+                            <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px', lineHeight: 1.6 }}>{tryonPrompt}</p>
+                            <button type="button" onClick={() => copyPrompt(tryonPrompt, 'tryon')} style={{ background: copiedTryon ? '#22c55e' : '#dfaa43', border: 'none', borderRadius: '8px', padding: '6px 14px', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', color: '#1a1a1a', transition: 'background 0.3s', width: '100%' }}>{copiedTryon ? '✓ Copied!' : '📋 Copy Prompt'}</button>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '28px', paddingTop: '20px', borderTop: '1px solid #f0f0f0' }}>
+                        <button type="button" onClick={() => setModalStep(1)} style={{ background: 'transparent', border: '2px solid #e8e8e8', borderRadius: '50px', padding: '10px 24px', fontWeight: 700, cursor: 'pointer', color: '#666' }}>← Back</button>
+                        <button type="submit" disabled={isUploading} style={{ background: isUploading ? '#ccc' : 'linear-gradient(135deg, #dfaa43, #f0c060)', border: 'none', borderRadius: '50px', padding: '10px 36px', fontWeight: 700, color: '#1a1a1a', cursor: isUploading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 15px rgba(223,170,67,0.4)' }}>{isUploading ? '⏳ Saving...' : '✅ Save Product'}</button>
+                      </div>
+                    </div>
+                  )}
+
+                </form>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
         </div>
       </div>
