@@ -180,10 +180,16 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                     
                     <button 
                         onClick={handleTryOn}
-                        className="card-arrow-cta"
+                        className="card-arrow-cta d-none d-lg-flex"
                     >
                         <i className="fa fa-chevron-right"></i>
                     </button>
+                </div>
+                
+                {/* Mobile Action Buttons */}
+                <div className="d-flex d-lg-none mt-3 gap-2" style={{ width: '100%' }}>
+                    <button onClick={handleAddToCart} className="btn w-50 rounded-pill" style={{ background: '#1a1a1a', color: '#fff', fontSize: '11px', padding: '8px 0', border: '1px solid #1a1a1a', fontWeight: '600' }}>Add to Cart</button>
+                    <button onClick={handleTryOn} className="btn w-50 rounded-pill" style={{ background: 'transparent', color: '#dfaa43', fontSize: '11px', padding: '8px 0', border: '1px solid #dfaa43', fontWeight: '600' }}>Try On</button>
                 </div>
             </div>
         </div>
@@ -278,10 +284,16 @@ export const BestsellerProductCard = ({ product }) => {
                     
                     <button 
                         onClick={handleTryOn}
-                        className="bestseller-cta-btn"
+                        className="bestseller-cta-btn d-none d-lg-flex"
                     >
                         <ArrowUpRight size={14} />
                     </button>
+                </div>
+                
+                {/* Mobile Action Buttons */}
+                <div className="d-flex d-lg-none mt-3 gap-2" style={{ width: '100%' }}>
+                    <button onClick={handleAddToCart} className="btn w-50 rounded-pill" style={{ background: '#1a1a1a', color: '#fff', fontSize: '11px', padding: '8px 0', border: '1px solid #1a1a1a', fontWeight: '600' }}>Add to Cart</button>
+                    <button onClick={handleTryOn} className="btn w-50 rounded-pill" style={{ background: 'transparent', color: '#dfaa43', fontSize: '11px', padding: '8px 0', border: '1px solid #dfaa43', fontWeight: '600' }}>Try On</button>
                 </div>
             </div>
         </div>
