@@ -3118,13 +3118,3 @@ html {
     font-size: 14px;
     transition: all 0.3s ease;
 }
-
-.card-arrow-cta:hover,
-.luxury-product-card:hover .card-arrow-cta,
-.luxury-product-card.active .card-arrow-cta {
-    background-color: #dfaa43;
-    color: #ffffff;
-    border-color: #dfaa43;
-    box-shadow: 0 4px 12px rgba(223, 170, 67, 0.35);
-}
-
