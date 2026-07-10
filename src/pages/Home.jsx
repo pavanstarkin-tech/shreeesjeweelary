@@ -1140,7 +1140,8 @@ const Home = () => {
                                     <div className="info-text">
                                         <h4>Address</h4>
                                         <p>Shree Satyanarayan Jewellers</p>
-                                        <p>Main Market, Sector 1, City Center, 560001</p>
+                                        <p>Infront of UCO BANK, Main Road,</p>
+                                        <p>Bargarh, Odisha 768028</p>
                                     </div>
                                 </div>
 
@@ -1151,7 +1152,6 @@ const Home = () => {
                                     <div className="info-text">
                                         <h4>Call / WhatsApp</h4>
                                         <p>+91 98613 70022</p>
-                                        <p>+91 87654 32109</p>
                                     </div>
                                 </div>
 
