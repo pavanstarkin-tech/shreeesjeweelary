@@ -193,7 +193,7 @@ export default function AdminPanel() {
 
 
   return (
-    <div className="container-fluid p-0 page-padding-top" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
+    <div className="container-fluid p-0" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f9fafb' }}>
       <style>{`
         .admin-sidebar-btn {
           transition: all 0.2s ease;
@@ -235,32 +235,32 @@ export default function AdminPanel() {
                 className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'products' ? 'active' : ''}`}
                 onClick={() => setActiveTab('products')}
             >
-                <Package size={20} /> Products
+                Products
             </button>
             <button 
                 className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'orders' ? 'active' : ''}`}
                 onClick={() => setActiveTab('orders')}
             >
-                <ShoppingBag size={20} /> Orders
+                Orders
             </button>
             <button 
                 className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'users' ? 'active' : ''}`}
                 onClick={() => setActiveTab('users')}
             >
-                <Users size={20} /> Users
+                Users
             </button>
             <button 
                 className={`list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 admin-sidebar-btn ${activeTab === 'settings' ? 'active' : ''}`}
                 onClick={() => setActiveTab('settings')}
             >
-                <SettingsIcon size={20} /> Settings
+                Settings
             </button>
             
             <a 
                 href="/"
                 className="list-group-item list-group-item-action px-4 py-3 border-0 d-flex gap-3 align-items-center rounded-0 mt-2 admin-sidebar-btn"
             >
-                <i className="fa fa-home" style={{ fontSize: '18px' }}></i> View Storefront
+                View Storefront
             </a>
           </div>
 
@@ -567,6 +567,19 @@ export default function AdminPanel() {
                       <ImageIcon size={32} className="text-muted mb-2" />
                       <h6 className="fw-bold">Showcase Image</h6>
                       <input type="file" className="form-control form-control-sm" accept="image/*" onChange={(e) => setShowcaseImage(e.target.files[0])} required={!editingProductId} />
+                      {/* Showcase Prompt Copy Button */}
+                      <button
+                        type="button"
+                        className="btn btn-sm mt-3 w-100 fw-bold"
+                        style={{ background: '#1a1a1a', color: '#dfaa43', borderRadius: '8px', fontSize: '0.78rem' }}
+                        onClick={() => {
+                          const name = productForm.name || 'jewelry piece';
+                          const cat = productForm.category || 'jewelry';
+                          const prompt = `Professional product photography of a ${cat} called "${name}". Isolated on a pure white background. High-end luxury jewelry store photo. Ultra sharp, studio lighting, 8K resolution, no shadows, no reflections, centered composition. The jewelry should be the sole subject, clean minimal aesthetic.`;
+                          navigator.clipboard.writeText(prompt);
+                          showMsg('📋 Showcase prompt copied!');
+                        }}
+                      >📋 Copy Showcase Image Prompt</button>
                     </div>
                   </div>
                   <div className="col-md-6">
@@ -574,6 +587,21 @@ export default function AdminPanel() {
                       <ImageIcon size={32} className="text-muted mb-2" />
                       <h6 className="fw-bold">Try-On Transparent PNG</h6>
                       <input type="file" className="form-control form-control-sm" accept="image/*" onChange={(e) => setTryonImage(e.target.files[0])} required={!editingProductId} />
+                      {/* Try-On Prompt Copy Button */}
+                      <button
+                        type="button"
+                        className="btn btn-sm mt-3 w-100 fw-bold"
+                        style={{ background: '#1a1a1a', color: '#dfaa43', borderRadius: '8px', fontSize: '0.78rem' }}
+                        onClick={() => {
+                          const name = productForm.name || 'jewelry piece';
+                          const cat = productForm.category || 'jewelry';
+                          const tryOnType = productForm.tryOnType || 'jewelry';
+                          const bodyPart = tryOnType === 'rings' ? 'finger' : tryOnType === 'bangles' ? 'wrist' : tryOnType === 'necklaces' ? 'neck/collarbone area' : tryOnType === 'earrings' ? 'ear lobe' : tryOnType === 'maang_tikka' ? 'forehead center' : 'body';
+                          const prompt = `Isolated ${cat} called "${name}" on transparent background (PNG). The ${tryOnType.replace('_', ' ')} jewelry is centered and positioned as it would appear worn on a ${bodyPart}. Pure transparent background, no model, no shadow, no reflection. High-resolution render, clean edges, ready for AR virtual try-on overlay.`;
+                          navigator.clipboard.writeText(prompt);
+                          showMsg('📋 Try-On prompt copied!');
+                        }}
+                      >📋 Copy Try-On Image Prompt</button>
                     </div>
                   </div>
                 </div>
