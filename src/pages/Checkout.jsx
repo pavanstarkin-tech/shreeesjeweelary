@@ -176,6 +176,9 @@ const Checkout = () => {
                     background-color: #ffffff;
                     border: 1px solid #ced4da;
                     color: #212529;
+                    font-size: 1.1rem;
+                    padding: 12px 18px;
+                    border-radius: 10px;
                 }
                 .form-control:focus {
                     background-color: #ffffff;
@@ -183,8 +186,45 @@ const Checkout = () => {
                     box-shadow: 0 0 0 0.25rem rgba(207, 168, 95, 0.25);
                     color: #212529;
                 }
-                .form-label { color: #495057; font-weight: 500; }
-                .btn-luxury { transition: all 0.3s ease; position: relative; overflow: hidden; }
+                .form-label {
+                    color: #1a1a1a;
+                    font-weight: 600;
+                    font-size: 1.05rem;
+                    margin-bottom: 8px;
+                }
+                .checkout-title {
+                    font-size: 2.2rem;
+                }
+                .checkout-section-title {
+                    font-size: 1.55rem;
+                    font-family: var(--font-heading);
+                    font-weight: 700;
+                }
+                .summary-product-name {
+                    font-size: 1.1rem;
+                }
+                .summary-product-price {
+                    font-size: 1.1rem;
+                }
+                .summary-total-label {
+                    font-size: 1.3rem;
+                }
+                .summary-total-price {
+                    font-size: 1.3rem;
+                }
+                .payment-method-title {
+                    font-size: 1.15rem;
+                }
+                .payment-method-desc {
+                    font-size: 1rem;
+                }
+                .btn-luxury {
+                    transition: all 0.3s ease;
+                    position: relative;
+                    overflow: hidden;
+                    font-size: 1.15rem;
+                    padding: 16px;
+                }
                 .btn-luxury:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(207, 168, 95, 0.3); }
                 .btn-luxury::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
                 .btn-luxury:hover:not(:disabled)::after { left: 100%; }
@@ -196,10 +236,10 @@ const Checkout = () => {
                 <motion.h2 
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="fw-bold mb-5 text-center text-dark d-flex align-items-center justify-content-center" 
+                    className="fw-bold mb-5 text-center text-dark d-flex align-items-center justify-content-center checkout-title" 
                     style={{ fontFamily: 'var(--font-heading)', gap: '10px' }}
                 >
-                    Secure Checkout <ShieldCheck className="text-success" size={30} />
+                    Secure Checkout <ShieldCheck className="text-success" size={34} />
                 </motion.h2>
                 
                 <div className="row g-5">
@@ -210,7 +250,7 @@ const Checkout = () => {
                         transition={{ delay: 0.1, duration: 0.5 }}
                     >
                         <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 checkout-card">
-                            <h4 className="fw-bold mb-4 text-dark">Billing Details</h4>
+                            <h4 className="fw-bold mb-4 text-dark checkout-section-title">Billing Details</h4>
                             <form id="checkout-form" onSubmit={handlePlaceOrder}>
                                 <div className="row g-3">
                                     <div className="col-md-6">
@@ -257,32 +297,32 @@ const Checkout = () => {
                         transition={{ delay: 0.2, duration: 0.5 }}
                     >
                         <div className="bg-white rounded-4 shadow-sm p-4 p-md-5 checkout-card position-sticky" style={{ top: '100px' }}>
-                            <h4 className="fw-bold mb-4 text-dark">Your Order Summary</h4>
+                            <h4 className="fw-bold mb-4 text-dark checkout-section-title">Your Order Summary</h4>
                             <div className="rounded-3 p-4 mb-4" style={{ backgroundColor: '#f8f9fa', border: '1px solid #dee2e6' }}>
                                 <div className="d-flex justify-content-between border-bottom pb-2 mb-3" style={{ borderColor: '#dee2e6' }}>
-                                    <span className="fw-bold text-dark">Product</span>
-                                    <span className="fw-bold text-dark">Total</span>
+                                    <span className="fw-bold text-dark summary-product-name">Product</span>
+                                    <span className="fw-bold text-dark summary-product-price">Total</span>
                                 </div>
                                 {cartItems.map((item) => (
                                     <div key={item.id} className="d-flex justify-content-between mb-2 pb-2 border-bottom" style={{ borderColor: '#dee2e6' }}>
-                                        <span className="text-muted">{item.name} <strong className="text-gold" style={{ color: 'var(--clr-gold-theme)' }}>× {item.quantity}</strong></span>
-                                        <span className="text-dark fw-bold">₹{(item.price * item.quantity).toFixed(2)}</span>
+                                        <span className="text-muted summary-product-name">{item.name} <strong className="text-gold" style={{ color: 'var(--clr-gold-theme)' }}>× {item.quantity}</strong></span>
+                                        <span className="text-dark fw-bold summary-product-price">₹{(item.price * item.quantity).toFixed(2)}</span>
                                     </div>
                                 ))}
                                 <div className="d-flex justify-content-between mt-3 pt-2">
-                                    <span className="fw-bold text-dark fs-5">Order Total</span>
-                                    <span className="fw-bold fs-5" style={{ color: 'var(--clr-gold-theme)' }}>₹{cartTotal.toFixed(2)}</span>
+                                    <span className="fw-bold text-dark summary-total-label">Order Total</span>
+                                    <span className="fw-bold summary-total-price" style={{ color: 'var(--clr-gold-theme)' }}>₹{cartTotal.toFixed(2)}</span>
                                 </div>
                             </div>
                             
                             <div className="mb-4">
                                 <div className="form-check mb-2">
                                     <input className="form-check-input" type="radio" name="paymentMethod" id="razorpay" defaultChecked />
-                                    <label className="form-check-label fw-bold text-dark" htmlFor="razorpay">
+                                    <label className="form-check-label fw-bold text-dark payment-method-title" htmlFor="razorpay">
                                         Online Payment (Razorpay)
                                     </label>
                                 </div>
-                                <p className="small text-muted mb-0 ps-4">Pay securely using Cards, NetBanking, UPI, or Wallets.</p>
+                                <p className="small text-muted mb-0 ps-4 payment-method-desc">Pay securely using Cards, NetBanking, UPI, or Wallets.</p>
                             </div>
  
                             <button 
@@ -292,7 +332,7 @@ const Checkout = () => {
                                 style={{ background: 'var(--grad-gold)', color: '#000', gap: '10px' }}
                                 disabled={loading}
                             >
-                                {loading ? <><Loader2 size={18} className="spin" /> Processing Order...</> : 'Place Order Securely'}
+                                {loading ? <><Loader2 size={20} className="spin" /> Processing Order...</> : 'Place Order Securely'}
                             </button>
                         </div>
                     </motion.div>
