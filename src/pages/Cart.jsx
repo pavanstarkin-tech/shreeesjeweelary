@@ -140,8 +140,8 @@ const Cart = () => {
 
                                     <button 
                                         onClick={() => navigate('/checkout')}
-                                        className="btn w-100 py-3 rounded-pill fw-bold btn-luxury d-flex align-items-center justify-content-center gap-2"
-                                        style={{ background: 'var(--grad-gold)', color: '#000' }}
+                                        className="btn w-100 py-3 rounded-pill fw-bold btn-luxury d-flex align-items-center justify-content-center"
+                                        style={{ background: 'var(--grad-gold)', color: '#000', gap: '10px' }}
                                     >
                                         Proceed To Checkout <ArrowRight size={18} />
                                     </button>
