@@ -129,8 +129,8 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-items-grid {
                                 display: grid;
-                                grid-template-columns: repeat(2, 1fr);
-                                gap: 16px;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 12px;
                             }
                             /* Custom scrollbar */
                             .cart-sidebar-items-container::-webkit-scrollbar {
@@ -147,14 +147,23 @@ const CartSidebar = () => {
                                 display: flex;
                                 flex-direction: column;
                                 gap: 8px;
-                                padding-bottom: 16px;
-                                border-bottom: 1px solid #f1f5f9;
+                                padding: 8px;
+                                border: 1px solid transparent;
+                                border-radius: 8px;
                                 align-items: stretch;
+                                transition: all 0.3s ease;
+                                cursor: pointer;
+                                background-color: #ffffff;
+                            }
+                            .cart-sidebar-item:hover {
+                                transform: translateY(-4px);
+                                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+                                border-color: #e2e8f0;
                             }
                             .cart-sidebar-item-img-wrap {
                                 width: 100%;
-                                height: 120px;
-                                border-radius: 8px;
+                                height: 90px;
+                                border-radius: 6px;
                                 overflow: hidden;
                                 background-color: #f8fafc;
                                 border: 1px solid #e2e8f0;
@@ -164,6 +173,10 @@ const CartSidebar = () => {
                                 width: 100%;
                                 height: 100%;
                                 object-fit: cover;
+                                transition: transform 0.4s ease;
+                            }
+                            .cart-sidebar-item:hover .cart-sidebar-item-img {
+                                transform: scale(1.1);
                             }
                             .cart-sidebar-item-details {
                                 flex: 1;
@@ -173,14 +186,14 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-item-name {
                                 font-weight: 600;
-                                font-size: 1.05rem;
+                                font-size: 0.9rem;
                                 color: #1e293b;
-                                line-height: 1.3;
+                                line-height: 1.2;
                                 margin: 0;
                                 font-family: 'Playfair Display', serif;
                             }
                             .cart-sidebar-item-cat {
-                                font-size: 0.8rem;
+                                font-size: 0.75rem;
                                 color: #64748b;
                                 text-transform: uppercase;
                                 letter-spacing: 0.5px;
@@ -188,21 +201,21 @@ const CartSidebar = () => {
                             .cart-sidebar-item-price {
                                 font-weight: 700;
                                 color: var(--clr-gold-theme, #dfaa43);
-                                font-size: 1.05rem;
+                                font-size: 0.95rem;
                                 margin-top: 2px;
                             }
                             .cart-sidebar-item-actions {
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
-                                margin-top: 6px;
+                                margin-top: 4px;
                             }
                             .cart-sidebar-qty-selector {
                                 display: flex;
                                 align-items: center;
                                 border: 1px solid #e2e8f0;
                                 border-radius: 9999px;
-                                padding: 4px 8px;
+                                padding: 2px 6px;
                                 background-color: #f8fafc;
                             }
                             .cart-sidebar-qty-btn {
@@ -224,10 +237,10 @@ const CartSidebar = () => {
                                 cursor: not-allowed;
                             }
                             .cart-sidebar-qty-value {
-                                font-size: 0.95rem;
+                                font-size: 0.85rem;
                                 font-weight: 600;
                                 color: #1e293b;
-                                min-width: 24px;
+                                min-width: 18px;
                                 text-align: center;
                             }
                             .cart-sidebar-remove-btn {
