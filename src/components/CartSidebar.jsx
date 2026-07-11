@@ -127,6 +127,11 @@ const CartSidebar = () => {
                                 flex-direction: column;
                                 gap: 24px;
                             }
+                            .cart-sidebar-items-grid {
+                                display: grid;
+                                grid-template-columns: repeat(2, 1fr);
+                                gap: 24px;
+                            }
                             /* Custom scrollbar */
                             .cart-sidebar-items-container::-webkit-scrollbar {
                                 width: 6px;
@@ -140,14 +145,15 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-item {
                                 display: flex;
-                                gap: 20px;
+                                flex-direction: column;
+                                gap: 12px;
                                 padding-bottom: 24px;
                                 border-bottom: 1px solid #f1f5f9;
-                                align-items: flex-start;
+                                align-items: stretch;
                             }
                             .cart-sidebar-item-img-wrap {
-                                width: 105px;
-                                height: 105px;
+                                width: 100%;
+                                height: 180px;
                                 border-radius: 10px;
                                 overflow: hidden;
                                 background-color: #f8fafc;
@@ -370,7 +376,7 @@ const CartSidebar = () => {
                         </div>
 
                         {/* Sidebar Items */}
-                        <div className="cart-sidebar-items-container">
+                        <div className={`cart-sidebar-items-container ${cartItems.length > 0 ? 'cart-sidebar-items-grid' : ''}`}>
                             {cartItems.length === 0 ? (
                                 <div className="cart-sidebar-empty">
                                     <div className="cart-sidebar-empty-icon">
