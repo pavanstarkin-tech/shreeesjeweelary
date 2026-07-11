@@ -113,7 +113,6 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
         e.preventDefault();
         e.stopPropagation();
         addToCart(product, 1);
-        alert(`Added ${product.name} to cart!`);
     };
 
     return (
@@ -218,7 +217,6 @@ export const BestsellerProductCard = ({ product }) => {
         e.preventDefault();
         e.stopPropagation();
         addToCart(product, 1);
-        alert(`Added ${product.name} to cart!`);
     };
 
     // Calculate a mock sold count based on product id or orderCount to look realistic
