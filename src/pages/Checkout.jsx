@@ -176,9 +176,9 @@ const Checkout = () => {
                     background-color: #ffffff;
                     border: 1px solid #ced4da;
                     color: #212529;
-                    font-size: 1.1rem;
-                    padding: 12px 18px;
-                    border-radius: 10px;
+                    font-size: 1.45rem;
+                    padding: 16px 24px;
+                    border-radius: 12px;
                 }
                 .form-control:focus {
                     background-color: #ffffff;
@@ -189,41 +189,42 @@ const Checkout = () => {
                 .form-label {
                     color: #1a1a1a;
                     font-weight: 600;
-                    font-size: 1.05rem;
-                    margin-bottom: 8px;
+                    font-size: 1.35rem;
+                    margin-bottom: 12px;
                 }
                 .checkout-title {
-                    font-size: 2.2rem;
+                    font-size: 3.2rem;
                 }
                 .checkout-section-title {
-                    font-size: 1.55rem;
+                    font-size: 2.1rem;
                     font-family: var(--font-heading);
                     font-weight: 700;
                 }
                 .summary-product-name {
-                    font-size: 1.1rem;
+                    font-size: 1.35rem;
                 }
                 .summary-product-price {
-                    font-size: 1.1rem;
+                    font-size: 1.35rem;
                 }
                 .summary-total-label {
-                    font-size: 1.3rem;
+                    font-size: 1.65rem;
                 }
                 .summary-total-price {
-                    font-size: 1.3rem;
+                    font-size: 1.65rem;
                 }
                 .payment-method-title {
-                    font-size: 1.15rem;
+                    font-size: 1.45rem;
                 }
                 .payment-method-desc {
-                    font-size: 1rem;
+                    font-size: 1.2rem;
                 }
                 .btn-luxury {
                     transition: all 0.3s ease;
                     position: relative;
                     overflow: hidden;
-                    font-size: 1.15rem;
-                    padding: 16px;
+                    font-size: 1.5rem;
+                    padding: 22px;
+                    border-radius: 9999px;
                 }
                 .btn-luxury:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(207, 168, 95, 0.3); }
                 .btn-luxury::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
@@ -239,7 +240,7 @@ const Checkout = () => {
                     className="fw-bold mb-5 text-center text-dark d-flex align-items-center justify-content-center checkout-title" 
                     style={{ fontFamily: 'var(--font-heading)', gap: '10px' }}
                 >
-                    Secure Checkout <ShieldCheck className="text-success" size={34} />
+                    Secure Checkout <ShieldCheck className="text-success" size={44} />
                 </motion.h2>
                 
                 <div className="row g-5">
@@ -332,7 +333,7 @@ const Checkout = () => {
                                 style={{ background: 'var(--grad-gold)', color: '#000', gap: '10px' }}
                                 disabled={loading}
                             >
-                                {loading ? <><Loader2 size={20} className="spin" /> Processing Order...</> : 'Place Order Securely'}
+                                {loading ? <><Loader2 size={26} className="spin" /> Processing Order...</> : 'Place Order Securely'}
                             </button>
                         </div>
                     </motion.div>
