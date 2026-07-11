@@ -7,6 +7,16 @@ import { ref, set, push } from 'firebase/database';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, ShieldCheck, Loader2 } from 'lucide-react';
 
+const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.body.appendChild(script);
+    });
+};
+
 const Checkout = () => {
     const { cartItems, cartTotal, clearCart } = useCart();
     const { currentUser } = useAuth();
@@ -86,28 +96,69 @@ const Checkout = () => {
         e.preventDefault();
         setLoading(true);
 
+        const scriptLoaded = await loadRazorpayScript();
+        if (!scriptLoaded) {
+            alert("Failed to load Razorpay SDK. Please check your internet connection.");
+            setLoading(false);
+            return;
+        }
+
+        // Razorpay Credentials:
+        // Key ID: rzp_live_StBUehIpeULYuL
+        // Key Secret: M76UWnmNsVE7hU5QrkriZuor
+        const options = {
+            key: 'rzp_live_StBUehIpeULYuL',
+            amount: Math.round(cartTotal * 100), // in paise (e.g. ₹1 = 100 paise)
+            currency: 'INR',
+            name: 'Shree Satyanarayan Jewellers',
+            description: 'Luxury Jewelry Purchase',
+            image: 'https://i.ibb.co/whdx8Gg6/Screenshot-2026-05-12-090908-removebg-preview.png',
+            prefill: {
+                name: `${billingDetails.firstName} ${billingDetails.lastName}`,
+                email: currentUser?.email || '',
+                contact: billingDetails.phone
+            },
+            handler: async function (response) {
+                // Payment was successful! Now store order in database.
+                try {
+                    const orderRef = push(ref(db, 'orders'));
+                    const orderData = {
+                        userId: currentUser.uid,
+                        customerEmail: currentUser.email,
+                        billingDetails,
+                        items: cartItems,
+                        total: cartTotal,
+                        status: 'Paid',
+                        paymentId: response.razorpay_payment_id,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    await set(orderRef, orderData);
+                    clearCart();
+                    setOrderPlaced(true);
+                } catch (error) {
+                    console.error("Error storing order after payment:", error);
+                    alert("Payment succeeded, but recording your order failed. Please contact support with Payment ID: " + response.razorpay_payment_id);
+                } finally {
+                    setLoading(false);
+                }
+            },
+            theme: {
+                color: '#dfaa43'
+            },
+            modal: {
+                ondismiss: function () {
+                    setLoading(false);
+                }
+            }
+        };
+
         try {
-            const orderRef = push(ref(db, 'orders'));
-            const orderId = orderRef.key;
-
-            const orderData = {
-                userId: currentUser.uid,
-                customerEmail: currentUser.email,
-                billingDetails,
-                items: cartItems,
-                total: cartTotal,
-                status: 'Pending',
-                createdAt: new Date().toISOString()
-            };
-
-            await set(orderRef, orderData);
-            
-            clearCart();
-            setOrderPlaced(true);
-        } catch (error) {
-            console.error("Error placing order:", error);
-            alert("Failed to place order. Please try again.");
-        } finally {
+            const rzp = new window.Razorpay(options);
+            rzp.open();
+        } catch (err) {
+            console.error("Error initializing Razorpay:", err);
+            alert("Failed to open Razorpay checkout modal.");
             setLoading(false);
         }
     };
