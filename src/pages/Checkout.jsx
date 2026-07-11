@@ -277,12 +277,12 @@ const Checkout = () => {
                             
                             <div className="mb-4">
                                 <div className="form-check mb-2">
-                                    <input className="form-check-input" type="radio" name="paymentMethod" id="cod" defaultChecked />
-                                    <label className="form-check-label fw-bold text-dark" htmlFor="cod">
-                                        Cash on Delivery (Pay Later)
+                                    <input className="form-check-input" type="radio" name="paymentMethod" id="razorpay" defaultChecked />
+                                    <label className="form-check-label fw-bold text-dark" htmlFor="razorpay">
+                                        Online Payment (Razorpay)
                                     </label>
                                 </div>
-                                <p className="small text-muted mb-0 ps-4">Pay securely when the jewelry arrives at your doorstep.</p>
+                                <p className="small text-muted mb-0 ps-4">Pay securely using Cards, NetBanking, UPI, or Wallets.</p>
                             </div>
  
                             <button 
