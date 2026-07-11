@@ -131,6 +131,7 @@ const CartSidebar = () => {
                                 display: grid;
                                 grid-template-columns: repeat(3, 1fr);
                                 gap: 12px;
+                                align-content: start;
                             }
                             /* Custom scrollbar */
                             .cart-sidebar-items-container::-webkit-scrollbar {
@@ -208,7 +209,7 @@ const CartSidebar = () => {
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
-                                margin-top: 4px;
+                                margin-top: auto;
                             }
                             .cart-sidebar-qty-selector {
                                 display: flex;
