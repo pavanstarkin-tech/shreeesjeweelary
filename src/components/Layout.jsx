@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useCart } from '../contexts/CartContext';
 import { auth } from '../firebase';
+import CartSidebar from './CartSidebar';
 import { signOut } from 'firebase/auth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -29,7 +30,7 @@ const Layout = ({ children }) => {
     
     const { currentUser, userRole } = useAuth();
     const { settings } = useSettings();
-    const { cartCount } = useCart();
+    const { cartCount, setIsCartOpen } = useCart();
 
     const [isScrolled, setIsScrolled] = useState(false);
     const [showScrollTop, setShowScrollTop] = useState(false);
@@ -163,14 +164,19 @@ const Layout = ({ children }) => {
                             <User size={22} />
                         </Link>
                         
-                        <Link to="/cart" className="position-relative d-inline-flex align-items-center hover-gold" style={{ color: '#fff', transition: 'color 0.3s' }}>
+                        <button 
+                            onClick={() => setIsCartOpen(true)}
+                            className="position-relative d-inline-flex align-items-center hover-gold" 
+                            style={{ background: 'transparent', border: 'none', color: '#fff', transition: 'color 0.3s', cursor: 'pointer', padding: 0 }}
+                            aria-label="Open shopping bag"
+                        >
                             <ShoppingCart size={22} />
                             {cartCount > 0 && (
                                 <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.65rem' }}>
                                     {cartCount}
                                 </span>
                             )}
-                        </Link>
+                        </button>
                         
                         {/* Live Gold Rate (Optional Header Badge) */}
                         {settings?.goldRate22k ? (
@@ -352,6 +358,9 @@ const Layout = ({ children }) => {
                 <ArrowUp size={20} />
             </a>
             {/* Scroll to Top End */}
+
+            {/* Premium Cart Drawer Sidebar */}
+            <CartSidebar />
         </>
     );
 };
