@@ -145,10 +145,10 @@ const Checkout = () => {
                 <motion.h2 
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="fw-bold mb-5 text-center text-dark" 
-                    style={{ fontFamily: 'var(--font-heading)' }}
+                    className="fw-bold mb-5 text-center text-dark d-flex align-items-center justify-content-center" 
+                    style={{ fontFamily: 'var(--font-heading)', gap: '10px' }}
                 >
-                    Secure Checkout <ShieldCheck className="text-success ms-2 mb-1" size={30} />
+                    Secure Checkout <ShieldCheck className="text-success" size={30} />
                 </motion.h2>
                 
                 <div className="row g-5">
@@ -237,8 +237,8 @@ const Checkout = () => {
                             <button 
                                 type="submit" 
                                 form="checkout-form"
-                                className="btn w-100 py-3 rounded-pill fw-bold btn-luxury d-flex align-items-center justify-content-center gap-2"
-                                style={{ background: 'var(--grad-gold)', color: '#000' }}
+                                className="btn w-100 py-3 rounded-pill fw-bold btn-luxury d-flex align-items-center justify-content-center"
+                                style={{ background: 'var(--grad-gold)', color: '#000', gap: '10px' }}
                                 disabled={loading}
                             >
                                 {loading ? <><Loader2 size={18} className="spin" /> Processing Order...</> : 'Place Order Securely'}
