@@ -74,7 +74,7 @@ const CartSidebar = () => {
                                 top: 0;
                                 right: 0;
                                 width: 100%;
-                                max-width: 440px;
+                                max-width: 500px;
                                 height: 100vh;
                                 background-color: #ffffff;
                                 box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
@@ -94,7 +94,7 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-header h3 {
                                 margin: 0;
-                                font-size: 1.25rem;
+                                font-size: 1.65rem;
                                 font-family: 'Playfair Display', serif;
                                 font-weight: 600;
                                 letter-spacing: 0.5px;
@@ -125,7 +125,7 @@ const CartSidebar = () => {
                                 padding: 24px;
                                 display: flex;
                                 flex-direction: column;
-                                gap: 20px;
+                                gap: 24px;
                             }
                             /* Custom scrollbar */
                             .cart-sidebar-items-container::-webkit-scrollbar {
@@ -140,15 +140,15 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-item {
                                 display: flex;
-                                gap: 16px;
-                                padding-bottom: 20px;
+                                gap: 20px;
+                                padding-bottom: 24px;
                                 border-bottom: 1px solid #f1f5f9;
                                 align-items: flex-start;
                             }
                             .cart-sidebar-item-img-wrap {
-                                width: 80px;
-                                height: 80px;
-                                border-radius: 8px;
+                                width: 105px;
+                                height: 105px;
+                                border-radius: 10px;
                                 overflow: hidden;
                                 background-color: #f8fafc;
                                 border: 1px solid #e2e8f0;
@@ -163,18 +163,18 @@ const CartSidebar = () => {
                                 flex: 1;
                                 display: flex;
                                 flex-direction: column;
-                                gap: 4px;
+                                gap: 6px;
                             }
                             .cart-sidebar-item-name {
                                 font-weight: 600;
-                                font-size: 0.95rem;
+                                font-size: 1.25rem;
                                 color: #1e293b;
                                 line-height: 1.4;
                                 margin: 0;
                                 font-family: 'Playfair Display', serif;
                             }
                             .cart-sidebar-item-cat {
-                                font-size: 0.75rem;
+                                font-size: 0.95rem;
                                 color: #64748b;
                                 text-transform: uppercase;
                                 letter-spacing: 0.5px;
@@ -182,21 +182,21 @@ const CartSidebar = () => {
                             .cart-sidebar-item-price {
                                 font-weight: 700;
                                 color: var(--clr-gold-theme, #dfaa43);
-                                font-size: 0.95rem;
+                                font-size: 1.25rem;
                                 margin-top: 2px;
                             }
                             .cart-sidebar-item-actions {
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
-                                margin-top: 8px;
+                                margin-top: 10px;
                             }
                             .cart-sidebar-qty-selector {
                                 display: flex;
                                 align-items: center;
                                 border: 1px solid #e2e8f0;
                                 border-radius: 9999px;
-                                padding: 2px 8px;
+                                padding: 6px 12px;
                                 background-color: #f8fafc;
                             }
                             .cart-sidebar-qty-btn {
@@ -218,10 +218,10 @@ const CartSidebar = () => {
                                 cursor: not-allowed;
                             }
                             .cart-sidebar-qty-value {
-                                font-size: 0.85rem;
+                                font-size: 1.15rem;
                                 font-weight: 600;
                                 color: #1e293b;
-                                min-width: 24px;
+                                min-width: 28px;
                                 text-align: center;
                             }
                             .cart-sidebar-remove-btn {
@@ -229,7 +229,7 @@ const CartSidebar = () => {
                                 border: none;
                                 color: #94a3b8;
                                 cursor: pointer;
-                                padding: 6px;
+                                padding: 8px;
                                 border-radius: 50%;
                                 display: flex;
                                 align-items: center;
@@ -247,14 +247,14 @@ const CartSidebar = () => {
                                 justify-content: center;
                                 height: 100%;
                                 text-align: center;
-                                padding: 40px 24px;
+                                padding: 48px 24px;
                                 color: #64748b;
-                                gap: 16px;
+                                gap: 20px;
                             }
                             .cart-sidebar-empty-icon {
                                 background: #f8fafc;
                                 color: #cbd5e1;
-                                padding: 24px;
+                                padding: 28px;
                                 border-radius: 50%;
                                 display: inline-flex;
                                 align-items: center;
@@ -263,24 +263,24 @@ const CartSidebar = () => {
                             .cart-sidebar-empty h4 {
                                 font-family: 'Playfair Display', serif;
                                 color: #1e293b;
-                                font-size: 1.2rem;
+                                font-size: 1.6rem;
                                 margin: 0;
                             }
                             .cart-sidebar-empty p {
-                                font-size: 0.9rem;
+                                font-size: 1.15rem;
                                 margin: 0;
-                                max-width: 260px;
+                                max-width: 320px;
                                 line-height: 1.5;
                             }
                             .cart-sidebar-shop-btn {
-                                margin-top: 8px;
-                                padding: 12px 30px;
+                                margin-top: 10px;
+                                padding: 14px 36px;
                                 border-radius: 9999px;
                                 background: var(--grad-gold, linear-gradient(135deg, #dfaa43 0%, #cca450 100%));
                                 color: #000;
                                 font-weight: 600;
                                 text-decoration: none;
-                                font-size: 0.9rem;
+                                font-size: 1.15rem;
                                 transition: all 0.3s ease;
                                 border: none;
                                 cursor: pointer;
@@ -302,7 +302,7 @@ const CartSidebar = () => {
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
-                                font-size: 1.1rem;
+                                font-size: 1.5rem;
                             }
                             .cart-sidebar-totals-label {
                                 font-weight: 500;
@@ -314,7 +314,7 @@ const CartSidebar = () => {
                             }
                             .cart-sidebar-checkout-btn {
                                 width: 100%;
-                                padding: 16px;
+                                padding: 20px;
                                 border-radius: 9999px;
                                 background: var(--grad-gold, linear-gradient(135deg, #dfaa43 0%, #cca450 100%));
                                 color: #000000;
@@ -325,7 +325,7 @@ const CartSidebar = () => {
                                 align-items: center;
                                 justify-content: center;
                                 gap: 10px;
-                                font-size: 0.95rem;
+                                font-size: 1.3rem;
                                 transition: all 0.3s ease;
                                 text-transform: uppercase;
                                 letter-spacing: 0.5px;
@@ -338,11 +338,11 @@ const CartSidebar = () => {
                                 width: 100%;
                                 background: transparent;
                                 border: 1px solid #e2e8f0;
-                                padding: 12px;
+                                padding: 16px;
                                 border-radius: 9999px;
                                 color: #475569;
                                 font-weight: 600;
-                                font-size: 0.85rem;
+                                font-size: 1.15rem;
                                 cursor: pointer;
                                 transition: all 0.2s;
                                 text-align: center;
@@ -357,7 +357,7 @@ const CartSidebar = () => {
                         {/* Sidebar Header */}
                         <div className="cart-sidebar-header">
                             <h3>
-                                <ShoppingBag size={20} style={{ color: '#dfaa43' }} /> 
+                                <ShoppingBag size={26} style={{ color: '#dfaa43' }} /> 
                                 SHOPPING BAG ({cartItems.length})
                             </h3>
                             <button 
@@ -365,7 +365,7 @@ const CartSidebar = () => {
                                 onClick={() => setIsCartOpen(false)}
                                 aria-label="Close cart"
                             >
-                                <X size={20} />
+                                <X size={26} />
                             </button>
                         </div>
 
@@ -374,7 +374,7 @@ const CartSidebar = () => {
                             {cartItems.length === 0 ? (
                                 <div className="cart-sidebar-empty">
                                     <div className="cart-sidebar-empty-icon">
-                                        <ShoppingBag size={48} />
+                                        <ShoppingBag size={64} />
                                     </div>
                                     <h4>Your bag is empty</h4>
                                     <p>Add some beautiful handcrafted jewelry pieces to your collection.</p>
@@ -414,7 +414,7 @@ const CartSidebar = () => {
                                                         disabled={item.quantity <= 1}
                                                         aria-label="Decrease quantity"
                                                     >
-                                                        <Minus size={12} />
+                                                        <Minus size={16} />
                                                     </button>
                                                     <span className="cart-sidebar-qty-value">{item.quantity}</span>
                                                     <button 
@@ -422,7 +422,7 @@ const CartSidebar = () => {
                                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                                         aria-label="Increase quantity"
                                                     >
-                                                        <Plus size={12} />
+                                                        <Plus size={16} />
                                                     </button>
                                                 </div>
 
@@ -432,7 +432,7 @@ const CartSidebar = () => {
                                                     onClick={() => removeFromCart(item.id)}
                                                     aria-label="Remove item"
                                                 >
-                                                    <Trash2 size={14} />
+                                                    <Trash2 size={18} />
                                                 </button>
                                             </div>
                                         </div>
@@ -454,7 +454,7 @@ const CartSidebar = () => {
                                     className="cart-sidebar-checkout-btn"
                                     onClick={handleCheckout}
                                 >
-                                    Proceed To Checkout <ArrowRight size={18} />
+                                    Proceed To Checkout <ArrowRight size={22} />
                                 </button>
                                 <button 
                                     className="cart-sidebar-view-btn"
