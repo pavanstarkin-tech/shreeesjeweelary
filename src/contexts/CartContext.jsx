@@ -11,6 +11,7 @@ export function CartProvider({ children }) {
     const savedCart = localStorage.getItem('ssj_cart');
     return savedCart ? JSON.parse(savedCart) : [];
   });
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('ssj_cart', JSON.stringify(cartItems));
@@ -26,6 +27,7 @@ export function CartProvider({ children }) {
       }
       return [...prev, { ...product, quantity }];
     });
+    setIsCartOpen(true);
   };
 
   const removeFromCart = (productId) => {
@@ -47,7 +49,17 @@ export function CartProvider({ children }) {
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartTotal, cartCount }}>
+    <CartContext.Provider value={{ 
+      cartItems, 
+      addToCart, 
+      removeFromCart, 
+      updateQuantity, 
+      clearCart, 
+      cartTotal, 
+      cartCount,
+      isCartOpen,
+      setIsCartOpen
+    }}>
       {children}
     </CartContext.Provider>
   );
