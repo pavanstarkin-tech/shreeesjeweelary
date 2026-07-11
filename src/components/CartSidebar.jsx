@@ -122,15 +122,15 @@ const CartSidebar = () => {
                             .cart-sidebar-items-container {
                                 flex: 1;
                                 overflow-y: auto;
-                                padding: 20px;
+                                padding: 12px;
                                 display: flex;
                                 flex-direction: column;
-                                gap: 16px;
+                                gap: 10px;
                             }
                             .cart-sidebar-items-grid {
                                 display: grid;
-                                grid-template-columns: repeat(2, 1fr);
-                                gap: 16px;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 10px;
                             }
                             /* Custom scrollbar */
                             .cart-sidebar-items-container::-webkit-scrollbar {
@@ -146,15 +146,15 @@ const CartSidebar = () => {
                             .cart-sidebar-item {
                                 display: flex;
                                 flex-direction: column;
-                                gap: 8px;
-                                padding-bottom: 16px;
+                                gap: 6px;
+                                padding-bottom: 12px;
                                 border-bottom: 1px solid #f1f5f9;
                                 align-items: stretch;
                             }
                             .cart-sidebar-item-img-wrap {
                                 width: 100%;
-                                height: 120px;
-                                border-radius: 8px;
+                                height: 100px;
+                                border-radius: 6px;
                                 overflow: hidden;
                                 background-color: #f8fafc;
                                 border: 1px solid #e2e8f0;
@@ -169,18 +169,18 @@ const CartSidebar = () => {
                                 flex: 1;
                                 display: flex;
                                 flex-direction: column;
-                                gap: 4px;
+                                gap: 2px;
                             }
                             .cart-sidebar-item-name {
                                 font-weight: 600;
-                                font-size: 1.05rem;
+                                font-size: 0.85rem;
                                 color: #1e293b;
                                 line-height: 1.3;
                                 margin: 0;
                                 font-family: 'Playfair Display', serif;
                             }
                             .cart-sidebar-item-cat {
-                                font-size: 0.8rem;
+                                font-size: 0.7rem;
                                 color: #64748b;
                                 text-transform: uppercase;
                                 letter-spacing: 0.5px;
@@ -188,21 +188,21 @@ const CartSidebar = () => {
                             .cart-sidebar-item-price {
                                 font-weight: 700;
                                 color: var(--clr-gold-theme, #dfaa43);
-                                font-size: 1.05rem;
+                                font-size: 0.85rem;
                                 margin-top: 2px;
                             }
                             .cart-sidebar-item-actions {
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
-                                margin-top: 6px;
+                                margin-top: 4px;
                             }
                             .cart-sidebar-qty-selector {
                                 display: flex;
                                 align-items: center;
                                 border: 1px solid #e2e8f0;
                                 border-radius: 9999px;
-                                padding: 4px 8px;
+                                padding: 2px 4px;
                                 background-color: #f8fafc;
                             }
                             .cart-sidebar-qty-btn {
@@ -224,10 +224,10 @@ const CartSidebar = () => {
                                 cursor: not-allowed;
                             }
                             .cart-sidebar-qty-value {
-                                font-size: 0.95rem;
+                                font-size: 0.8rem;
                                 font-weight: 600;
                                 color: #1e293b;
-                                min-width: 24px;
+                                min-width: 16px;
                                 text-align: center;
                             }
                             .cart-sidebar-remove-btn {
@@ -420,7 +420,7 @@ const CartSidebar = () => {
                                                         disabled={item.quantity <= 1}
                                                         aria-label="Decrease quantity"
                                                     >
-                                                        <Minus size={12} />
+                                                        <Minus size={10} />
                                                     </button>
                                                     <span className="cart-sidebar-qty-value">{item.quantity}</span>
                                                     <button 
@@ -428,7 +428,7 @@ const CartSidebar = () => {
                                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                                         aria-label="Increase quantity"
                                                     >
-                                                        <Plus size={12} />
+                                                        <Plus size={10} />
                                                     </button>
                                                 </div>
 
@@ -438,7 +438,7 @@ const CartSidebar = () => {
                                                     onClick={() => removeFromCart(item.id)}
                                                     aria-label="Remove item"
                                                 >
-                                                    <Trash2 size={15} />
+                                                    <Trash2 size={13} />
                                                 </button>
                                             </div>
                                         </div>
