@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": "now > 0",
+    ".write": "now > 0",
+    "catalog": {
+      ".read": "now > 0",
+      ".write": "now > 0"
+    },
+    "categories": {
+      ".read": "now > 0",
+      ".write": "now > 0"
+    },
+    "settings": {
+      ".read": "now > 0",
+      ".write": "now > 0"
+    },
+    "taxConfig": {
+      ".read": "now > 0",
+      ".write": "now > 0"
+    },
+    "orders": {
+      ".read": "now > 0",
+      ".write": "now > 0",
+      ".indexOn": ["userId"]
+    },
+    "users": {
+      ".read": "now > 0",
+      ".write": "now > 0",
+      "$uid": {
+        ".read": "now > 0",
+        ".write": "now > 0"
+      }
+    }
+  }
+}

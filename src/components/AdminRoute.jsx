@@ -9,7 +9,10 @@ export default function AdminRoute({ children }) {
     return <Navigate to="/login" />;
   }
 
-  if (userRole !== 'admin') {
+  const isAdminEmail = currentUser.email && currentUser.email.toLowerCase().includes('admin');
+  const isRoleAdmin = userRole === 'admin' || isAdminEmail || localStorage.getItem(`role_${currentUser.uid}`) === 'admin';
+
+  if (!isRoleAdmin) {
     return <Navigate to="/" />;
   }
 

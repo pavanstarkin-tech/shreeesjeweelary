@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { ref, get } from 'firebase/database';
+import { DEFAULT_SETTINGS } from '../data/defaultProducts';
 
 const SettingsContext = createContext();
 
@@ -9,19 +10,7 @@ export function useSettings() {
 }
 
 export function SettingsProvider({ children }) {
-  const [settings, setSettings] = useState({
-    goldRate22k: 0,
-    goldRate24k: 0,
-    contact: {
-      phone: '',
-      email: '',
-      address: ''
-    },
-    whatsapp: {
-      enabled: false,
-      number: ''
-    }
-  });
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -32,7 +21,7 @@ export function SettingsProvider({ children }) {
           setSettings(snapshot.val());
         }
       } catch (error) {
-        console.error("Error fetching settings:", error);
+        console.warn("Could not fetch settings from Firebase, using default settings:", error);
       } finally {
         setLoading(false);
       }

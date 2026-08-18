@@ -66,17 +66,18 @@ const Account = () => {
             transition={{ duration: 0.4 }}
         >
             <style>{`
-                .account-sidebar-btn { transition: all 0.2s ease; }
+                .btn, .account-sidebar-btn, .badge, .badge-admin-hover { border-radius: 15px !important; }
+                .account-sidebar-btn { transition: all 0.2s ease; border-radius: 15px !important; }
                 .account-sidebar-btn:hover:not(.active) { background-color: rgba(0,0,0,0.02) !important; transform: translateX(5px); color: var(--clr-gold-theme) !important; }
                 .account-sidebar-btn.active { background-color: rgba(204, 164, 80, 0.1) !important; color: var(--clr-gold-theme) !important; border-right: 3px solid var(--clr-gold-theme) !important; }
                 
-                .account-card-hover { transition: all 0.3s ease; }
+                .account-card-hover { transition: all 0.3s ease; border-radius: 15px !important; }
                 .account-card-hover:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.08) !important; }
                 
                 .table-row-hover { transition: all 0.2s ease; border-bottom: 1px solid #dee2e6; }
                 .table-row-hover:hover { background-color: #f8f9fa !important; transform: scale(1.01); }
                 
-                .badge-admin-hover { transition: all 0.2s ease; }
+                .badge-admin-hover { transition: all 0.2s ease; border-radius: 15px !important; }
                 .badge-admin-hover:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(204, 164, 80, 0.3); }
                 
                 .luxury-table { color: #212529; }
@@ -87,14 +88,14 @@ const Account = () => {
                 <div className="row g-4">
                     {/* Sidebar */}
                     <div className="col-lg-3">
-                        <div className="bg-white rounded-4 shadow-sm border p-4 text-center mb-4 account-card-hover">
+                        <div className="bg-white shadow-sm border p-4 text-center mb-4 account-card-hover" style={{ borderRadius: '15px' }}>
                             <div className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style={{ width: '80px', height: '80px', backgroundColor: 'rgba(204, 164, 80, 0.1)' }}>
                                 <User size={40} style={{ color: 'var(--clr-gold-theme)' }} />
                             </div>
                             <h5 className="fw-bold mb-1 text-dark">{currentUser.displayName || 'Customer'}</h5>
                             <p className="text-muted small mb-3">{currentUser.email}</p>
                             {userRole === 'admin' && (
-                                <Link to="/admin" className="text-decoration-none mb-3 d-inline-block px-3 py-2 badge-admin-hover fw-bold rounded" style={{ backgroundColor: 'var(--clr-gold-theme)', color: '#000', fontSize: '0.8rem' }}>
+                                <Link to="/admin" className="text-decoration-none mb-3 d-inline-block px-3 py-2 badge-admin-hover fw-bold" style={{ backgroundColor: 'var(--clr-gold-theme)', color: '#000', fontSize: '0.8rem', borderRadius: '15px' }}>
                                     Admin Panel Access
                                 </Link>
                             )}

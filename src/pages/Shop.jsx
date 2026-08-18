@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ProductCard } from './Home';
 import { db } from '../firebase';
 import { ref, get } from 'firebase/database';
+import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
 
 const Shop = () => {
     const [activeCategory, setActiveCategory] = useState("All");
@@ -14,16 +15,26 @@ const Shop = () => {
         const fetchProducts = async () => {
             try {
                 const snapshot = await get(ref(db, 'catalog/data'));
+                let products = [];
                 if (snapshot.exists()) {
-                    const products = JSON.parse(snapshot.val());
-                    setAllProducts(products);
-                    
-                    const uniqueCats = new Set(["All"]);
-                    products.forEach(p => uniqueCats.add(p.category));
-                    setCategories(Array.from(uniqueCats));
+                    try { products = JSON.parse(snapshot.val()); } catch(e) {}
                 }
+                
+                if (!products || products.length === 0) {
+                    products = DEFAULT_PRODUCTS;
+                }
+
+                setAllProducts(products);
+                
+                const uniqueCats = new Set(["All"]);
+                products.forEach(p => uniqueCats.add(p.category));
+                setCategories(Array.from(uniqueCats));
             } catch (error) {
-                console.error("Error fetching shop products:", error);
+                console.warn("Error fetching shop products, using defaults:", error);
+                setAllProducts(DEFAULT_PRODUCTS);
+                const uniqueCats = new Set(["All"]);
+                DEFAULT_PRODUCTS.forEach(p => uniqueCats.add(p.category));
+                setCategories(Array.from(uniqueCats));
             } finally {
                 setIsLoading(false);
             }

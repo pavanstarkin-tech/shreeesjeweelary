@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FilesetResolver, HandLandmarker, FaceLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
-import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp, ArrowLeft, Settings, X } from 'lucide-react';
+import { Camera, RefreshCw, AlertCircle, Maximize2, Move, RotateCcw, ChevronDown, ChevronUp, ArrowLeft, Settings, X, ShoppingBag, Trash2, Plus, Minus, Check, Layers, Sparkles, ChevronRight } from 'lucide-react';
 import { db } from '../firebase';
 import { ref, get } from 'firebase/database';
+import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
+import { useCart } from '../contexts/CartContext';
 
 const TryOn = () => {
     const videoRef = useRef(null);
@@ -19,16 +21,67 @@ const TryOn = () => {
     const poseLandmarkerRef = useRef(null);
 
     const location = useLocation();
+    const navigate = useNavigate();
     const targetProductId = location.state?.productId;
 
+    // Cart Context Integration
+    const { cartItems, addToCart, removeFromCart, updateQuantity, cartTotal, cartCount } = useCart();
+    const [addedToast, setAddedToast] = useState('');
+
     // ==========================================
-    // UI State & Assets
+    // UI State & Multi-Product Try-On Layers
     // ==========================================
-    const [activeCategory, setActiveCategory] = useState('bangle');
+    const [activeCategory, setActiveCategory] = useState('necklace');
     const [activeIndex, setActiveIndex] = useState(0);
     const [adjustments, setAdjustments] = useState({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
     const [showGuide, setShowGuide] = useState(true);
     const guideTimerRef = useRef(null);
+
+    // Multi-Product Try-On active layers stack (category -> asset object)
+    const [activeLayers, setActiveLayers] = useState({
+        necklace: null,
+        earring: null,
+        bangle: null,
+        ring: null,
+        forehead: null
+    });
+    const activeLayersRef = useRef({
+        necklace: null,
+        earring: null,
+        bangle: null,
+        ring: null,
+        forehead: null
+    });
+
+    // Default per-category AR presets
+    const DEFAULT_CAT_ADJUSTMENTS = {
+        necklace: { scale: 1, offsetX: 0, offsetY: 0, rotation: 0 },
+        bangle:   { scale: 1, offsetX: 0, offsetY: 0, rotation: 0 },
+        earring:  { scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 },
+        ring:     { scale: 1, offsetX: 0, offsetY: -52, rotation: 0 },
+        forehead: { scale: 1, offsetX: 0, offsetY: 0, rotation: 0 },
+    };
+
+    // Per-product independent fine-tune adjustments map (productId -> {scale, offsetX, offsetY, rotation})
+    const [productAdjustments, setProductAdjustments] = useState({});
+    const productAdjustmentsRef = useRef({});
+
+    const getAdjustmentsForProduct = (product, catKey) => {
+        const prodId = product?.id;
+        if (prodId && productAdjustmentsRef.current[prodId]) {
+            return productAdjustmentsRef.current[prodId];
+        }
+        return DEFAULT_CAT_ADJUSTMENTS[catKey] || { scale: 1, offsetX: 0, offsetY: 0, rotation: 0 };
+    };
+
+    // Currently selected product object and processed asset
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [selectedAsset, setSelectedAsset] = useState(null);
+
+    // Left Product Specs Sidebar and Right Shopping Cart Sidebar open states
+    // Desktop (>=768px): Both initially OPEN. Mobile (<768px): Both initially HIDDEN.
+    const [isSpecsOpen, setIsSpecsOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768);
+    const [isCartOpen, setIsCartOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768);
 
     const categoryGuides = {
         bangle:   { img: '/assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
@@ -40,37 +93,66 @@ const TryOn = () => {
 
     const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
     const [assetsReady, setAssetsReady] = useState(false);
-    const [isControlsExpanded, setIsControlsExpanded] = useState(true);
-    const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] }); // Keep ref for renderLoop
+    const [isControlsExpanded, setIsControlsExpanded] = useState(false);
+    const processedAssetsRef = useRef({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
 
-    // Dynamic Asset Loading from Firebase
+    // Dynamic Asset Loading from Firebase / Defaults
     useEffect(() => {
         const loadAssets = async () => {
             try {
-                const snapshot = await get(ref(db, 'catalog/data'));
-                if (!snapshot.exists()) {
-                    setAssetsReady(true);
-                    return;
+                let products = [];
+                try {
+                    const snapshot = await get(ref(db, 'catalog/data'));
+                    if (snapshot.exists()) {
+                        products = JSON.parse(snapshot.val());
+                    }
+                } catch (err) {
+                    console.warn("Could not fetch TryOn products from DB, using defaults:", err);
                 }
-                
-                const products = JSON.parse(snapshot.val());
+
+                if (!products || products.length === 0) {
+                    products = DEFAULT_PRODUCTS;
+                }
+
                 const grouped = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
                 
                 products.forEach(p => {
-                    if (!p.images || !p.images.tryon) return;
-                    
-                    const type = p.tryOnType;
-                    if (type === 'rings') grouped.ring.push(p);
-                    else if (type === 'bangles') grouped.bangle.push(p);
-                    else if (type === 'earrings') grouped.earring.push(p);
-                    else if (type === 'necklaces') grouped.necklace.push(p);
-                    else if (type === 'maang_tikka') grouped.forehead.push(p);
+                    const type = p.tryOnType || (p.category ? p.category.toLowerCase() : '');
+                    if (type === 'rings' || type === 'ring') grouped.ring.push(p);
+                    else if (type === 'bangles' || type === 'bangle') grouped.bangle.push(p);
+                    else if (type === 'earrings' || type === 'earring') grouped.earring.push(p);
+                    else if (type === 'necklaces' || type === 'necklace') grouped.necklace.push(p);
+                    else if (type === 'maang_tikka' || type === 'maang tikka' || type === 'forehead') grouped.forehead.push(p);
                 });
+
+                const resolveTryOnSrc = (product) => {
+                    let tryonSrc = product.images?.tryon;
+                    const showcaseSrc = product.images?.showcase;
+
+                    const isInvalidOrShowcase = !tryonSrc || 
+                        tryonSrc === showcaseSrc || 
+                        (typeof tryonSrc === 'string' && (
+                            tryonSrc.includes('jeweelary-defults') || 
+                            tryonSrc.includes('inperson-jevelary') || 
+                            tryonSrc.includes('showcase')
+                        ));
+
+                    if (isInvalidOrShowcase) {
+                        const type = product.tryOnType || (product.category ? product.category.toLowerCase() : '');
+                        if (type === 'rings' || type === 'ring') return 'https://shreesj.com/media/tryon/tryon_p13_rings_5_nzgi41.png';
+                        if (type === 'bangles' || type === 'bangle') return 'https://shreesj.com/media/tryon/tryon_p5_bangles_5_fbzhmc.png';
+                        if (type === 'earrings' || type === 'earring') return 'https://shreesj.com/media/tryon/tryon_p9_earrings_7_tubdma.png';
+                        if (type === 'necklaces' || type === 'necklace') return 'https://shreesj.com/media/tryon/tryon_p1_neckless_1_vkghxb.png';
+                        if (type === 'maang_tikka' || type === 'forehead') return 'https://shreesj.com/media/tryon/tryon_p17_forhead_xdt0dy.png';
+                    }
+
+                    return tryonSrc;
+                };
 
                 const processImage = (src) => {
                     return new Promise((resolve, reject) => {
                         const img = new Image();
-                        img.crossOrigin = "anonymous"; // Essential for Cloudinary CORS canvas manipulation
+                        img.crossOrigin = "anonymous";
                         img.onload = () => {
                             const canvas = document.createElement('canvas');
                             canvas.width = img.width;
@@ -81,9 +163,8 @@ const TryOn = () => {
                             try {
                                 const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                                 const data = imageData.data;
-                                // Remove pure white backgrounds (RGB > 245 to protect bright jewelry)
                                 for (let i = 0; i < data.length; i += 4) {
-                                    if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) {
+                                    if (data[i] > 235 && data[i + 1] > 235 && data[i + 2] > 235) {
                                         data[i + 3] = 0; // Transparent
                                     }
                                 }
@@ -101,51 +182,56 @@ const TryOn = () => {
                 };
 
                 const finalAssets = { ring: [], bangle: [], earring: [], necklace: [], forehead: [] };
-                // Process all grouped assets
                 for (const key in grouped) {
                     const processed = [];
                     for (const product of grouped[key]) {
                         try {
-                            const canvas = await processImage(product.images.tryon);
+                            const tryonSrc = resolveTryOnSrc(product);
+                            const canvas = await processImage(tryonSrc);
                             processed.push({ product, canvas });
                         } catch (err) {
-                            console.error("Failed to load try-on image", product.images.tryon);
+                            console.error("Failed to load try-on image", product.images?.tryon);
                         }
                     }
                     finalAssets[key] = processed;
-                    processedAssetsRef.current[key] = processed; // Update ref for AR loop
+                    processedAssetsRef.current[key] = processed;
                 }
 
-                setProcessedAssets(finalAssets); // Update state for UI Gallery
+                setProcessedAssets(finalAssets);
                 setAssetsReady(true);
 
-                // Auto-select target product if passed via routing state
+                // Auto-select target product or default active layers
+                let initialSelectedObj = null;
+                let targetCatKey = 'necklace';
+
                 if (targetProductId) {
-                    const categoryMap = {
-                        'rings': 'ring',
-                        'bangles': 'bangle',
-                        'earrings': 'earring',
-                        'necklaces': 'necklace',
-                        'maang_tikka': 'forehead'
-                    };
-                    
-                    let targetCat = '';
-                    let targetIdx = -1;
-                    
                     for (const catKey in finalAssets) {
                         const idx = finalAssets[catKey].findIndex(item => String(item.product.id) === String(targetProductId));
                         if (idx !== -1) {
-                            targetCat = catKey;
-                            targetIdx = idx;
+                            targetCatKey = catKey;
+                            initialSelectedObj = finalAssets[catKey][idx];
+                            setActiveIndex(idx);
                             break;
                         }
                     }
-                    
-                    if (targetCat && targetIdx !== -1) {
-                        setActiveCategory(targetCat);
-                        setActiveIndex(targetIdx);
+                }
+
+                if (!initialSelectedObj) {
+                    initialSelectedObj = finalAssets['necklace']?.[0] || finalAssets['bangle']?.[0];
+                    if (initialSelectedObj) {
+                        targetCatKey = initialSelectedObj.product.tryOnType === 'bangles' ? 'bangle' : 'necklace';
                     }
                 }
+
+                if (initialSelectedObj) {
+                    setActiveCategory(targetCatKey);
+                    setSelectedProduct(initialSelectedObj.product);
+                    setSelectedAsset(initialSelectedObj);
+                    const initLayers = { necklace: null, earring: null, bangle: null, ring: null, forehead: null, [targetCatKey]: initialSelectedObj };
+                    setActiveLayers(initLayers);
+                    activeLayersRef.current = initLayers;
+                }
+
             } catch (err) {
                 console.error("Error loading assets from Firebase:", err);
                 setAssetsReady(true);
@@ -155,22 +241,53 @@ const TryOn = () => {
         loadAssets();
     }, []);
 
-    // Reset adjustments when category changes
-    useEffect(() => {
-        if (activeCategory === 'ring') {
-            setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
-        } else if (activeCategory === 'earring') {
-            setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
-        } else {
-            setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
-        }
-    }, [activeCategory]);
+    // Toggle product selection (Supports multi-product try-on simultaneously)
+    const handleSelectProduct = (catKey, assetObj, idx) => {
+        setActiveCategory(catKey);
+        setActiveIndex(idx);
+        setSelectedProduct(assetObj.product);
+        setSelectedAsset(assetObj);
 
-    // Show guide popup on category change, auto-dismiss after 5s
+        setActiveLayers(prev => {
+            const currentSelectedInCat = prev[catKey]?.product?.id === assetObj.product.id;
+            // If already active, toggle off; if different or unselected, activate layer!
+            const newLayerState = currentSelectedInCat ? null : assetObj;
+            const updated = { ...prev, [catKey]: newLayerState };
+            activeLayersRef.current = updated;
+            return updated;
+        });
+    };
+
+    // Remove active layer from multi try-on stack
+    const handleRemoveLayer = (catKey) => {
+        setActiveLayers(prev => {
+            const updated = { ...prev, [catKey]: null };
+            activeLayersRef.current = updated;
+            return updated;
+        });
+    };
+
+    // Clear all try-on layers
+    const handleClearAllLayers = () => {
+        const cleared = { necklace: null, earring: null, bangle: null, ring: null, forehead: null };
+        setActiveLayers(cleared);
+        activeLayersRef.current = cleared;
+    };
+
+    // Add selected product to cart with visual notification toast
+    const handleAddToCartCurrent = (product) => {
+        if (!product) return;
+        addToCart(product, 1);
+        setAddedToast(`Added "${product.name}" to cart!`);
+        setIsCartOpen(true); // Slide open Right Shopping Cart Sidebar
+        setTimeout(() => setAddedToast(''), 3000);
+    };
+
+    // Reset guide popup on category change, auto-dismiss after 4s
     useEffect(() => {
         setShowGuide(true);
         if (guideTimerRef.current) clearTimeout(guideTimerRef.current);
-        guideTimerRef.current = setTimeout(() => setShowGuide(false), 5000);
+        guideTimerRef.current = setTimeout(() => setShowGuide(false), 4000);
         return () => clearTimeout(guideTimerRef.current);
     }, [activeCategory]);
 
@@ -245,7 +362,6 @@ const TryOn = () => {
         }
     };
 
-    // Auto-start camera if permission was already granted (no repeated prompt)
     useEffect(() => {
         const checkAndAutoStart = async () => {
             try {
@@ -253,16 +369,14 @@ const TryOn = () => {
                 if (permissionStatus.state === 'granted') {
                     startCamera();
                 }
-            } catch (e) {
-                // permissions API not supported in some browsers — do nothing, show button
-            }
+            } catch (e) {}
         };
         checkAndAutoStart();
     }, []);
 
 
     // ==========================================
-    // Render Loop & Trigonometry
+    // Multi-Product AR Render Loop
     // ==========================================
     const renderLoop = () => {
         if (!videoRef.current || !canvasRef.current || !cameraActive || !assetsReady) {
@@ -282,150 +396,173 @@ const TryOn = () => {
         ctx.save();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        // Mirror Camera
+        // Mirror Camera Feed
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        const currentAssetArray = processedAssetsRef.current[activeCategory];
-        const activeImageObj = currentAssetArray && currentAssetArray[activeIndex] ? currentAssetArray[activeIndex] : null;
+        const layers = activeLayersRef.current;
+        const startTimeMs = performance.now();
 
-        if (activeImageObj) {
-            const activeImage = activeImageObj.canvas;
-            let startTimeMs = performance.now();
+        // Helper to draw auto-rotated image with per-product adjustments applied
+        const drawAdjusted = (img, x, y, baseWidth, baseHeight, baseAngleRadians, adj) => {
+            const scale = adj?.scale ?? 1;
+            const offsetX = adj?.offsetX ?? 0;
+            const offsetY = adj?.offsetY ?? 0;
+            const rotation = adj?.rotation ?? 0;
 
-            // Helper to draw auto-rotated image with manual adjustments applied
-            const drawAdjusted = (img, x, y, baseWidth, baseHeight, baseAngleRadians) => {
-                const w = baseWidth * adjustments.scale;
-                const h = baseHeight * adjustments.scale;
-                // Because canvas is mirrored (scaled -1, 1), we flip the X offset so sliders feel intuitive to the user
-                const finalX = x - parseInt(adjustments.offsetX); 
-                const finalY = y + parseInt(adjustments.offsetY);
-                // Convert slider degrees to radians and add to auto-calculated angle
-                const finalAngle = baseAngleRadians + (adjustments.rotation * Math.PI / 180);
+            const w = baseWidth * scale;
+            const h = baseHeight * scale;
+            const finalX = x - parseInt(offsetX); 
+            const finalY = y + parseInt(offsetY);
+            const finalAngle = baseAngleRadians + (rotation * Math.PI / 180);
 
-                ctx.save();
-                ctx.translate(finalX, finalY);
-                ctx.rotate(finalAngle);
-                ctx.drawImage(img, -w / 2, -h / 2, w, h);
-                ctx.restore();
-            };
+            ctx.save();
+            ctx.translate(finalX, finalY);
+            ctx.rotate(finalAngle);
+            ctx.drawImage(img, -w / 2, -h / 2, w, h);
+            ctx.restore();
+        };
 
-            // Calculate Head Tilt Horizon (Angle between eyes)
-            const getHeadTilt = (landmarks) => {
-                const leftEye = landmarks[33]; // Outer left eye
-                const rightEye = landmarks[263]; // Outer right eye
-                if (!leftEye || !rightEye) return 0;
-                return Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
-            };
+        const getHeadTilt = (landmarks) => {
+            const leftEye = landmarks[33];
+            const rightEye = landmarks[263];
+            if (!leftEye || !rightEye) return 0;
+            return Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
+        };
 
-            try {
-                // BANGLES (Pose)
-                if (activeCategory === 'bangle' && poseLandmarkerRef.current) {
-                    const poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                    if (poseResults.landmarks) {
-                        for (const landmarks of poseResults.landmarks) {
-                            // Left Arm (Landmarks 13 = Elbow, 15 = Wrist)
-                            if (landmarks[13] && landmarks[15] && landmarks[15].visibility > 0.5) {
-                                const dx = landmarks[15].x - landmarks[13].x;
-                                const dy = landmarks[15].y - landmarks[13].y;
-                                // Subtract PI/2 to align the image perpendicular to the arm bone
-                                const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
-                                drawAdjusted(activeImage, landmarks[15].x * canvas.width, landmarks[15].y * canvas.height, 140, 140, armAngle);
-                            }
-                            // Right Arm (Landmarks 14 = Elbow, 16 = Wrist)
-                            if (landmarks[14] && landmarks[16] && landmarks[16].visibility > 0.5) {
-                                const dx = landmarks[16].x - landmarks[14].x;
-                                const dy = landmarks[16].y - landmarks[14].y;
-                                const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
-                                drawAdjusted(activeImage, landmarks[16].x * canvas.width, landmarks[16].y * canvas.height, 140, 140, armAngle);
-                            }
-                        }
-                    }
-                }
+        try {
+            // Safely execute MediaPipe Vision Detectors once per frame
+            let handResults = null;
+            let faceResults = null;
+            let poseResults = null;
 
-                // FACE (Necklace, Forehead, Earrings)
-                if (['necklace', 'earring', 'forehead'].includes(activeCategory) && faceLandmarkerRef.current) {
-                    const faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                    if (faceResults.faceLandmarks) {
-                        for (const landmarks of faceResults.faceLandmarks) {
-                            const headTilt = getHeadTilt(landmarks);
-
-                            if (activeCategory === 'forehead') {
-                                const forehead = landmarks[10];
-                                if (forehead) drawAdjusted(activeImage, forehead.x * canvas.width, (forehead.y * canvas.height) - 20, 100, 140, headTilt);
-                            }
-                            
-                            if (activeCategory === 'necklace') {
-                                const chin = landmarks[152];
-                                if (chin) drawAdjusted(activeImage, chin.x * canvas.width, (chin.y * canvas.height) + 140, 320, 320, headTilt);
-                            }
-
-                            if (activeCategory === 'earring') {
-                                const leftEar = landmarks[234];
-                                const rightEar = landmarks[454];
-                                const img = activeImage;
-
-                                if (img && img.width > 0) {
-                                    const halfWidth = img.width / 2;
-                                    const eHeight = img.height;
-                                    const renderWidth = 80;
-                                    const renderHeight = (eHeight / halfWidth) * renderWidth;
-
-                                    // Base dimensions scaled
-                                    const w = renderWidth * adjustments.scale;
-                                    const h = renderHeight * adjustments.scale;
-                                    const finalAngle = headTilt + (adjustments.rotation * Math.PI / 180);
-
-                                    if (leftEar) {
-                                        const finalX = (leftEar.x * canvas.width) - parseInt(adjustments.offsetX);
-                                        const finalY = (leftEar.y * canvas.height) + parseInt(adjustments.offsetY);
-                                        ctx.save();
-                                        ctx.translate(finalX, finalY);
-                                        ctx.rotate(finalAngle);
-                                        ctx.drawImage(img, halfWidth, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
-                                        ctx.restore();
-                                    }
-                                    if (rightEar) {
-                                        const finalX = (rightEar.x * canvas.width) - parseInt(adjustments.offsetX);
-                                        const finalY = (rightEar.y * canvas.height) + parseInt(adjustments.offsetY);
-                                        ctx.save();
-                                        ctx.translate(finalX, finalY);
-                                        ctx.rotate(finalAngle);
-                                        ctx.drawImage(img, 0, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
-                                        ctx.restore();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // RINGS (Hand)
-                if (activeCategory === 'ring' && handLandmarkerRef.current) {
-                    const handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs);
-                    if (handResults.landmarks) {
-                        for (const landmarks of handResults.landmarks) {
-                            const ringBase = landmarks[13];
-                            const ringMiddle = landmarks[14];
-                            
-                            let fingerAngle = 0;
-                            if (ringBase && ringMiddle) {
-                                const dx = ringMiddle.x - ringBase.x;
-                                const dy = ringMiddle.y - ringBase.y;
-                                fingerAngle = Math.atan2(dy, dx) - (Math.PI / 2);
-                            }
-
-                            if (ringBase) {
-                                drawAdjusted(activeImage, ringBase.x * canvas.width, ringBase.y * canvas.height, 70, 70, fingerAngle);
-                            }
-                        }
-                    }
-                }
-
-            } catch (e) {
-                console.error("Error during rendering:", e);
+            if ((layers.ring || layers.bangle) && handLandmarkerRef.current) {
+                try { handResults = handLandmarkerRef.current.detectForVideo(video, startTimeMs); } catch (e) {}
             }
+            if ((layers.necklace || layers.earring || layers.forehead) && faceLandmarkerRef.current) {
+                try { faceResults = faceLandmarkerRef.current.detectForVideo(video, startTimeMs); } catch (e) {}
+            }
+            if (layers.bangle && poseLandmarkerRef.current) {
+                try { poseResults = poseLandmarkerRef.current.detectForVideo(video, startTimeMs); } catch (e) {}
+            }
+
+            // 1. BANGLES (Dual Hand Wrist & Pose Wrist Landmark Tracking)
+            if (layers.bangle) {
+                const bangleAdj = getAdjustmentsForProduct(layers.bangle.product, 'bangle');
+                let bangleDrawn = false;
+
+                // Priority 1: Hand Landmarker Wrist Tracking (Fast, reliable close-up wrist tracking)
+                if (handResults && handResults.landmarks && handResults.landmarks.length > 0) {
+                    for (const landmarks of handResults.landmarks) {
+                        const wrist = landmarks[0];
+                        const mcp = landmarks[9];
+                        if (wrist) {
+                            let armAngle = 0;
+                            if (mcp) {
+                                const dx = mcp.x - wrist.x;
+                                const dy = mcp.y - wrist.y;
+                                armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                            }
+                            drawAdjusted(layers.bangle.canvas, wrist.x * canvas.width, wrist.y * canvas.height, 140, 140, armAngle, bangleAdj);
+                            bangleDrawn = true;
+                        }
+                    }
+                }
+
+                // Priority 2: Pose Landmarker Wrist Tracking (Full upper-body view fallback)
+                if (!bangleDrawn && poseResults && poseResults.landmarks) {
+                    for (const landmarks of poseResults.landmarks) {
+                        if (landmarks[15]) {
+                            const dx = landmarks[13] ? landmarks[15].x - landmarks[13].x : 0;
+                            const dy = landmarks[13] ? landmarks[15].y - landmarks[13].y : 1;
+                            const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                            drawAdjusted(layers.bangle.canvas, landmarks[15].x * canvas.width, landmarks[15].y * canvas.height, 140, 140, armAngle, bangleAdj);
+                        }
+                        if (landmarks[16]) {
+                            const dx = landmarks[14] ? landmarks[16].x - landmarks[14].x : 0;
+                            const dy = landmarks[14] ? landmarks[16].y - landmarks[14].y : 1;
+                            const armAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                            drawAdjusted(layers.bangle.canvas, landmarks[16].x * canvas.width, landmarks[16].y * canvas.height, 140, 140, armAngle, bangleAdj);
+                        }
+                    }
+                }
+            }
+
+            // 2. FACE (Necklace, Earrings, Maang Tikka Tracking)
+            if ((layers.necklace || layers.earring || layers.forehead) && faceResults && faceResults.faceLandmarks) {
+                for (const landmarks of faceResults.faceLandmarks) {
+                    const headTilt = getHeadTilt(landmarks);
+
+                    if (layers.forehead) {
+                        const foreheadAdj = getAdjustmentsForProduct(layers.forehead.product, 'forehead');
+                        const foreheadPoint = landmarks[10];
+                        if (foreheadPoint) drawAdjusted(layers.forehead.canvas, foreheadPoint.x * canvas.width, (foreheadPoint.y * canvas.height) - 20, 100, 140, headTilt, foreheadAdj);
+                    }
+                    
+                    if (layers.necklace) {
+                        const necklaceAdj = getAdjustmentsForProduct(layers.necklace.product, 'necklace');
+                        const chinPoint = landmarks[152];
+                        if (chinPoint) drawAdjusted(layers.necklace.canvas, chinPoint.x * canvas.width, (chinPoint.y * canvas.height) + 140, 320, 320, headTilt, necklaceAdj);
+                    }
+
+                    if (layers.earring) {
+                        const earringAdj = getAdjustmentsForProduct(layers.earring.product, 'earring');
+                        const leftEar = landmarks[234];
+                        const rightEar = landmarks[454];
+                        const img = layers.earring.canvas;
+                        if (img && img.width > 0) {
+                            const halfWidth = img.width / 2;
+                            const eHeight = img.height;
+                            const renderWidth = 80;
+                            const renderHeight = (eHeight / halfWidth) * renderWidth;
+                            const w = renderWidth * earringAdj.scale;
+                            const h = renderHeight * earringAdj.scale;
+                            const finalAngle = headTilt + (earringAdj.rotation * Math.PI / 180);
+
+                            if (leftEar) {
+                                const finalX = (leftEar.x * canvas.width) - parseInt(earringAdj.offsetX);
+                                const finalY = (leftEar.y * canvas.height) + parseInt(earringAdj.offsetY);
+                                ctx.save();
+                                ctx.translate(finalX, finalY);
+                                ctx.rotate(finalAngle);
+                                ctx.drawImage(img, halfWidth, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
+                                ctx.restore();
+                            }
+                            if (rightEar) {
+                                const finalX = (rightEar.x * canvas.width) - parseInt(earringAdj.offsetX);
+                                const finalY = (rightEar.y * canvas.height) + parseInt(earringAdj.offsetY);
+                                ctx.save();
+                                ctx.translate(finalX, finalY);
+                                ctx.rotate(finalAngle);
+                                ctx.drawImage(img, 0, 0, halfWidth, eHeight, -w/2, -h/2, w, h);
+                                ctx.restore();
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3. RINGS (Hand Tracking)
+            if (layers.ring && handResults && handResults.landmarks) {
+                const ringAdj = getAdjustmentsForProduct(layers.ring.product, 'ring');
+                for (const landmarks of handResults.landmarks) {
+                    const ringBase = landmarks[13];
+                    const ringMiddle = landmarks[14];
+                    let fingerAngle = 0;
+                    if (ringBase && ringMiddle) {
+                        const dx = ringMiddle.x - ringBase.x;
+                        const dy = ringMiddle.y - ringBase.y;
+                        fingerAngle = Math.atan2(dy, dx) - (Math.PI / 2);
+                    }
+                    if (ringBase) {
+                        drawAdjusted(layers.ring.canvas, ringBase.x * canvas.width, ringBase.y * canvas.height, 70, 70, fingerAngle, ringAdj);
+                    }
+                }
+            }
+
+        } catch (e) {
+            console.error("Error during rendering:", e);
         }
 
         ctx.restore();
@@ -433,178 +570,445 @@ const TryOn = () => {
     };
 
     useEffect(() => {
-        if (cameraActive) {
-            requestRef.current = requestAnimationFrame(renderLoop);
-        }
-        return () => {
-            if (requestRef.current) cancelAnimationFrame(requestRef.current);
-        };
-    }, [cameraActive, activeCategory, activeIndex, adjustments, assetsReady]);
+        requestRef.current = requestAnimationFrame(renderLoop);
+        return () => cancelAnimationFrame(requestRef.current);
+    }, [cameraActive, productAdjustments, assetsReady]);
 
-    // Handle Slider Changes
+    const currentActiveLayerProduct = activeLayers[activeCategory]?.product || selectedProduct;
+    const currentAdjustments = getAdjustmentsForProduct(currentActiveLayerProduct, activeCategory);
+
     const handleAdjustment = (e) => {
         const { name, value } = e.target;
-        setAdjustments(prev => ({ ...prev, [name]: parseFloat(value) }));
+        const targetId = currentActiveLayerProduct?.id;
+        if (!targetId) return;
+
+        const updated = {
+            ...productAdjustmentsRef.current,
+            [targetId]: {
+                ...currentAdjustments,
+                [name]: parseFloat(value)
+            }
+        };
+
+        productAdjustmentsRef.current = updated;
+        setProductAdjustments(updated);
     };
 
+    const handleResetAdjustments = () => {
+        const targetId = currentActiveLayerProduct?.id;
+        if (!targetId) return;
+
+        const defaultSetting = DEFAULT_CAT_ADJUSTMENTS[activeCategory] || { scale: 1, offsetX: 0, offsetY: 0, rotation: 0 };
+        const updated = {
+            ...productAdjustmentsRef.current,
+            [targetId]: { ...defaultSetting }
+        };
+
+        productAdjustmentsRef.current = updated;
+        setProductAdjustments(updated);
+    };
+
+    // Calculate active try-on items count
+    const activeLayersCount = useMemo(() => {
+        return Object.values(activeLayers).filter(Boolean).length;
+    }, [activeLayers]);
 
     return (
-        <div className="snap-camera-container">
-            {/* Background Camera & Canvas */}
-            <video ref={videoRef} autoPlay playsInline className="snap-video"></video>
-            <canvas ref={canvasRef} className="snap-canvas"></canvas>
-
-            {/* Error Overlay */}
-            {errorMsg && (
-                <div className="snap-error">
-                    <AlertCircle className="me-2" /> {errorMsg}
+        <div className="tryon-layout-wrapper">
+            {/* Notification Toast */}
+            {addedToast && (
+                <div className="tryon-toast-alert">
+                    <Check size={18} className="me-2 text-success" />
+                    <span>{addedToast}</span>
                 </div>
             )}
 
-            {/* Loading / Start Overlay */}
-            {!cameraActive && (
-                <div className="snap-overlay-state">
-                    {isModelLoading || !assetsReady ? (
-                        <>
-                            <RefreshCw className="text-white spin-animation mb-3" size={40} />
-                            <h4 className="text-white">Loading Engine & Assets...</h4>
-                        </>
-                    ) : (
-                        <>
-                            <Camera className="text-white mb-3" size={50} />
-                            <button className="btn btn-outline-light px-5 py-3 rounded-pill" onClick={startCamera}>
-                                Enable Camera
-                            </button>
-                        </>
-                    )}
-                </div>
-            )}
-
-            {/* Top Bar: Back & Settings */}
-            <div className="snap-top-bar">
-                <Link to="/" className="snap-icon-btn">
-                    <ArrowLeft size={24} />
-                </Link>
-                {processedAssets[activeCategory]?.[activeIndex] && (
-                    <div className="active-product-badge text-center">
-                        <span className="product-name">{processedAssets[activeCategory][activeIndex].product.name}</span>
-                        <span className="product-price">{typeof processedAssets[activeCategory][activeIndex].product.price === 'number' ? "₹" + processedAssets[activeCategory][activeIndex].product.price.toLocaleString('en-IN') : processedAssets[activeCategory][activeIndex].product.price}</span>
-                    </div>
-                )}
-                <button className="snap-icon-btn" onClick={() => setIsControlsExpanded(!isControlsExpanded)}>
-                    <Settings size={24} />
-                </button>
-            </div>
-
-            {/* Floating Adjustments Panel (Slide in from right) */}
-            <div className={`snap-adjustments-drawer ${isControlsExpanded ? 'open' : ''}`}>
-                <div className="d-flex justify-content-between align-items-center mb-4">
-                    <h5 className="text-white m-0" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune</h5>
-                    <button className="text-white bg-transparent border-0 p-0" onClick={() => setIsControlsExpanded(false)}>
-                        <X size={24} />
+            {/* ==========================================
+                LEFT SIDEBAR: PRODUCT SPECS & COMBO STACK
+               ========================================== */}
+            <aside className={`tryon-left-sidebar ${isSpecsOpen ? 'open' : 'closed'}`}>
+                <div className="tryon-sidebar-header">
+                    <h5 className="m-0 text-white d-flex align-items-center gap-2 fw-bold" style={{ fontFamily: 'Playfair Display' }}>
+                        <Sparkles size={20} className="text-gold" /> Product Specs
+                    </h5>
+                    <button className="tryon-sidebar-close" onClick={() => setIsSpecsOpen(false)} title="Close Specs">
+                        <X size={20} />
                     </button>
                 </div>
-                
-                <div className="mb-4">
-                    <label className="form-label d-flex justify-content-between text-white-50 small">
-                        <span><Maximize2 size={14} className="me-1"/> Scale</span>
-                        <span>{adjustments.scale.toFixed(1)}x</span>
-                    </label>
-                    <input type="range" className="luxury-slider" name="scale" min="0.5" max="2" step="0.1" value={adjustments.scale} onChange={handleAdjustment} />
-                </div>
 
-                <div className="mb-4">
-                    <label className="form-label d-flex justify-content-between text-white-50 small">
-                        <span><Move size={14} className="me-1"/> Offset X</span>
-                        <span>{adjustments.offsetX}px</span>
-                    </label>
-                    <input type="range" className="luxury-slider" name="offsetX" min="-100" max="100" step="1" value={adjustments.offsetX} onChange={handleAdjustment} />
-                </div>
+                <div className="tryon-sidebar-body p-4">
+                    {selectedProduct ? (
+                        <div className="selected-product-card-luxury">
+                            <div className="product-thumb-preview text-center" style={{ background: 'rgba(255,255,255,0.04)', padding: '16px', borderRadius: '20px', position: 'relative' }}>
+                                <img 
+                                    src={selectedAsset?.canvas?.thumbnailUrl || selectedProduct.images?.showcase || selectedProduct.image} 
+                                    alt={selectedProduct.name} 
+                                    className="img-fluid"
+                                    style={{ maxHeight: '220px', width: '100%', objectFit: 'contain', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.6))' }}
+                                />
+                                <span className="product-cat-pill">{selectedProduct.category || selectedProduct.tryOnType}</span>
+                            </div>
 
-                <div className="mb-4">
-                    <label className="form-label d-flex justify-content-between text-white-50 small">
-                        <span><Move size={14} className="me-1"/> Offset Y</span>
-                        <span>{adjustments.offsetY}px</span>
-                    </label>
-                    <input type="range" className="luxury-slider" name="offsetY" min="-100" max="100" step="1" value={adjustments.offsetY} onChange={handleAdjustment} />
-                </div>
+                            <div className="product-details-content mt-3">
+                                <div className="d-flex justify-content-between align-items-start">
+                                    <h4 className="product-title-heading">{selectedProduct.name}</h4>
+                                    <div className="rating-tag">★ {selectedProduct.rating || "4.9"}</div>
+                                </div>
 
-                <div className="mb-4">
-                    <label className="form-label d-flex justify-content-between text-white-50 small">
-                        <span><RotateCcw size={14} className="me-1"/> Rotation</span>
-                        <span>{adjustments.rotation}°</span>
-                    </label>
-                    <input type="range" className="luxury-slider" name="rotation" min="-180" max="180" step="1" value={adjustments.rotation} onChange={handleAdjustment} />
-                </div>
+                                <div className="price-tag-large my-2">
+                                    {typeof selectedProduct.price === 'number' ? "₹" + selectedProduct.price.toLocaleString('en-IN') : selectedProduct.price}
+                                </div>
 
-                <button className="btn btn-luxury-reset text-white border-white w-100 mt-2 py-2" onClick={() => {
-                    if (activeCategory === 'ring') setAdjustments({ scale: 1, offsetX: 0, offsetY: -52, rotation: 0 });
-                    else if (activeCategory === 'earring') setAdjustments({ scale: 0.8, offsetX: -3, offsetY: 73, rotation: 2 });
-                    else setAdjustments({ scale: 1, offsetX: 0, offsetY: 0, rotation: 0 });
-                }}>
-                    Reset Defaults
-                </button>
-            </div>
+                                <p className="product-description-text">
+                                    {selectedProduct.description || "Handcrafted with fine 22K gold, precious gemstones, and traditional artistry for special celebrations."}
+                                </p>
 
-            {/* Bottom Floating UI: Categories & Lenses */}
-            <div className="snap-bottom-ui">
-                {/* Categories Pill Menu */}
-                <div className="snap-categories-scroll">
-                    {['bangle', 'ring', 'necklace', 'earring', 'forehead'].map(cat => (
-                        <button 
-                            key={cat}
-                            className={`snap-category-pill ${activeCategory === cat ? 'active' : ''}`}
-                            onClick={() => {
-                                setActiveCategory(cat);
-                                setActiveIndex(0);
-                                setIsControlsExpanded(false); // Close drawer on switch
-                            }}
-                        >
-                            {cat === 'bangle' ? 'Bangles' : cat === 'ring' ? 'Rings' : cat === 'necklace' ? 'Necklaces' : cat === 'earring' ? 'Earrings' : 'Maang Tikka'}
-                        </button>
-                    ))}
-                </div>
+                                <div className="stock-info-row mb-3">
+                                    <span className="stock-dot"></span>
+                                    <span className="stock-text">In Stock • Express Insured Delivery</span>
+                                </div>
 
-                {/* Circular Lenses (Variations) */}
-                <div className="snap-lenses-scroll">
-                    {processedAssets[activeCategory]?.map((assetObj, idx) => (
-                        <button 
-                            key={idx}
-                            onClick={() => setActiveIndex(idx)}
-                            className={`snap-lens ${activeIndex === idx ? 'active' : ''}`}
-                            style={{ backgroundImage: `url("${assetObj.canvas.thumbnailUrl}")` }}
-                            aria-label={`Select variation ${idx + 1}`}
-                        />
-                    ))}
-                    {processedAssets[activeCategory]?.length === 0 && (
-                        <p className="text-white-50 small text-center mt-4 w-100">No designs found.</p>
+                                {/* Main Add to Cart Button */}
+                                <button 
+                                    className="btn btn-gold-add-cart w-100 py-3 font-weight-bold shadow-lg"
+                                    style={{ borderRadius: '20px' }}
+                                    onClick={() => handleAddToCartCurrent(selectedProduct)}
+                                >
+                                    <ShoppingBag size={18} className="me-2" /> Add to Shopping Bag
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="text-center py-5 text-white-50">
+                            <Sparkles size={36} className="mb-3 text-gold" />
+                            <p>Select any jewelry design from the bottom menu to view specs.</p>
+                        </div>
                     )}
-                </div>
-            </div>
 
-            {/* Category Pose Guide Popup */}
-            {categoryGuides[activeCategory] && (
-                <div className={`tryon-guide-popup ${showGuide ? 'visible' : ''}`}>
-                    <button
-                        className="tryon-guide-close"
-                        onClick={() => { setShowGuide(false); clearTimeout(guideTimerRef.current); }}
-                        aria-label="Close guide"
-                    >✕</button>
-                    <img
-                        src={categoryGuides[activeCategory].img}
-                        alt={categoryGuides[activeCategory].title}
-                        className="tryon-guide-img"
-                    />
-                    <div className="tryon-guide-body">
-                        <h5 className="tryon-guide-title">{categoryGuides[activeCategory].title}</h5>
-                        <ul className="tryon-guide-tips">
-                            {categoryGuides[activeCategory].tips.map((tip, i) => (
-                                <li key={i}>✦ {tip}</li>
-                            ))}
-                        </ul>
+                    {/* Active Combo Stack Section */}
+                    <div className="active-layers-combo-section mt-4 pt-3 border-top border-secondary">
+                        <div className="d-flex justify-content-between align-items-center mb-3">
+                            <h6 className="section-subtitle m-0 text-gold d-flex align-items-center">
+                                <Layers size={16} className="me-2" /> Active Combo Stack ({activeLayersCount})
+                            </h6>
+                            {activeLayersCount > 0 && (
+                                <button className="btn-clear-layers" onClick={handleClearAllLayers}>Clear All</button>
+                            )}
+                        </div>
+
+                        <div className="layers-list-wrapper">
+                            {['necklace', 'earring', 'bangle', 'ring', 'forehead'].map(cat => {
+                                const layerItem = activeLayers[cat];
+                                const catName = cat === 'necklace' ? 'Necklace' : cat === 'earring' ? 'Earrings' : cat === 'bangle' ? 'Bangles' : cat === 'ring' ? 'Ring' : 'Maang Tikka';
+                                return (
+                                    <div key={cat} className={`layer-row-item ${layerItem ? 'active' : 'empty'}`}>
+                                        <span className="layer-cat-name">{catName}</span>
+                                        {layerItem ? (
+                                            <div className="d-flex align-items-center gap-2">
+                                                <span className="layer-product-name">{layerItem.product.name}</span>
+                                                <button 
+                                                    className="layer-remove-btn" 
+                                                    onClick={() => handleRemoveLayer(cat)}
+                                                    title="Remove from AR"
+                                                >
+                                                    <X size={14} />
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <span className="layer-none">None selected</span>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
-            )}
+            </aside>
+
+            {/* ==========================================
+                CENTER AR CAMERA VIEWPORT
+               ========================================== */}
+            <div className="tryon-camera-viewport">
+                {/* Background Video & AR Canvas */}
+                <video ref={videoRef} autoPlay playsInline className="snap-video"></video>
+                <canvas ref={canvasRef} className="snap-canvas"></canvas>
+
+                {/* Error Overlay */}
+                {errorMsg && (
+                    <div className="snap-error">
+                        <AlertCircle className="me-2" /> {errorMsg}
+                    </div>
+                )}
+
+                {/* Loading / Camera Enable Overlay */}
+                {!cameraActive && (
+                    <div className="snap-overlay-state">
+                        {isModelLoading || !assetsReady ? (
+                            <>
+                                <RefreshCw className="text-white spin-animation mb-3" size={44} />
+                                <h4 className="text-white">Loading Engine & Assets...</h4>
+                            </>
+                        ) : (
+                            <>
+                                <Camera className="text-white mb-3" size={54} />
+                                <button className="btn btn-outline-light px-5 py-3 rounded-pill font-weight-bold" onClick={startCamera}>
+                                    Enable Camera
+                                </button>
+                            </>
+                        )}
+                    </div>
+                )}
+
+                {/* Top Control Bar */}
+                <div className="snap-top-bar">
+                    <div className="d-flex align-items-center gap-2">
+                        <Link to="/" className="snap-icon-btn" title="Back to Home">
+                            <ArrowLeft size={22} />
+                        </Link>
+                        <button 
+                            className={`snap-icon-btn ${isSpecsOpen ? 'active' : ''}`}
+                            title="Product Specs"
+                            onClick={() => setIsSpecsOpen(!isSpecsOpen)}
+                        >
+                            <Sparkles size={22} />
+                        </button>
+                    </div>
+
+                    {/* Active Selected Product Badge (Desktop Only) */}
+                    {selectedProduct && (
+                        <div className="active-product-badge text-center d-none d-md-flex">
+                            <span className="product-name">{selectedProduct.name}</span>
+                            <span className="product-price">
+                                {typeof selectedProduct.price === 'number' ? "₹" + selectedProduct.price.toLocaleString('en-IN') : selectedProduct.price}
+                            </span>
+                        </div>
+                    )}
+
+                    <div className="d-flex gap-3 align-items-center">
+                        <button 
+                            className="snap-icon-btn" 
+                            title="Fine-Tune Placement"
+                            onClick={() => setIsControlsExpanded(!isControlsExpanded)}
+                        >
+                            <Settings size={22} />
+                        </button>
+                        <button 
+                            className={`snap-icon-btn ${isCartOpen ? 'active' : ''}`}
+                            title="Shopping Cart"
+                            onClick={() => setIsCartOpen(!isCartOpen)}
+                        >
+                            <ShoppingBag size={22} />
+                            {cartCount > 0 && <span className="cart-badge-dot">{cartCount}</span>}
+                        </button>
+                    </div>
+                </div>
+
+                {/* Floating Adjustments Drawer (Fine-tune controls) */}
+                <div className={`snap-adjustments-drawer ${isControlsExpanded ? 'open' : ''}`}>
+                    <div className="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5 className="text-white m-0" style={{ fontFamily: 'Playfair Display' }}>Fine-Tune Position</h5>
+                            {currentActiveLayerProduct && (
+                                <small className="text-gold d-block mt-1">{currentActiveLayerProduct.name}</small>
+                            )}
+                        </div>
+                        <button className="text-white bg-transparent border-0 p-0" onClick={() => setIsControlsExpanded(false)}>
+                            <X size={22} />
+                        </button>
+                    </div>
+                    
+                    <div className="mb-4">
+                        <label className="form-label d-flex justify-content-between text-white-50 small">
+                            <span><Maximize2 size={14} className="me-1"/> Scale</span>
+                            <span>{(currentAdjustments.scale || 1).toFixed(1)}x</span>
+                        </label>
+                        <input type="range" className="luxury-slider" name="scale" min="0.5" max="2" step="0.1" value={currentAdjustments.scale || 1} onChange={handleAdjustment} />
+                    </div>
+
+                    <div className="mb-4">
+                        <label className="form-label d-flex justify-content-between text-white-50 small">
+                            <span><Move size={14} className="me-1"/> Offset X</span>
+                            <span>{currentAdjustments.offsetX || 0}px</span>
+                        </label>
+                        <input type="range" className="luxury-slider" name="offsetX" min="-100" max="100" step="1" value={currentAdjustments.offsetX || 0} onChange={handleAdjustment} />
+                    </div>
+
+                    <div className="mb-4">
+                        <label className="form-label d-flex justify-content-between text-white-50 small">
+                            <span><Move size={14} className="me-1"/> Offset Y</span>
+                            <span>{currentAdjustments.offsetY || 0}px</span>
+                        </label>
+                        <input type="range" className="luxury-slider" name="offsetY" min="-100" max="100" step="1" value={currentAdjustments.offsetY || 0} onChange={handleAdjustment} />
+                    </div>
+
+                    <div className="mb-4">
+                        <label className="form-label d-flex justify-content-between text-white-50 small">
+                            <span><RotateCcw size={14} className="me-1"/> Rotation</span>
+                            <span>{currentAdjustments.rotation || 0}°</span>
+                        </label>
+                        <input type="range" className="luxury-slider" name="rotation" min="-180" max="180" step="1" value={currentAdjustments.rotation || 0} onChange={handleAdjustment} />
+                    </div>
+
+                    <button className="btn btn-luxury-reset text-white border-white w-100 mt-2 py-2" onClick={handleResetAdjustments}>
+                        Reset Product Defaults
+                    </button>
+                </div>
+
+                {/* Bottom UI: Category Selector Pills & Product Lenses */}
+                <div className="snap-bottom-ui">
+                    {/* Category Selector Pills */}
+                    <div className="snap-categories-scroll">
+                        {['necklace', 'bangle', 'earring', 'ring', 'forehead'].map(cat => (
+                            <button 
+                                key={cat}
+                                className={`snap-category-pill ${activeCategory === cat ? 'active' : ''}`}
+                                onClick={() => {
+                                    setActiveCategory(cat);
+                                    setActiveIndex(0);
+                                }}
+                            >
+                                {cat === 'necklace' ? 'Necklaces' : cat === 'bangle' ? 'Bangles' : cat === 'earring' ? 'Earrings' : cat === 'ring' ? 'Rings' : 'Maang Tikka'}
+                                {activeLayers[cat] && <span className="active-layer-indicator">•</span>}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Product Variation Lenses */}
+                    <div className="snap-lenses-scroll">
+                        {!assetsReady ? (
+                            <div className="d-flex align-items-center gap-3 justify-content-center w-100 py-1 overflow-hidden">
+                                {[1, 2, 3, 4, 5, 6].map((n) => (
+                                    <div key={n} className="product-lens-skeleton">
+                                        <div className="skeleton-circle-inner"></div>
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            processedAssets[activeCategory]?.map((assetObj, idx) => {
+                                const isCurrentlyLayered = activeLayers[activeCategory]?.product?.id === assetObj.product.id;
+                                return (
+                                    <button 
+                                        key={assetObj.product.id || idx}
+                                        onClick={() => handleSelectProduct(activeCategory, assetObj, idx)}
+                                        className={`snap-lens ${isCurrentlyLayered ? 'active' : ''}`}
+                                        style={{ backgroundImage: `url("${assetObj.canvas.thumbnailUrl}")` }}
+                                        aria-label={`Select ${assetObj.product.name}`}
+                                        title={assetObj.product.name}
+                                    >
+                                        {isCurrentlyLayered && <div className="lens-check-overlay"><Check size={16} /></div>}
+                                    </button>
+                                );
+                            })
+                        )}
+                        {assetsReady && processedAssets[activeCategory]?.length === 0 && (
+                            <p className="text-white-50 small text-center mt-4 w-100">No designs found.</p>
+                        )}
+                    </div>
+                </div>
+
+                {/* Pose Guide Popup */}
+                {categoryGuides[activeCategory] && (
+                    <div className={`tryon-guide-popup ${showGuide ? 'visible' : ''}`}>
+                        <button
+                            className="tryon-guide-close"
+                            onClick={() => { setShowGuide(false); clearTimeout(guideTimerRef.current); }}
+                            aria-label="Close guide"
+                        >✕</button>
+                        <img
+                            src={categoryGuides[activeCategory].img}
+                            alt={categoryGuides[activeCategory].title}
+                            className="tryon-guide-img"
+                        />
+                        <div className="tryon-guide-body">
+                            <h5 className="tryon-guide-title">{categoryGuides[activeCategory].title}</h5>
+                            <ul className="tryon-guide-tips">
+                                {categoryGuides[activeCategory].tips.map((tip, i) => (
+                                    <li key={i}>✦ {tip}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            {/* ==========================================
+                RIGHT SIDEBAR: SHOPPING BAG CART
+               ========================================== */}
+            <aside className={`tryon-right-sidebar ${isCartOpen ? 'open' : 'closed'}`}>
+                <div className="tryon-sidebar-header">
+                    <h5 className="m-0 text-white d-flex align-items-center gap-2 fw-bold" style={{ fontFamily: 'Playfair Display' }}>
+                        <ShoppingBag size={20} className="text-gold" /> Shopping Bag ({cartCount})
+                    </h5>
+                    <button className="tryon-sidebar-close" onClick={() => setIsCartOpen(false)} title="Close Cart">
+                        <X size={20} />
+                    </button>
+                </div>
+
+                <div className="tryon-sidebar-body p-4 d-flex flex-column h-100">
+                    {cartItems.length === 0 ? (
+                        <div className="text-center py-5 text-white-50 my-auto">
+                            <ShoppingBag size={48} className="mb-3 text-gold opacity-50" />
+                            <h5>Your Shopping Bag is Empty</h5>
+                            <p className="small">Try on jewelry designs and click "Add to Shopping Bag" to add items.</p>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="cart-items-scrollable flex-grow-1">
+                                {cartItems.map((item) => (
+                                    <div key={item.id} className="cart-item-row-luxury">
+                                        <img 
+                                            src={item.image || item.images?.showcase} 
+                                            alt={item.name} 
+                                            className="cart-item-thumb"
+                                        />
+                                        <div className="cart-item-details">
+                                            <h6 className="cart-item-title">{item.name}</h6>
+                                            <div className="cart-item-price">
+                                                {typeof item.price === 'number' ? "₹" + item.price.toLocaleString('en-IN') : item.price}
+                                            </div>
+                                            
+                                            {/* Quantity Controls */}
+                                            <div className="qty-control-wrap mt-2">
+                                                <button className="qty-btn" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                                                    <Minus size={12} />
+                                                </button>
+                                                <span className="qty-val">{item.quantity}</span>
+                                                <button className="qty-btn" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                                                    <Plus size={12} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <button 
+                                            className="cart-item-delete-btn" 
+                                            onClick={() => removeFromCart(item.id)}
+                                            title="Remove item"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Cart Subtotal & Checkout CTA */}
+                            <div className="cart-footer-summary pt-3 mt-auto border-top border-secondary">
+                                <div className="d-flex justify-content-between align-items-center mb-3">
+                                    <span className="text-white-50">Subtotal</span>
+                                    <span className="cart-subtotal-gold">
+                                        ₹{cartTotal.toLocaleString('en-IN')}
+                                    </span>
+                                </div>
+                                <button 
+                                    className="btn btn-gold-checkout w-100 py-3 font-weight-bold"
+                                    style={{ borderRadius: '20px' }}
+                                    onClick={() => navigate('/checkout')}
+                                >
+                                    Proceed to Checkout <ChevronRight size={18} className="ms-1" />
+                                </button>
+                            </div>
+                        </>
+                    )}
+                </div>
+            </aside>
         </div>
     );
 };

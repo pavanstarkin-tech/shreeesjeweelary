@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useInView, animate } from 'framer-motion';
 import { db } from '../firebase';
@@ -24,38 +24,9 @@ import {
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
 
-import ringsImg from '../assets/chetogerys/rings.png';
-import necklessImg from '../assets/chetogerys/neckless.png';
-import earringsImg from '../assets/chetogerys/earrings.png';
-import banglesImg from '../assets/chetogerys/bangles.png';
 
-import haralu1 from '../assets/jeweelary-defults/haralu (1).png';
-import haralu2 from '../assets/jeweelary-defults/haralu (2).png';
-import haralu3 from '../assets/jeweelary-defults/haralu (3).png';
-import haralu4 from '../assets/jeweelary-defults/haralu (4).png';
-import bangles1 from '../assets/jeweelary-defults/bangles (1).png';
-import bangles2 from '../assets/jeweelary-defults/bangles (2).png';
-import bangles3 from '../assets/jeweelary-defults/bangles (3).png';
-import bangles4 from '../assets/jeweelary-defults/bangles (4).png';
-import earrings1 from '../assets/jeweelary-defults/earrings (1).png';
-import earrings2 from '../assets/jeweelary-defults/earrings (2).png';
-import earrings3 from '../assets/jeweelary-defults/earrings (3).png';
-import earrings4 from '../assets/jeweelary-defults/earrings (4).png';
-import earrings5 from '../assets/jeweelary-defults/earrings (5).png';
-import earrings6 from '../assets/jeweelary-defults/earrings (6).png';
-import rings1 from '../assets/jeweelary-defults/rings (1).png';
-import rings2 from '../assets/jeweelary-defults/rings (2).png';
-import rings3 from '../assets/jeweelary-defults/rings (3).png';
-import rings4 from '../assets/jeweelary-defults/rings (4).png';
-import navaratnas1 from '../assets/jeweelary-defults/navaratnas (1).png';
-import navaratnas2 from '../assets/jeweelary-defults/navaratnas (2).png';
-import navaratnas3 from '../assets/jeweelary-defults/navaratnas (3).png';
-import navaratnas4 from '../assets/jeweelary-defults/navaratnas (4).png';
-import model1 from '../assets/jeweelary-defults/model (1).png';
-import model2 from '../assets/jeweelary-defults/model (2).png';
-import model3 from '../assets/jeweelary-defults/model (3).png';
-import model4 from '../assets/jeweelary-defults/model (4).png';
 
 // Count-up Statistics Subcomponent
 const StatCounter = ({ from = 0, to, suffix = "", decimals = 0 }) => {
@@ -132,7 +103,7 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                 </button>
                 
                 <img 
-                    src={product.image || product.images?.showcase} 
+                    src={product.images?.showcase || product.image} 
                     alt={product.name} 
                     className="card-image" 
                 />
@@ -140,17 +111,15 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                 <div className="card-hover-actions">
                     <button 
                         className="hover-action-btn" 
-                        title="Add to Cart" 
                         onClick={handleAddToCart}
                     >
-                        <i className="fa fa-shopping-bag"></i>
+                        Add to Cart
                     </button>
                     <button 
-                        className="hover-action-btn" 
-                        title="Virtual Try On" 
+                        className="hover-action-btn btn-tryon" 
                         onClick={handleTryOn}
                     >
-                        <i className="fa fa-eye"></i>
+                        Try On
                     </button>
                 </div>
             </div>
@@ -187,8 +156,8 @@ export const ProductCard = ({ product, category, size = "", hideBadge = false })
                 
                 {/* Mobile Action Buttons */}
                 <div className="d-flex d-lg-none mobile-action-buttons w-100">
-                    <button onClick={handleAddToCart} className="btn w-50 rounded-pill" style={{ background: '#1a1a1a', color: '#fff', border: '1px solid #1a1a1a', fontWeight: '600' }}>Cart</button>
-                    <button onClick={handleTryOn} className="btn w-50 rounded-pill" style={{ background: 'transparent', color: '#dfaa43', border: '1px solid #dfaa43', fontWeight: '600' }}>Try On</button>
+                    <button onClick={handleAddToCart} className="btn w-50" style={{ background: '#1a1a1a', color: '#fff', border: '1px solid #1a1a1a', fontWeight: '600', borderRadius: '15px' }}>Cart</button>
+                    <button onClick={handleTryOn} className="btn w-50" style={{ background: 'transparent', color: '#dfaa43', border: '1px solid #dfaa43', fontWeight: '600', borderRadius: '15px' }}>Try On</button>
                 </div>
             </div>
         </div>
@@ -234,7 +203,7 @@ export const BestsellerProductCard = ({ product }) => {
                 </button>
                 
                 <img 
-                    src={product.image || product.images?.showcase} 
+                    src={product.images?.showcase || product.image} 
                     alt={product.name} 
                     className="bestseller-img" 
                 />
@@ -242,17 +211,15 @@ export const BestsellerProductCard = ({ product }) => {
                 <div className="bestseller-hover-actions">
                     <button 
                         className="bestseller-hover-action-btn" 
-                        title="Add to Cart" 
                         onClick={handleAddToCart}
                     >
-                        <i className="fa fa-shopping-bag"></i>
+                        Add to Cart
                     </button>
                     <button 
-                        className="bestseller-hover-action-btn" 
-                        title="Virtual Try On" 
+                        className="bestseller-hover-action-btn btn-tryon" 
                         onClick={handleTryOn}
                     >
-                        <i className="fa fa-eye"></i>
+                        Try On
                     </button>
                 </div>
             </div>
@@ -290,8 +257,8 @@ export const BestsellerProductCard = ({ product }) => {
                 
                 {/* Mobile Action Buttons */}
                 <div className="d-flex d-lg-none mobile-action-buttons w-100">
-                    <button onClick={handleAddToCart} className="btn w-50 rounded-pill" style={{ background: '#1a1a1a', color: '#fff', border: '1px solid #1a1a1a', fontWeight: '600' }}>Cart</button>
-                    <button onClick={handleTryOn} className="btn w-50 rounded-pill" style={{ background: 'transparent', color: '#dfaa43', border: '1px solid #dfaa43', fontWeight: '600' }}>Try On</button>
+                    <button onClick={handleAddToCart} className="btn w-50" style={{ background: '#1a1a1a', color: '#fff', border: '1px solid #1a1a1a', fontWeight: '600', borderRadius: '15px' }}>Cart</button>
+                    <button onClick={handleTryOn} className="btn w-50" style={{ background: 'transparent', color: '#dfaa43', border: '1px solid #dfaa43', fontWeight: '600', borderRadius: '15px' }}>Try On</button>
                 </div>
             </div>
         </div>
@@ -301,6 +268,7 @@ export const BestsellerProductCard = ({ product }) => {
 const Home = () => {
     const { settings } = useSettings();
     const [isLoading, setIsLoading] = useState(true);
+    const [dbProducts, setDbProducts] = useState(DEFAULT_PRODUCTS);
     const [categoryProducts, setCategoryProducts] = useState({});
     const [newArrivals, setNewArrivals] = useState([]);
     const [bestSellers, setBestSellers] = useState([]);
@@ -316,8 +284,14 @@ const Home = () => {
 
                 let allProducts = [];
                 if (catalogSnap.exists()) {
-                    allProducts = JSON.parse(catalogSnap.val());
+                    try { allProducts = JSON.parse(catalogSnap.val()); } catch(e) {}
                 }
+
+                if (!allProducts || allProducts.length === 0) {
+                    allProducts = DEFAULT_PRODUCTS;
+                }
+
+                setDbProducts(allProducts);
 
                 // Grouped categories and new arrivals
                 const latest8 = [...allProducts].sort((a, b) => b.id - a.id).slice(0, 8);
@@ -364,7 +338,6 @@ const Home = () => {
 
                 // Fallback to latest added if no orders yet
                 if (bestSellersList.length === 0) {
-                    // Sort by ID descending (newer additions have higher IDs)
                     const sortedByLatest = [...allProducts].sort((a, b) => b.id - a.id);
                     bestSellersList = sortedByLatest;
                 }
@@ -372,7 +345,21 @@ const Home = () => {
                 setBestSellers(bestSellersList);
 
             } catch (err) {
-                console.error("Error fetching data:", err);
+                console.warn("Firebase fetch error, falling back to default products:", err);
+                const fallbackProds = DEFAULT_PRODUCTS;
+                const grouped = { "All": fallbackProds.slice(0, 8) };
+                const arrivals = [];
+                fallbackProds.forEach(p => {
+                    if (!grouped[p.category]) grouped[p.category] = [];
+                    grouped[p.category].push(p);
+                    if (p.isNewArrival) {
+                        arrivals.push({ ...p, size: ['tall', 'medium'][Math.floor(Math.random()*2)] });
+                    }
+                });
+                setCategoryProducts(grouped);
+                setNewArrivals(arrivals);
+                setBestSellers(fallbackProds);
+                if (Object.keys(grouped).length > 0) setActiveTab(Object.keys(grouped)[0]);
             } finally {
                 setIsLoading(false);
             }
@@ -398,65 +385,20 @@ const Home = () => {
     // Collections Categories Data
     // (Category data fetched dynamically from Firebase)
 
-    // 3D Carousel Slide Details
-    const collectionSlides = [
-        {
-            id: 1,
-            title: "Bridal Sets Necklaces",
-            subtitle: "Bridal",
-            image: haralu1,
-            color: "#0f0c08" // Dark bronze
-        },
-        {
-            id: 2,
-            title: "Gold Chains & Chokers",
-            subtitle: "Chains",
-            image: haralu3,
-            color: "#080b0f" // Dark blue-grey
-        },
-        {
-            id: 3,
-            title: "Heritage Necklaces",
-            subtitle: "Heritage",
-            image: haralu4,
-            color: "#0a0a0a" // Charcoal black
-        },
-        {
-            id: 4,
-            title: "Traditional Gold Bangles",
-            subtitle: "Bangles",
-            image: bangles3,
-            color: "#120f0c" // Warm brown
-        },
-        {
-            id: 5,
-            title: "Royal Emerald Sets",
-            subtitle: "Royal",
-            image: navaratnas3,
-            color: "#070c08" // Deep forest green
-        },
-        {
-            id: 6,
-            title: "Classic Engagement Rings",
-            subtitle: "Rings",
-            image: rings2,
-            color: "#0a0907"
-        },
-        {
-            id: 7,
-            title: "Antique Chandbali Drops",
-            subtitle: "Earrings",
-            image: earrings2,
-            color: "#0b090a"
-        },
-        {
-            id: 8,
-            title: "Navaratna Heritage Haram",
-            subtitle: "Navaratna",
-            image: navaratnas1,
-            color: "#090a08"
-        }
-    ];
+    // 3D Carousel Slide Details (Dynamically constructed from Firebase Database Products)
+    const collectionSlides = useMemo(() => {
+        const sourceList = (dbProducts && dbProducts.length > 0) ? dbProducts : DEFAULT_PRODUCTS;
+        const colorPalette = ["#0f0c08", "#080b0f", "#0a0a0a", "#120f0c", "#070c08", "#0a0907", "#0b090a", "#090a08"];
+        
+        return sourceList.slice(0, 8).map((p, idx) => ({
+            id: p.id || (idx + 1),
+            title: p.name,
+            subtitle: p.category || "Luxury Collection",
+            image: (p.images && p.images.showcase) || "https://shreesj.com/media/showcase/showcase_p1_haralu_1_avasb8.png",
+            color: colorPalette[idx % colorPalette.length],
+            product: p
+        }));
+    }, [dbProducts]);
 
     const [activeSlide, setActiveSlide] = useState(0);
 
@@ -588,14 +530,16 @@ const Home = () => {
         return () => clearInterval(timer);
     }, [testimonials.length]);
 
-    // Instagram pics list
-    const instagramPics = [
-        { id: 1, image: rings2, name: "Bridal Set", price: "₹2,15,000" },
-        { id: 2, image: haralu4, name: "Heritage Choker", price: "₹1,85,000" },
-        { id: 3, image: navaratnas1, name: "Emerald Haram", price: "₹2,45,000" },
-        { id: 4, image: bangles2, name: "Kada Bangles", price: "₹95,000" },
-        { id: 5, image: earrings2, name: "Chandbali Drops", price: "₹1,68,000" }
-    ];
+    // Instagram pics list (Dynamically constructed from Firebase Database Products)
+    const instagramPics = useMemo(() => {
+        const sourceList = (dbProducts && dbProducts.length > 0) ? dbProducts : DEFAULT_PRODUCTS;
+        return sourceList.slice(0, 5).map((p, idx) => ({
+            id: p.id || (idx + 1),
+            image: (p.images && p.images.showcase) || "https://shreesj.com/media/showcase/showcase_p14_rings_2_yrh2qt.png",
+            name: p.name,
+            price: typeof p.price === 'number' ? "₹" + p.price.toLocaleString('en-IN') : p.price
+        }));
+    }, [dbProducts]);
 
     return (
         <>
