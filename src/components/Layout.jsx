@@ -202,7 +202,7 @@ const Layout = ({ children }) => {
 
             {/* Search Box Area Start */}
             <div className="body-popup-modal-area">
-                <span className="modal-close"><img src="/assets/img/cancel.png" alt="Close" className="img-fluid" /></span>
+                <span className="modal-close"><img src="./assets/img/cancel.png" alt="Close" className="img-fluid" /></span>
                 <div className="modal-container d-flex">
                     <div className="search-box-area">
                         <div className="search-box-form">

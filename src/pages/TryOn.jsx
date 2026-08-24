@@ -84,11 +84,11 @@ const TryOn = () => {
     const [isCartOpen, setIsCartOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768);
 
     const categoryGuides = {
-        bangle:   { img: '/assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
-        ring:     { img: '/assets/img/tryon-guides/guide_ring.png',     title: 'Ring Try-On',        tips: ['Hold your hand open toward camera', 'Spread fingers gently', 'Keep hand still & steady'] },
-        necklace: { img: '/assets/img/tryon-guides/guide_necklace.png', title: 'Necklace Try-On',    tips: ['Stand slightly back from camera', 'Show full neck & collarbone', 'Face camera straight on'] },
-        earring:  { img: '/assets/img/tryon-guides/guide_earring.png',  title: 'Earrings Try-On',    tips: ['Face camera directly', 'Keep both ears visible', 'Tilt head slightly for best fit'] },
-        forehead: { img: '/assets/img/tryon-guides/guide_forehead.png', title: 'Maang Tikka Try-On', tips: ['Face camera directly', 'Part hair to reveal forehead', 'Keep head straight & still'] },
+        bangle:   { img: './assets/img/tryon-guides/guide_bangle.png',   title: 'Bangle Try-On',      tips: ['Extend both arms toward camera', 'Keep wrists clearly in frame', 'Good lighting helps tracking'] },
+        ring:     { img: './assets/img/tryon-guides/guide_ring.png',     title: 'Ring Try-On',        tips: ['Hold your hand open toward camera', 'Spread fingers gently', 'Keep hand still & steady'] },
+        necklace: { img: './assets/img/tryon-guides/guide_necklace.png', title: 'Necklace Try-On',    tips: ['Stand slightly back from camera', 'Show full neck & collarbone', 'Face camera straight on'] },
+        earring:  { img: './assets/img/tryon-guides/guide_earring.png',  title: 'Earrings Try-On',    tips: ['Face camera directly', 'Keep both ears visible', 'Tilt head slightly for best fit'] },
+        forehead: { img: './assets/img/tryon-guides/guide_forehead.png', title: 'Maang Tikka Try-On', tips: ['Face camera directly', 'Part hair to reveal forehead', 'Keep head straight & still'] },
     };
 
     const [processedAssets, setProcessedAssets] = useState({ ring: [], bangle: [], earring: [], necklace: [], forehead: [] });
@@ -104,13 +104,14 @@ const TryOn = () => {
                 try {
                     const snapshot = await get(ref(db, 'catalog/data'));
                     if (snapshot.exists()) {
-                        products = JSON.parse(snapshot.val());
+                        const val = snapshot.val();
+                        products = typeof val === 'string' ? JSON.parse(val) : val;
                     }
                 } catch (err) {
                     console.warn("Could not fetch TryOn products from DB, using defaults:", err);
                 }
 
-                if (!products || products.length === 0) {
+                if (!products || !Array.isArray(products) || products.length === 0) {
                     products = DEFAULT_PRODUCTS;
                 }
 
@@ -150,17 +151,16 @@ const TryOn = () => {
                 };
 
                 const processImage = (src) => {
-                    return new Promise((resolve, reject) => {
+                    return new Promise((resolve) => {
                         const img = new Image();
-                        img.crossOrigin = "anonymous";
                         img.onload = () => {
                             const canvas = document.createElement('canvas');
-                            canvas.width = img.width;
-                            canvas.height = img.height;
+                            canvas.width = img.naturalWidth || img.width || 300;
+                            canvas.height = img.naturalHeight || img.height || 300;
                             const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                            ctx.drawImage(img, 0, 0);
                             
                             try {
+                                ctx.drawImage(img, 0, 0);
                                 const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                                 const data = imageData.data;
                                 for (let i = 0; i < data.length; i += 4) {
@@ -169,14 +169,21 @@ const TryOn = () => {
                                     }
                                 }
                                 ctx.putImageData(imageData, 0, 0);
+                                canvas.thumbnailUrl = canvas.toDataURL();
+                                resolve(canvas);
                             } catch (e) {
-                                console.error("Canvas pixel manipulation failed", e);
+                                // In case canvas is tainted by cross-origin server without CORS header:
+                                canvas.thumbnailUrl = src;
+                                resolve(canvas);
                             }
-                            
-                            canvas.thumbnailUrl = canvas.toDataURL();
-                            resolve(canvas);
                         };
-                        img.onerror = reject;
+                        img.onerror = () => {
+                            const fallbackCanvas = document.createElement('canvas');
+                            fallbackCanvas.width = 300;
+                            fallbackCanvas.height = 300;
+                            fallbackCanvas.thumbnailUrl = src;
+                            resolve(fallbackCanvas);
+                        };
                         img.src = src;
                     });
                 };
