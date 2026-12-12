@@ -71,6 +71,133 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* ==========================================
+   BOOTSTRAP 5 UTILITY COMPATIBILITY LAYER
+   (Site loads Bootstrap 4.1.3, which lacks gap-*, g-*, me-*, ms-*, fw-*, etc.)
+   ========================================== */
+.gap-0 { gap: 0 !important; }
+.gap-1 { gap: 0.25rem !important; }
+.gap-2 { gap: 0.5rem !important; }
+.gap-3 { gap: 1rem !important; }
+.gap-4 { gap: 1.5rem !important; }
+.gap-5 { gap: 3rem !important; }
+
+/* Margin End / Start (BS5 -> BS4) */
+.me-0 { margin-right: 0 !important; }
+.me-1 { margin-right: 0.25rem !important; }
+.me-2 { margin-right: 0.5rem !important; }
+.me-3 { margin-right: 1rem !important; }
+.me-4 { margin-right: 1.5rem !important; }
+.me-5 { margin-right: 3rem !important; }
+.me-auto { margin-right: auto !important; }
+
+.ms-0 { margin-left: 0 !important; }
+.ms-1 { margin-left: 0.25rem !important; }
+.ms-2 { margin-left: 0.5rem !important; }
+.ms-3 { margin-left: 1rem !important; }
+.ms-4 { margin-left: 1.5rem !important; }
+.ms-5 { margin-left: 3rem !important; }
+.ms-auto { margin-left: auto !important; }
+
+/* Padding End / Start */
+.pe-0 { padding-right: 0 !important; }
+.pe-1 { padding-right: 0.25rem !important; }
+.pe-2 { padding-right: 0.5rem !important; }
+.pe-3 { padding-right: 1rem !important; }
+.pe-4 { padding-right: 1.5rem !important; }
+.pe-5 { padding-right: 3rem !important; }
+
+.ps-0 { padding-left: 0 !important; }
+.ps-1 { padding-left: 0.25rem !important; }
+.ps-2 { padding-left: 0.5rem !important; }
+.ps-3 { padding-left: 1rem !important; }
+.ps-4 { padding-left: 1.5rem !important; }
+.ps-5 { padding-left: 3rem !important; }
+
+/* Grid Gutters (g-0..5 & responsive) */
+.g-0 { --bs-gutter-x: 0px; --bs-gutter-y: 0px; }
+.g-1 { --bs-gutter-x: 0.25rem; --bs-gutter-y: 0.25rem; }
+.g-2 { --bs-gutter-x: 0.5rem; --bs-gutter-y: 0.5rem; }
+.g-3 { --bs-gutter-x: 1rem; --bs-gutter-y: 1rem; }
+.g-4 { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+.g-5 { --bs-gutter-x: 3rem; --bs-gutter-y: 3rem; }
+
+@media (min-width: 992px) {
+    .g-lg-4 { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+    .g-lg-5 { --bs-gutter-x: 3rem; --bs-gutter-y: 3rem; }
+}
+
+.row[class*="g-"] {
+    margin-top: calc(-1 * var(--bs-gutter-y, 0px));
+    margin-right: calc(-0.5 * var(--bs-gutter-x, 30px));
+    margin-left: calc(-0.5 * var(--bs-gutter-x, 30px));
+}
+.row[class*="g-"] > * {
+    padding-right: calc(var(--bs-gutter-x, 30px) * 0.5);
+    padding-left: calc(var(--bs-gutter-x, 30px) * 0.5);
+    margin-top: var(--bs-gutter-y, 0px);
+}
+
+/* Typography & Alignment */
+.fw-light { font-weight: 300 !important; }
+.fw-normal { font-weight: 400 !important; }
+.fw-medium { font-weight: 500 !important; }
+.fw-semibold { font-weight: 600 !important; }
+.fw-bold { font-weight: 700 !important; }
+
+.fs-1 { font-size: 2.5rem !important; }
+.fs-2 { font-size: 2rem !important; }
+.fs-3 { font-size: 1.75rem !important; }
+.fs-4 { font-size: 1.5rem !important; }
+.fs-5 { font-size: 1.25rem !important; }
+.fs-6 { font-size: 1rem !important; }
+
+.text-start { text-align: left !important; }
+.text-end { text-align: right !important; }
+
+/* Border Radius */
+.rounded-2 { border-radius: 0.375rem !important; }
+.rounded-3 { border-radius: 0.5rem !important; }
+.rounded-4 { border-radius: 1rem !important; }
+.rounded-5 { border-radius: 1.5rem !important; }
+.rounded-pill { border-radius: 50rem !important; }
+
+/* Flex & Sizing */
+.min-w-0 { min-width: 0 !important; }
+.flex-fill { flex: 1 1 auto !important; }
+
+/* Form Select (BS5 -> BS4) */
+.form-select {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 14px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.form-select-sm {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    padding-left: 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* XXL Display Utility */
+@media (min-width: 1400px) {
+    .d-xxl-inline { display: inline !important; }
+    .d-xxl-inline-flex { display: inline-flex !important; }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
@@ -4512,4 +4639,366 @@ html {
     justify-content: center;
     color: #000;
 }
+
+/* ==========================================
+   TRY-ON UPGRADES: SAVE, SHARE & WHATSAPP
+   ========================================== */
+.btn-whatsapp-enquire {
+    background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px !important;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+}
+.btn-whatsapp-enquire:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+    color: #ffffff;
+}
+
+.btn-tryon-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+.btn-tryon-ghost:hover:not(:disabled) {
+    background: rgba(223, 170, 67, 0.16);
+    border-color: rgba(223, 170, 67, 0.55);
+    color: #dfaa43;
+}
+.btn-tryon-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-tryon-share-primary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(223, 170, 67, 0.45);
+    border-radius: 20px !important;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+.btn-tryon-share-primary:hover:not(:disabled) {
+    background: rgba(223, 170, 67, 0.2);
+    border-color: #dfaa43;
+    color: #f5d061;
+    transform: translateY(-2px);
+}
+.btn-tryon-share-primary:disabled,
+.btn-gold-add-cart:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Camera Shutter Flash */
+.tryon-shutter-flash {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    z-index: 45;
+    pointer-events: none;
+    animation: tryonShutter 0.26s ease-out forwards;
+}
+@keyframes tryonShutter {
+    0% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+/* Floating Right-Side Vertical AR Action Dock */
+.tryon-floating-actions {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(15, 14, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(204, 164, 80, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.tryon-action-pill {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.tryon-action-pill:hover {
+    transform: scale(1.08);
+}
+
+/* Hover Tooltip sliding to the left */
+.tryon-action-pill::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    background: rgba(15, 14, 12, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(204, 164, 80, 0.35);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.tryon-action-pill:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.tryon-action-pill.tryon-action-capture {
+    background: var(--grad-gold);
+    color: #0d0d0d;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(223, 170, 67, 0.35);
+}
+.tryon-action-pill.tryon-action-capture:hover {
+    box-shadow: 0 8px 24px rgba(223, 170, 67, 0.55);
+}
+
+.tryon-action-pill.tryon-action-share {
+    background: linear-gradient(135deg, #272522 0%, #161513 100%);
+    color: #f5d061;
+    border-color: rgba(223, 170, 67, 0.4);
+}
+.tryon-action-pill.tryon-action-share:hover {
+    background: rgba(223, 170, 67, 0.22);
+    border-color: #dfaa43;
+}
+
+.tryon-action-pill.tryon-action-whatsapp {
+    background: #25d366;
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+}
+.tryon-action-pill.tryon-action-whatsapp:hover {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+}
+.tryon-whatsapp-circle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.whatsapp-btn-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+@media (max-width: 576px) {
+    .tryon-floating-actions {
+        right: 12px;
+        gap: 8px;
+        padding: 6px;
+    }
+    .tryon-action-pill {
+        width: 42px;
+        height: 42px;
+    }
+    .tryon-action-pill::before {
+        display: none;
+    }
+}
+
+/* Capture & Consent Modal */
+.tryon-capture-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 7, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.tryon-capture-modal {
+    width: 100%;
+    max-width: 580px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #171513 0%, #0e0d0c 100%);
+    border: 1px solid rgba(204, 164, 80, 0.35);
+    border-radius: 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+}
+
+.tryon-capture-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tryon-capture-kicker {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: #dfaa43;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.tryon-capture-body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tryon-capture-preview-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tryon-capture-img {
+    width: 100%;
+    max-height: 310px;
+    object-fit: cover;
+    display: block;
+}
+
+.tryon-capture-tags {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tryon-capture-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #f5d061;
+    background: rgba(13, 13, 13, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(223, 170, 67, 0.4);
+}
+
+.tryon-capture-notice {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #f5d061;
+    background: rgba(223, 170, 67, 0.1);
+    border: 1px solid rgba(223, 170, 67, 0.25);
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.tryon-watermark-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+}
+.tryon-watermark-toggle input[type="checkbox"],
+.tryon-consent-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #dfaa43;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tryon-consent-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 16px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+.tryon-consent-box.consented {
+    border-color: rgba(223, 170, 67, 0.5);
+    background: rgba(223, 170, 67, 0.06);
+}
+.tryon-consent-copy {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.5;
+}
+.tryon-consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    margin: 0;
+}
+
+.tryon-capture-actions {
+    display: flex;
+    gap: 10px;
+}
+.tryon-capture-secondary-actions {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 520px) {
+    .tryon-capture-actions,
+    .tryon-capture-secondary-actions {
+        flex-direction: column;
+    }
 }

@@ -342,8 +342,14 @@ const Layout = ({ children }) => {
                     target="_blank" 
                     rel="noreferrer" 
                     className="fab-whatsapp"
+                    style={{ overflow: 'hidden', padding: 0 }}
+                    title="Chat on WhatsApp"
                 >
-                    <i className="fa fa-whatsapp"></i>
+                    <img
+                        src="https://img.magnific.com/premium-vector/vector-whatsapp-social-media-logo_1093524-447.jpg?semt=ais_hybrid&w=740&q=80"
+                        alt="WhatsApp"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
+                    />
                 </a>
             )}
             

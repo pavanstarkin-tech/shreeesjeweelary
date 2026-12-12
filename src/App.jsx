@@ -17,6 +17,7 @@ import Contact from './pages/Contact';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import AdminPanel from './pages/AdminPanel';
+import AdminLogin from './pages/AdminLogin';
 import Account from './pages/Account';
 import Product from './pages/Product';
 import NotFound from './pages/NotFound';
@@ -28,6 +29,9 @@ function App() {
         <CartProvider>
           <Router>
             <Routes>
+              {/* Dedicated Admin Login Route (No Storefront Header/Footer) */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+
               {/* Admin Routes - Uses AdminLayout (No Main Header/Footer) */}
               <Route path="/admin/*" element={
                 <AdminRoute>

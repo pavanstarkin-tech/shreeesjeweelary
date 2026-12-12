@@ -6,14 +6,14 @@ export default function AdminRoute({ children }) {
   const { currentUser, userRole } = useAuth();
 
   if (!currentUser) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/admin/login" replace />;
   }
 
   const isAdminEmail = currentUser.email && currentUser.email.toLowerCase().includes('admin');
   const isRoleAdmin = userRole === 'admin' || isAdminEmail || localStorage.getItem(`role_${currentUser.uid}`) === 'admin';
 
   if (!isRoleAdmin) {
-    return <Navigate to="/" />;
+    return <Navigate to="/admin/login" replace />;
   }
 
   return children;
