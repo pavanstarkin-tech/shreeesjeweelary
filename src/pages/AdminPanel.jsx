@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { db, auth } from '../firebase';
 import { ref, get, set, update } from 'firebase/database';
 import { signOut } from 'firebase/auth';
@@ -1244,9 +1244,9 @@ export default function AdminPanel() {
               <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)' }}>Store Administrator</div>
             </div>
           </div>
-          <a href="#/" className="adm-storefront-link">
+          <Link to="/" className="adm-storefront-link">
             <ExternalLink size={15} /> View Storefront
-          </a>
+          </Link>
           <button onClick={handleLogout} className="adm-logout-btn">
             <LogOut size={15} /> Sign Out
           </button>

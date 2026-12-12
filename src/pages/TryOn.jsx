@@ -464,7 +464,8 @@ const TryOn = () => {
         const shareText = primary
             ? `Look how this ${primary.name} (${typeof primary.price === 'number' ? '₹' + primary.price.toLocaleString('en-IN') : primary.price}) looks on me! Tried it virtually at Shree Satyanarayan Jewellers.`
             : 'Check out my Virtual Jewellery Try-On look from Shree Satyanarayan Jewellers!';
-        const shareUrl = `${window.location.origin}${window.location.pathname}#/try-on`;
+        const basePath = window.location.pathname.startsWith('/shreeesjeweelary') ? '/shreeesjeweelary' : '';
+        const shareUrl = `${window.location.origin}${basePath}/try-on`;
 
         try {
             const res = await fetch(capturedDataUrl);
@@ -508,7 +509,8 @@ const TryOn = () => {
     const handleShareToFriendsWhatsApp = () => {
         if (!captureConsent) return;
         const primary = capturedProducts[0];
-        const shareUrl = `${window.location.origin}${window.location.pathname}#/try-on`;
+        const basePath = window.location.pathname.startsWith('/shreeesjeweelary') ? '/shreeesjeweelary' : '';
+        const shareUrl = `${window.location.origin}${basePath}/try-on`;
         const msg = primary
             ? `Hey! What do you think of this *${primary.name}* (${typeof primary.price === 'number' ? '₹' + primary.price.toLocaleString('en-IN') : primary.price}) I just tried on virtually at Shree Satyanarayan Jewellers? ✨\nTry it here: ${shareUrl}`
             : `Check out my virtual jewellery try-on look from Shree Satyanarayan Jewellers! ✨\n${shareUrl}`;
@@ -522,7 +524,8 @@ const TryOn = () => {
 
         const activeList = specificProduct ? [specificProduct] : getActiveTriedProducts();
         const primary = specificProduct || selectedProduct || activeList[0];
-        const storeUrl = `${window.location.origin}${window.location.pathname}#/shop`;
+        const basePath = window.location.pathname.startsWith('/shreeesjeweelary') ? '/shreeesjeweelary' : '';
+        const storeUrl = `${window.location.origin}${basePath}/shop`;
 
         let message = '';
         if (primary) {

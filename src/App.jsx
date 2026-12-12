@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
 import { SettingsProvider } from './contexts/SettingsContext';
@@ -23,11 +23,16 @@ import Product from './pages/Product';
 import NotFound from './pages/NotFound';
 
 function App() {
+  const routerBasename =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/shreeesjeweelary')
+      ? '/shreeesjeweelary'
+      : '/';
+
   return (
     <AuthProvider>
       <SettingsProvider>
         <CartProvider>
-          <Router>
+          <Router basename={routerBasename}>
             <Routes>
               {/* Dedicated Admin Login Route (No Storefront Header/Footer) */}
               <Route path="/admin/login" element={<AdminLogin />} />
