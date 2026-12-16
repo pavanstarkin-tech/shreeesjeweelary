@@ -10,7 +10,7 @@ export default function About() {
   const phone = settings?.contact?.phone || '+91 98613 70022';
 
   return (
-    <div style={{ paddingTop: '130px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
+    <div style={{ paddingTop: '160px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
       <PageSEO
         title="About Shree Satyanarayan Jewellers | Bargarh, Odisha"
         description="Learn about Shree Satyanarayan Jewellers on Main Road, Bargarh, Odisha — our BIS 916 hallmarked gold & silver craftsmanship, transparent pricing, and customer-first showroom experience."
@@ -18,12 +18,6 @@ export default function About() {
 
       <div className="container" style={{ maxWidth: '1040px' }}>
         <div className="text-center mb-5">
-          <span
-            className="d-inline-block px-3 py-1 rounded-pill mb-3 fw-bold"
-            style={{ background: '#fbf5e6', border: '1px solid rgba(207, 168, 95, 0.45)', color: '#8a6214', fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}
-          >
-            About SSJ
-          </span>
           <h1 className="fw-bold mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#161412', fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
             Shree Satyanarayan Jewellers, Bargarh
           </h1>

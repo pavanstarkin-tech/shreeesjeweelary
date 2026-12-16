@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Sparkles, BookOpen, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import PageSEO from '../components/PageSEO';
 
 export default function KnowledgeHub() {
@@ -44,7 +44,7 @@ export default function KnowledgeHub() {
   ];
 
   return (
-    <div style={{ paddingTop: '130px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
+    <div style={{ paddingTop: '160px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
       <PageSEO
         title="Jewellery Knowledge Hub | Purity, Hallmarking & Care | Shree Satyanarayan Jewellers"
         description="Read practical buying guides from Shree Satyanarayan Jewellers, Bargarh: 22K vs 24K gold purity, BIS 916 hallmarking & HUID verification, 925 sterling silver, and jewellery care."
@@ -52,12 +52,6 @@ export default function KnowledgeHub() {
 
       <div className="container" style={{ maxWidth: '1060px' }}>
         <div className="text-center mb-5">
-          <span
-            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 fw-bold"
-            style={{ background: '#fbf5e6', border: '1px solid rgba(207, 168, 95, 0.45)', color: '#8a6214', fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}
-          >
-            <BookOpen size={14} /> Jewellery Knowledge Hub
-          </span>
           <h1 className="fw-bold mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#161412', fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
             Purity, Hallmarking, Buying Guides &amp; Care
           </h1>

@@ -23,7 +23,7 @@ const Contact = () => {
   };
 
   return (
-    <div style={{ paddingTop: '130px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
+    <div style={{ paddingTop: '160px', paddingBottom: '80px', background: '#faf8f4', minHeight: '100vh' }}>
       <PageSEO
         title="Contact & Visit | Shree Satyanarayan Jewellers, Bargarh"
         description="Visit Shree Satyanarayan Jewellers at Main Road, Bargarh, Odisha 768028. View our showroom address, phone number, opening hours, and WhatsApp concierge."
@@ -31,12 +31,6 @@ const Contact = () => {
 
       <div className="container" style={{ maxWidth: '1080px' }}>
         <div className="text-center mb-5">
-          <span
-            className="d-inline-block px-3 py-1 rounded-pill mb-3 fw-bold"
-            style={{ background: '#fbf5e6', border: '1px solid rgba(207, 168, 95, 0.45)', color: '#8a6214', fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}
-          >
-            Contact &amp; Visit
-          </span>
           <h1 className="fw-bold mb-2" style={{ fontFamily: 'Playfair Display, serif', color: '#161412', fontSize: 'clamp(2rem, 4vw, 2.9rem)' }}>
             Visit Our Bargarh Showroom
           </h1>
