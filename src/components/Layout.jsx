@@ -89,7 +89,10 @@ const Layout = ({ children }) => {
     const navLinks = [
         { name: 'Home', path: '/' },
         { name: 'Collection', path: '/shop' },
-        { name: 'Try-On', path: '/try-on' }
+        { name: 'Try-On', path: '/try-on' },
+        { name: 'About SSJ', path: '/about' },
+        { name: 'Knowledge Hub', path: '/knowledge-hub' },
+        { name: 'Contact', path: '/contact' }
     ];
 
     if (currentPath === '/try-on') {
@@ -258,10 +261,14 @@ const Layout = ({ children }) => {
                         <div className="col-lg-2 col-md-6 col-12 footer-col mt-4 mt-md-0">
                             <h3 className="footer-col-title">Exquisite Links</h3>
                             <ul className="footer-links-list">
-                                <li><Link to="/">Home</Link></li>
-                                <li><Link to="/shop">Collections</Link></li>
+                                <li><Link to="/gold-jewellery">Gold Jewellery</Link></li>
+                                <li><Link to="/silver-jewellery">Silver Jewellery</Link></li>
+                                <li><Link to="/traditional-jewellery">Traditional Jewellery</Link></li>
+                                <li><Link to="/925-sterling-silver">925 Sterling Silver</Link></li>
                                 <li><Link to="/try-on">Virtual Try-On</Link></li>
-                                <li><a href="/#get-in-touch-section">Consultation</a></li>
+                                <li><Link to="/about">About SSJ</Link></li>
+                                <li><Link to="/knowledge-hub">Knowledge Hub</Link></li>
+                                <li><Link to="/contact">Contact &amp; Visit</Link></li>
                             </ul>
                         </div>
 

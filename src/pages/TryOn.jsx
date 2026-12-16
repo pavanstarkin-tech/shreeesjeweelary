@@ -7,6 +7,7 @@ import { ref, get } from 'firebase/database';
 import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
 import { useCart } from '../contexts/CartContext';
 import { useSettings } from '../contexts/SettingsContext';
+import PageSEO from '../components/PageSEO';
 
 const WHATSAPP_LOGO_URL = 'https://img.magnific.com/premium-vector/vector-whatsapp-social-media-logo_1093524-447.jpg?semt=ais_hybrid&w=740&q=80';
 
@@ -889,6 +890,10 @@ const TryOn = () => {
 
     return (
         <div className="tryon-layout-wrapper">
+            <PageSEO
+                title="Virtual AR Jewellery Try-On | Shree Satyanarayan Jewellers, Bargarh"
+                description="Try on 22K gold necklaces, earrings, bangles, rings, and maang tikka live using your camera at Shree Satyanarayan Jewellers."
+            />
             {/* Notification Toast */}
             {addedToast && (
                 <div className="tryon-toast-alert">

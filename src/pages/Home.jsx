@@ -25,6 +25,7 @@ import {
 import { useCart } from '../contexts/CartContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
+import PageSEO from '../components/PageSEO';
 
 
 
@@ -543,6 +544,10 @@ const Home = () => {
 
     return (
         <>
+            <PageSEO
+                title="Shree Satyanarayan Jewellers | Gold & Silver Jewellery in Bargarh"
+                description="Discover gold and silver jewellery at Shree Satyanarayan Jewellers, Main Road, Bargarh, Odisha. Explore beautiful rings, necklaces, earrings, bangles and silver ornaments. Visit our showroom."
+            />
             {/* Pointer glow for dark sections */}
             <div 
                 className="custom-cursor-glow"

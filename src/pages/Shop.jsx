@@ -1,15 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from './Home';
+import PageSEO from '../components/PageSEO';
 import { db } from '../firebase';
 import { ref, get } from 'firebase/database';
 import { DEFAULT_PRODUCTS } from '../data/defaultProducts';
 
-const Shop = () => {
-    const [activeCategory, setActiveCategory] = useState("All");
+const Shop = ({
+    initialCategory = "All",
+    pageTitle = "Jewellery Collections | Shree Satyanarayan Jewellers, Bargarh",
+    pageDescription = "Browse 22K gold rings, necklaces, bangles, earrings, bridal sets, and silver jewellery at Shree Satyanarayan Jewellers, Bargarh, Odisha.",
+    heading = "Jewellery Collections",
+    subheading = "Explore handcrafted 22K gold, bridal, traditional, and silver ornaments from our Bargarh showroom."
+}) => {
+    const [activeCategory, setActiveCategory] = useState(initialCategory);
     const [allProducts, setAllProducts] = useState([]);
     const [categories, setCategories] = useState(["All"]);
     const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        setActiveCategory(initialCategory);
+    }, [initialCategory]);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -42,14 +53,32 @@ const Shop = () => {
         fetchProducts();
     }, []);
 
-    const filteredProducts = activeCategory === "All" 
-        ? allProducts 
-        : allProducts.filter(product => product.category === activeCategory);
+    const filteredProducts = activeCategory === "All"
+        ? allProducts
+        : allProducts.filter(product => {
+            if (activeCategory === "Traditional") {
+                return (product.name + ' ' + (product.description || '')).toLowerCase().match(/temple|kundan|polki|traditional|bridal|haram/);
+            }
+            if (activeCategory === "Silver" || activeCategory === "925 Sterling Silver") {
+                return (product.category || '').toLowerCase().includes('silver') || (product.name || '').toLowerCase().includes('silver');
+            }
+            if (activeCategory === "Gold") {
+                return !(product.category || '').toLowerCase().includes('silver');
+            }
+            return product.category === activeCategory;
+        });
 
     return (
         <>
+        <PageSEO title={pageTitle} description={pageDescription} />
         <div id="page-content-wrapper" className="p-9 page-padding-top">
             <div className="ruby-container">
+                <div className="mb-4 pb-3 border-bottom">
+                    <h1 className="fw-bold m-0" style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: '#161412' }}>
+                        {heading}
+                    </h1>
+                    <p className="text-muted small m-0 mt-1">{subheading}</p>
+                </div>
                 <div className="row">
                     {/*  Sidebar Area Start  */}
                     <div className="col-lg-2 mt-5 mt-lg-0">
